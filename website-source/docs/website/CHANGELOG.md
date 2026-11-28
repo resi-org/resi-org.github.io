@@ -1653,3 +1653,8 @@ Astro check65 files/zero diagnostics; final build passed. Generated non-style ma
 ## November28 — Shafi workshop title trim
 
 Rachel requested removing “— Opening remarks” from Shafi’s title. Shared workshop-program.ts now supplies “RESI: What is safe by design?” at the unchanged09:00–09:30slot. No speaker, time, affiliation, portrait, layout or other copy changes. Fresh source7d1ae44/main113c5be; unrelatedPR150 and dirty original checkout preserved in isolated /private/tmp/resi-shafi-title-nov28. Astrocheck65files/zero diagnostics and build pass; generated comparison proves only the requested text edit plus automatic stylesheet basename change (CSSbytes identical). Retired previews remain absent. Publication/live verification pending.
+
+
+## November28 — Shafi title trim PUBLISHED AND LIVE VERIFIED
+
+SourcePR443 merged09bff192700115f28819f2f008c68edd99b0143d; generated-onlyPR444 mergedc66e10d7f1b1cccc0eedc386b1830a39398fc5e3. Pages46190923915succeeded; API built exactproductionrevision. Actual public workshop HTML matches reviewed dist byte-for-byte. Shafi’s unchanged09:00–09:30am slot reads “RESI: What is safe by design?” without the opening-remarks suffix. Actual1280/390px browser review confirms the exacttitle,26rows and no settled horizontal overflow. One transient resize measurement resolved before final review. Existing portrait, name, biography link, layout and allothercontent preserved. CSSalias is byte-identical; no design change. Retired previews remain absent from source/build. Screenshots/checks: /private/tmp/resi-shafi-title-nov28/output/proof/live-desktop.png, live-mobile.png, live-checks.json and title-edit-scope.json. Viewport reset, current public session link left available. This completes the requested text edit.
