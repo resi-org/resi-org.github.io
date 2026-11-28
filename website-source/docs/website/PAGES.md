@@ -1,6 +1,6 @@
 ## November 28 retired public exports
 
-/test/ and /site/ are obsolete and must not serve content. Remove their complete generated/source trees from publication, including text payloads and scripts. They are not current compatibility endpoints. npm run check:publication validates the reviewed dist HTML/current operational endpoints before a release. Existing aliases to current pages, unlisted current letterhead, current researcher role and canonical workshop/policy remain.
+/test/ and /site/ are obsolete and must not serve content. Their complete generated/source trees were removed from publication through PR447, including text payloads and scripts; all121 retired-URL checks return404. They are not current compatibility endpoints. npm run check:publication validates the reviewed dist HTML/current operational endpoints before a release. Existing aliases to current pages, unlisted current letterhead, current researcher role and canonical workshop/policy remain.
 
 ## Workshop alternatives offline — November27 current status
 
