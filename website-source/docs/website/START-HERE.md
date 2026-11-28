@@ -1,3 +1,11 @@
+## November 28 — requested punctuation edits and obsolete public text retirement
+
+Rachel explicitly requested removal of older website text from public reach. The old /test/ export and exposed /site/ source tree are retired, including their HTML, Next payload text, scripts and assets. They must never be copied to a publication checkout again. Historical source/recovery records remain separate from the hosted website. This overrides older launch guidance that preserved these public paths. Current compatibility aliases may still forward to current pages; operational form/Zoom/reading-group aliases remain current.
+
+Before every publication, build current source and run `npm run check:publication -- /absolute/publication-checkout` from website-source. It rejects retired/source-only directories and HTML not in the reviewed build/current independent endpoint inventory. Removing robots permission or adding noindex alone does not remove access to old copy. Source repository history remains public and requires separate administrator/privacy work; global deletion from search engines/archives cannot be claimed.
+
+Five punctuation edits are implemented with connected Search excerpts: researcher references use parentheses; Cryptographic verification and respectful-conduct semicolons become periods; Pivotal uses commas; Legal alignment uses a comma instead of the double hyphen. No broader semicolon/em-dash ban was approved. Publication/live verification are pending.
+
 ## Workshop alternatives offline — November27 current status
 
 The three RESI preview routes have been removed: sourcePR431/474a148; generated-onlyPR432/c392838; successfulPages46080516103 and exact API built revision. All nine tested old URL forms (slash/no slash/index.html) return404 without a program. Canonical workshop remains HTTP200 and byte-for-byte identical to selected compact release. Archived route wrappers/reusable designs remain outside page generation; do not restore public alternatives without Rachel’s new request.

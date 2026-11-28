@@ -307,3 +307,10 @@ Rachel selected the current integrated program for canonical publication. Use th
 
 
 November27 uniform-square alternative: Rachel’s sketch calls for centered head-and-shoulders framing with visible hair/headroom, using Shafi/Adam/Vinod as references. Compact-only crop data keeps the taller approved main portraits independent. Nickolai may remain closer because his wider supplied photo has limited headroom. Anat uses exact People asset/framing. Use CSS cropping rather than face retouching; keep credits tied to their selected assets. This is an unlisted alternative, not a new sitewide portrait rule.
+
+
+## November 28 editorial corrections and public-version policy
+
+Rachel requested five limited punctuation corrections: “Two reference letters (a third is optional).”; “Pivotal — Funded, full-time, London.”; split Cryptographic verification’s proof/domain clauses and respectful-conduct’s welcome/direction clauses with periods; replace Legal alignment’s double-hyphen interruption with a comma. Preserve scientific meaning, all other paragraph text and connected Search consistency. This is not approval to rewrite historical seminar abstracts or remove all remaining punctuation.
+
+Only the current approved website may be publicly hosted. /test/ and /site/ exports, their payload/source/script files, and retired design alternatives must not be restored as public routes. Local history and source-management archives are not publication inputs. Use the publication inventory check described in START-HERE before release. Genuine current historical seminar/event entries and aliases forwarding to current destinations remain part of the approved site. Source-repository history, search-engine caches and third-party archives are separate exposure surfaces and must not be described as erased by a Pages deployment.

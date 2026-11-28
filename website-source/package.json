@@ -8,7 +8,8 @@
     "build": "astro build",
     "check": "astro check",
     "test:announcements": "node --experimental-strip-types --test tests/*.test.mjs",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check:publication": "node scripts/check-publication.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.3.1",
