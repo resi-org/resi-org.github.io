@@ -1,3 +1,7 @@
+## November 28 retired public exports
+
+/test/ and /site/ are obsolete and must not serve content. Their complete generated/source trees were removed from publication through PR447, including text payloads and scripts; all121 retired-URL checks return404. They are not current compatibility endpoints. npm run check:publication validates the reviewed dist HTML/current operational endpoints before a release. Existing aliases to current pages, unlisted current letterhead, current researcher role and canonical workshop/policy remain.
+
 ## Workshop alternatives offline — November27 current status
 
 The three RESI preview routes have been removed: sourcePR431/474a148; generated-onlyPR432/c392838; successfulPages46080516103 and exact API built revision. All nine tested old URL forms (slash/no slash/index.html) return404 without a program. Canonical workshop remains HTTP200 and byte-for-byte identical to selected compact release. Archived route wrappers/reusable designs remain outside page generation; do not restore public alternatives without Rachel’s new request.

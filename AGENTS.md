@@ -53,3 +53,8 @@ For new or changed layouts, compare the rendered result with an established page
 For application changes, run appropriate checks from website-source (`npm run check`, `npm run build` as applicable), inspect affected desktop/mobile layouts, interactions, links and search/metadata. Reuse existing checks; avoid tests that merely repeat trivial implementation. Verify live changes separately after authorized publication.
 
 Documentation-only work needs path/link/status review and `git diff --check`; a rebuild is unnecessary when application files are unchanged.
+
+
+## November 28 publication retirement override
+
+Rachel retired public /test/ and /site/ exports and exposed source files. Preserve historical material only in source/version history, never in generated hosting. Before every publication, build reviewed source and run npm run check:publication -- /absolute/publication-checkout from website-source/. Retired exports and unknown HTML must not be published. This overrides older instructions to preserve legacy export directories; current operational endpoints and aliases to current canonical pages remain.

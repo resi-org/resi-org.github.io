@@ -7,7 +7,7 @@ export const groups = [
     id: 'cryptographic-verification',
     name: 'Cryptographic verification',
     description:
-      'Develops methods that enable AI systems to provide convincing evidence that their answers meet appropriate standards of correctness. Mathematical claims may admit independently checked proofs; other domains require task-appropriate standards of correctness.',
+      'Develops methods that enable AI systems to provide convincing evidence that their answers meet appropriate standards of correctness. Mathematical claims may admit independently checked proofs. Other domains require task-appropriate standards of correctness.',
     lead: 'Shafi Goldwasser',
     leadHref: '/people#shafi-goldwasser',
     relatedPaperAnchors: ['models-that-prove-their-own-correctness'],
