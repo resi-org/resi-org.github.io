@@ -1,3 +1,11 @@
+## November 30 — all old Cloudflare RESI drafts offline
+
+Rachel signed into the existing account and authorized taking the old Cloudflare drafts down. Disabled the Production Worker URL and Preview URLs controls for the three known drafts plus two additional old RESI exports discovered in the account inventory: resi-draft, resi-draft-b, resi-draft-c-2, resi-draft-c and resi-draft-2. All ten switches remain off after fresh navigation; no custom domains/routes were present for these workers. This is a reversible public-access takedown, not deletion of saved worker versions. Do not re-enable these public endpoints without Rachel’s new request.
+
+Twenty direct HTTP checks (root, query and nested paths across five hosts) all return404 without old RESI copy. Current Home, canonical workshop and researcher-role HTML remain byte-identical to current production bd9e996. No resi.org publication, DNS change or unrelated Worker change was made. Exact local verification is in original workspace output/legacy-public-cleanup-2026-11-28/cloudflare-live-disabled-nov30.json; screenshots/settings evidence are in the master-content chat’s visualization folder.
+
+The earlier Cloudflare sign-in blocker is resolved. The separate other-account Sites preview, public GitHub history/privacy work, and Search Console/cache work remain open under ED2/PUB1. Do not claim a completed global erasure.
+
 ## November 28 — requested punctuation edits and obsolete public text retirement
 
 Rachel explicitly requested removal of older website text from public reach. The old /test/ export and exposed /site/ source tree are retired, including their HTML, Next payload text, scripts and assets. They must never be copied to a publication checkout again. Historical source/recovery records remain separate from the hosted website. This overrides older launch guidance that preserved these public paths. Current compatibility aliases may still forward to current pages; operational form/Zoom/reading-group aliases remain current.
