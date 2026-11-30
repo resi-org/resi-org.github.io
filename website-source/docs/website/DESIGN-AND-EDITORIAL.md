@@ -37,6 +37,12 @@ The Events detail card centers the combined title/location block in the same gri
 
 Current conventions for resi.org, incorporating C.2 and subsequent approved changes. Implemented shared styles are the visual reference. Earlier draft guidance does not automatically override later decisions.
 
+## Homepage intro without event feature — November 30 approved
+
+Rachel requested removal of the December4 workshop from the Home introduction, retaining it only in the normal Announcements feed on Home. The opening is now the institute heading, full-width introduction prose and the existing four participation actions, within the established600px shell. Reuse the existing type/line heights and natural paragraph gaps:20/15px above520px,16/12px on phones; preserve current action wrapping. No empty event column or feature-sized spacer. The workshop remains on Events and its canonical detail page. Do not restore an event in the intro without a new explicit request.
+
+This supersedes the November5 featured placement, its mobile alternatives, the November17 column-balancing rules and the unpublished November30 feature-title preview (draft PR452). Their historical records below are retained for provenance. Announcements position, three-entry selection policy, event data/card styling and all other sections are unchanged.
+
 ## Shared visual system
 
 - November27 clarification from Rachel: new pages, sections and components inherit this system by default. Established typography, dimensions, spacing, widths, action styles, colors and responsive rules are requirements. Do not create independent visual settings merely because a page is new or a different size seems more readable. Exceptions require Rachel's explicit direction, with the precise scope recorded here; ordinary approval of content or a page is not approval of an undisclosed departure. When a requested treatment is genuinely absent, surface the missing design decision for review. Verify rendered equivalent content roles against an established page at the same viewport, including computed typography and button/layout dimensions. Reusing Base or shared components is necessary but does not excuse overriding their design locally. State clearly whether evidence describes a local preview or live production.
@@ -199,7 +205,7 @@ Use one shared News record; no separate Home entry or routine placement question
 
 Current report copy approved by Rachel November 4: the Anthropic/FlashProve News record and shorter Home description are in `content/updates/2026-11-02-provable-inference.md`, preserving her exact wording including commas. The [reference findings](references/news-listings-2026-11-04/report.md) and [authorship wording evidence](references/news-listings-2026-11-04/authorship-wording.md) remain research observations/recommendations; later copy approval does not make every recommendation mandatory.
 
-## Homepage workshop placement — November 5
+## Historical homepage workshop placement — November 5; superseded November 30
 
 Rachel approved publication of the reviewed balanced layout: the full-width institute heading sits above a 600px opening with introduction text left and a featured workshop card right. Save the date appears once inside that box above the workshop details, without Events. Natural paragraph/card spacing aligns the prose/card bottoms. Three actions occupy the full center width below both columns, including See all events and seminars → /events, wrapping when needed. This is a scoped Home feature treatment; the normal shared event card on Events and in Announcements retains its established labels, styling and action. The same selected workshop record appears in both intro and the ordinary three-entry Announcements feed, with distinct accessible heading IDs.
 
@@ -234,7 +240,7 @@ Learn more precedes Interest form visually and in keyboard order. Home’s featu
 
 November16 workshop founders: synchronize one/two-line names using per-card inline-size containment and a10.1em surname-break threshold. Shafi / Goldwasser, Adam Tauman / Kalai, Vinod / Vaikuntanathan. Keep existing type, portrait sizes and three-column layout.
 
-## Home feature width and prose rhythm — approved November17
+## Historical Home feature width and prose rhythm — November17; feature removed November30
 
 Use1.035:1 intro columns with the existing20px gap throughout the side-by-side layout above520px. At full width the card left matches the reading-group action edge; as the shell narrows both columns shrink without reverting to the old proportions. Rachel clarified that readable paragraph spacing takes precedence over exact matching column bottoms. Prose keeps20px then15px gaps and aligns to its natural height, instead of expanding gaps to match the card. At520px/below retain the stacked layout and16/12px paragraph gaps. Keep text, type, card treatments and right edge unchanged. This supersedes the prior1.15:1 split and the matched-bottoms rule when it would stretch prose gaps.
 
