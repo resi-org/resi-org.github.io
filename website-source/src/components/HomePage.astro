@@ -5,14 +5,13 @@ import Base from '../layouts/Base.astro';
 import ResearchAreaCards from '../components/ResearchAreaCards.astro';
 import ResearchTeamMosaic from '../components/ResearchTeamMosaic.astro';
 import Arrow from '../components/Arrow.astro';
-import { type EventEntry, getAnnouncements, fmtDay } from '../lib/announcements';
+import { getAnnouncements, fmtDay } from '../lib/announcements';
 import { selectHomepageAnnouncements } from '../lib/event-announcement-policy';
 import { external } from '../lib/external';
 import SectionLinks from './SectionLinks.astro';
 import WorkshopCallout from './WorkshopCallout.astro';
 import { institute, researchAgenda } from '../data/institute';
 const entries = selectHomepageAnnouncements(await getAnnouncements());
-const featuredWorkshop = entries.find((entry): entry is EventEntry => entry.category === 'Events' && entry.anchor === 'workshop');
 const people = await getCollection('people');
 // Every non-founder People profile with a photo joins automatically on rebuild.
 // Preserve the current research-first order; Operations follows in the rotation.
@@ -35,13 +34,6 @@ const founders = people
         <br />
         Responsible Superintelligence
       </h1>
-      {featuredWorkshop && (
-        <section class="home-featured-workshop" aria-labelledby="save-date-heading">
-          <WorkshopCallout headingId="featured-workshop-heading" event={featuredWorkshop} integrated featured lineup="names">
-            <h2 slot="heading" id="save-date-heading">Save the date</h2>
-          </WorkshopCallout>
-        </section>
-      )}
       <div class="hero-copy">
         <p class="hero-description">
           RESI is an independent nonprofit AI safety research institute based in Cambridge, Massachusetts, where
@@ -231,10 +223,10 @@ const founders = people
   }
   .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.035fr) minmax(0, 1fr);
-    grid-template-areas: "title title" "copy event" "actions actions";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "copy" "actions";
     align-items: start;
-    gap: 0 20px;
+    gap: 0;
   }
   .hero-grid > * {
     min-width: 0;
@@ -269,7 +261,7 @@ const founders = people
     .hero-actions { grid-template-columns: minmax(0, 1fr); }
   }
   @media (min-width: 521px) {
-    /* Let prose set its own rhythm rather than stretching gaps to match the card. */
+    /* Preserve the established natural paragraph rhythm. */
     .hero-copy {
       align-self: start;
       display: grid;
@@ -284,22 +276,6 @@ const founders = people
     }
     .hero-copy .safe-definition { margin-top: 0; }
     .hero-copy .mission-bridge { margin-top: 15px; }
-    .home-featured-workshop {
-      align-self: stretch;
-      display: flex;
-    }
-  }
-  .home-featured-workshop {
-    grid-area: event;
-    container-type: inline-size;
-  }
-  .home-featured-workshop #save-date-heading {
-    font: 700 26.25px/1.18 var(--serif);
-    letter-spacing: -.01em;
-    grid-column: 1 / -1;
-    grid-row: 1;
-    margin: 0;
-    color: var(--accent);
   }
   @media (max-width: 600px) {
     #hero-title { font-size: clamp(34.1px, 6.6vw, 44px); }
@@ -308,13 +284,6 @@ const founders = people
     .hero-copy .hero-mission { margin-top: 16px; }
     .hero-copy .mission-bridge { margin-top: 12px; }
     #hero-title { font-size: clamp(29.7px, 6.875vw, 36.3px); }
-    .hero-grid {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: "title" "event" "copy" "actions";
-    }
-    .home-featured-workshop {
-      margin-bottom: 27px;
-    }
   }
   .home-announcements .announcement-list {
     margin-top: 0;
