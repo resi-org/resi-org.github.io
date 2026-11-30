@@ -39,7 +39,7 @@ const announcementCard = showMore && !featured;
 
 <aside class:list={['announcement-item', 'workshop-card', { 'past-event': !isUpcoming, 'featured-event': featured, 'detail-event': detailCard, 'announcement-event': announcementCard }]} aria-labelledby={headingId}>
   <slot name="heading" />
-  {!detailCard && <p class="announcement-meta workshop-kicker">
+  {!detailCard && !featured && <p class="announcement-meta workshop-kicker">
     {!featured && !detailCard && <span>Events</span>}
     {labels.filter(label => (!featured && !detailCard) || label !== 'Save the date').map(label => <span class:list={{ 'workshop-save-date': label === 'Save the date' }}>{label}</span>)}
   </p>}
@@ -262,7 +262,7 @@ const announcementCard = showMore && !featured;
   }
 
   .featured-event .workshop-lineup-names {
-    grid-row: 4;
+    grid-row: 3;
   }
   @media (min-width: 651px) {
     .featured-event .workshop-lineup-names .workshop-lineup-name {
@@ -406,17 +406,11 @@ const announcementCard = showMore && !featured;
     gap: 18px 12px;
     padding: 20px 16px;
   }
-  .featured-event .workshop-kicker {
-    grid-row: 2;
-    gap: 0;
-    white-space: normal;
-    flex-wrap: wrap;
-  }
   .featured-event .workshop-main {
     display: contents;
   }
   .featured-event .workshop-description {
-    grid-row: 3;
+    grid-row: 2;
     grid-column: 2;
     --workshop-title-size: 20px;
     align-self: center;
@@ -424,7 +418,7 @@ const announcementCard = showMore && !featured;
   }
   .featured-event .workshop-action {
     grid-column: 1 / -1;
-    grid-row: 5;
+    grid-row: 4;
     block-size: auto;
     inline-size: auto;
     padding: 0;
@@ -435,10 +429,10 @@ const announcementCard = showMore && !featured;
     gap: 10px;
   }
   .featured-event .workshop-summary {
-    grid-row: 4;
+    grid-row: 3;
   }
   .featured-event .workshop-date {
-    grid-row: 3;
+    grid-row: 2;
     grid-column: 1;
     padding-right: 0;
   }
@@ -466,16 +460,15 @@ const announcementCard = showMore && !featured;
   }
 
   @media (max-width: 520px) {
-    /* Match the normal card rhythm; keep the feature heading and label close. */
+    /* Keep the compact card rhythm below the featured heading. */
     .workshop-card.featured-event { row-gap: 10px; }
-    .featured-event .workshop-kicker { margin-top: -4px; }
   }
 
   @media (min-width: 521px) {
     .workshop-card.featured-event {
       padding-block: 16px;
       row-gap: 10px;
-      grid-template-rows: repeat(5, max-content);
+      grid-template-rows: repeat(4, max-content);
       align-content: space-between;
     }
   }
