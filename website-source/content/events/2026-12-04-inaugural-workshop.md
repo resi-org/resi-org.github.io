@@ -87,7 +87,7 @@ speakers:
     talkTitle: "The urgent need for verifiable claims about AI and compute to untrusting parties"
   - name: "Nickolai Zeldovich"
     affiliation: "MIT"
-    talkTitle: "Verifying the xv6 OS kernel on RISC-V: Extending concurrent separation logic to the hardware level"
+    talkTitle: "Verifying critical concurrent systems software"
 hostsLabel: "Hosted by RESI co-founders"
 hosts:
   - "Shafi Goldwasser"
