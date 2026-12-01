@@ -1,3 +1,9 @@
+## December 1 — government-issued ID requirement and ARIA capitalization
+
+Rachel approved four separate intro-fact lines: Friday, December 4, 2026; Cambridge, MA · In person only; 9am–5pm · Breakfast from 8:30am; Government-issued ID required for check-in. WorkshopLayoutPreview.astro keeps the existing IBM Plex Sans12.75px/600/1.65 styling and3px line gap, removing duplicate check-in wording from the timing line. Nicola Greco’s canonical panel affiliation is now ARIA, matching Rachel’s earlier request; both Search fields update automatically.
+
+Implemented in isolated /private/tmp/resi-workshop-id-dec1 / codex/workshop-id-dec1 from sourcefb2a003/main7878a5e. Check66files/zero diagnostics, build, diff and mandatory check:publication passed.1280/390/320px actual browser review confirms four lines, matching computed type/color and no overflow;26 sessions preserved. Strict generated comparison proves only approved workshop facts/ARIA and two Search capitalization replacements changed; all other HTML exactly matches current production. New scoped workshopCSS only; photos/credits/times/links and recent Home/Events updates preserved. Evidence output/proof/{scope.json,preview-layout.json,audit-and-stage.py,check.log,build.log}. Source/publication merges and live verification pending. UnrelatedPR150 and dirty root checkout preserved.
+
 ## December 1 — mobile Home order and workshop information PUBLISHED AND LIVE VERIFIED
 
 SourcePR472 merged6b68e7ac42c1fcadb2dc7b86f34c9d75de1301b8 (application32a29c3); generated-onlyPR473 merged4106aeb21e49fcb0f90229c28b2d81e2ca00fb86. Pages46692707751 succeeded and API confirms the exact built revision. Actual Home/workshop/Search/newHomeCSS match reviewed release bytes; Events/People remain unchanged. Mandatory publication check passed, with retired/source-only/preview directories absent.

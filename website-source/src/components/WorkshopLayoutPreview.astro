@@ -104,7 +104,8 @@ const programEntries = workshopProgram.map((session) => {
         <div class="workshop-facts" aria-label="Date, time, location and attendance">
           <span><time datetime={event.start.toISOString().slice(0, 10)}>{date}</time></span>
           <span class="workshop-location">{event.location}{event.attendanceLabel && <> · {event.attendanceLabel}</>}</span>
-          <span class="workshop-hours">9am–5pm · Check-in and breakfast from 8:30am</span>
+          <span class="workshop-hours">9am–5pm · Breakfast from 8:30am</span>
+          <span>Government-issued ID required for check-in</span>
         </div>
       </div>
       {event.registrationStatus && <div class="workshop-registration-status">
@@ -351,17 +352,15 @@ const programEntries = workshopProgram.map((session) => {
   .workshop-join-label { margin: 0; }
   .workshop-facts {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     align-items: baseline;
-    gap: 3px 8px;
+    gap: 3px;
     margin-top: 24px;
     color: var(--ink);
     font-size: 12.75px;
     font-weight: 600;
     line-height: 1.65;
   }
-  .workshop-location::before { content: "· "; white-space: pre; }
-  .workshop-hours { flex-basis: 100%; }
   .workshop-hero > .workshop-invitation { margin-top: 24px; }
   .workshop-registration-status { margin-top: 24px; }
   .workshop-registration-status .registration-explanation { margin: 6px 0 0; }
@@ -490,9 +489,7 @@ const programEntries = workshopProgram.map((session) => {
     .workshop-subtitle, .workshop-join-label { font-size: 21px; }
     .workshop-subtitle { font-size: 19.5px; margin-top: 15px; }
     .workshop-invitation { gap: 15px; }
-    .workshop-facts { flex-direction: column; gap: 3px; margin-top: 21px; }
-    .workshop-location::before { content: none; }
-    .workshop-hours { flex-basis: auto; }
+    .workshop-facts { margin-top: 21px; }
     .workshop-hero > .workshop-invitation { margin-top: 21px; }
     .speaker-list > li { grid-template-columns: 132px minmax(0, 1fr); gap: 18px; }
     .speaker-list .talk-title, .speaker-list .talk-pending { font-size: 14.5px; }
