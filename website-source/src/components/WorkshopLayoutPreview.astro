@@ -107,7 +107,10 @@ const programEntries = workshopProgram.map((session) => {
           <span class="workshop-hours">9am–5pm · Check-in and breakfast from 8:30am</span>
         </div>
       </div>
-      {event.registrationStatus && <p class="workshop-registration-status"><strong>{event.registrationStatus.label}</strong>{' '}{event.registrationStatus.message}</p>}
+      {event.registrationStatus && <div class="workshop-registration-status">
+        <p><strong>{event.registrationStatus.label}</strong></p>
+        <p class="schedule-note registration-explanation"><em>{event.registrationStatus.message}</em></p>
+      </div>}
       {event.interestUrl && <div class="workshop-invitation">
         <p class="workshop-join-label">Join us:</p>
         <a class="workshop-interest" href={event.interestUrl} target="_blank" rel="noopener noreferrer">
@@ -359,6 +362,7 @@ const programEntries = workshopProgram.map((session) => {
   .workshop-hours { flex-basis: 100%; }
   .workshop-hero > .workshop-invitation { margin-top: 24px; }
   .workshop-registration-status { margin-top: 24px; }
+  .workshop-registration-status .registration-explanation { margin: 6px 0 0; }
   .interest-note { margin: 12px 0 0; max-width: 60ch; text-wrap: balance; color: var(--muted); font-size: 12px; line-height: 1.65; }
   .conduct-link { margin: 24px 0 0; font: 700 12px/1.65 var(--sans); }
   .balanced-conduct-spacing > :global(#directions) { padding-bottom: 0; }

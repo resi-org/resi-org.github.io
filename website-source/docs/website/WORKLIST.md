@@ -1,3 +1,7 @@
+## December 1 — registration notice hierarchy
+
+Rachel requested the capacity explanation on a separate line, matching “Session times are subject to change.” Implemented on isolated codex/workshop-registration-layout-dec1 / /private/tmp/resi-workshop-registration-layout-dec1 from source49ccb5d/main5e97c22. Bold12.75px registration-closed line retained; explanation now uses the existing schedule-note class and em markup,12px IBM Plex Sans italic400/19.8pxleading/muted color, with a6px gap. Actual1280/390px local browser measurements match the Program note exactly and show no overflow. Text is unchanged; strict generated comparison preserves every Program/tail byte after scoped identifiers and all otherHTML. Check65files/zero diagnostics, build, diff and mandatory check:publication pass. Generated scope: workshopHTML and new Cz82rY9Eworkshop stylesheet only. Homepage comparisons remain separate/unpublished. Source/generated PRs and actual live verification pending.
+
 ## December 1 — workshop capacity, construction approach and Andrew Lo
 
 Rachel explicitly authorized publication of the clear workshop updates: prominent closed-registration/capacity notice, construction approach via sweetgreen, and Andrew Lo (MIT) on Shafi Goldwasser’s Academia and AI Safety panel. Implemented in isolated /private/tmp/resi-workshop-arrival-capacity-dec1 on codex/workshop-arrival-capacity-dec1 from source47ae4ee/main44a6a92. Original dirty checkout, unrelatedPR150 and other previews are preserved.
