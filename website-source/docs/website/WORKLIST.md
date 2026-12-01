@@ -1,3 +1,9 @@
+## December 1 — Dylan portrait centering refinement
+
+Rachel asked for Dylan to be a little better centered. His compact portrait’s horizontal transform origin changes20%→0%, a rightward shift of0.864px in the54px desktop frame (proportional on phones). Zoom1.08, vertical origin/position, original image bytes and Katherine Taylor credit stay unchanged. The existing scale covers both frame edges; no background fill, image edits or new shared CSS introduced. Source src/data/workshop-compact-portraits.ts only; taller offline alternative and People/Home portraits unaffected.
+
+Isolated /private/tmp/resi-workshop-id-dec1 / codex/workshop-dylan-center-dec1 from source13d1de4/main3f08636.66-file check/zero diagnostics, build/diff and mandatory publication inventory pass. Strict comparison proves only Dylan’s single inline style changes in canonical workshopHTML; all other generated HTML/assets unchanged. Live-before and actual local desktop/mobile visual review confirm full-frame coverage, preserved image dimensions/vertical position and no overflow. Current51.2266px mobile portrait frame follows existing responsive rules. Evidence output/proof/{dylan-scope.json,dylan-preview.json,dylan-check.log,dylan-build.log}. Publication/live verification pending. Temporary local preview4547 only; no public preview route. All prior registration/link/ID/ARIA and program changes preserved.
+
 ## December 1 — final workshop links and line break PUBLISHED AND LIVE VERIFIED
 
 Rachel’s latest refinements are live: the complete Sign up for the waiting list phrase links to the supplied form and starts on a new line beneath the capacity explanation, retaining italic12px/1.65 styling. In arrival directions, only sweetgreen is linked; (201 Galileo Galilei Way) is plain text. All wording and destination URLs are unchanged. The earlier government-issued ID requirement and ARIA capitalization remain.
