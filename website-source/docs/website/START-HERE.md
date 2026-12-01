@@ -1,3 +1,9 @@
+## December 1 — homepage shortcut PREVIEW ONLY; workshop notice refinement live
+
+Rachel preferred the local right-hand workshop block and requested the final intro paragraph run full-width underneath. Current local1f4ac3d / codex/home-workshop-access-options-dec1 / /private/tmp/resi-home-workshop-access-options-dec1, http://127.0.0.1:4540/previews/home-workshop-sidebar/ (banner comparison same host /previews/home-workshop-banner/). Both unpublished/noindex; local server retained for review. No Home publication or application merge. Build/check68files, shared-type comparison, content fidelity and320–1280px responsive checks pass. Do not publish the preview routes/build; only extract a selected canonical treatment after authorization. Details in WORKLIST and local brief.
+
+Separate requested workshop registration formatting is published/live verified: sourcePR463/b4b5603, productionPR464/64a720f; successfulPages46681348808 and exact public-build comparison. Bold Registration is closed remains; capacity explanation is a new line using the exact existing Program-note12pxitalic/muted style. No wording/program/portrait/otherpage changes; Home byte-identical. See CHANGELOG. Preserve unrelatedPR150, previews and dirty original checkout.
+
 ## December 1 — workshop capacity, construction approach, panel and overview title live
 
 Rachel’s requested updates are published and live verified. Registration is closed at capacity; construction approach goes first to sweetgreen at201GalileoGalileiWay, then to Akamai. Andrew Lo (MIT) joins Shafi’s Academia and AI Safety panel with the official MIT Sloan portrait; no qualifying photographer credit was found for the exact photo, existing8credits preserved. Rachel clarified that “How science enables safety by design” is Adam Tauman Kalai’s09:45overview; Adam Gleave remains unchanged.
