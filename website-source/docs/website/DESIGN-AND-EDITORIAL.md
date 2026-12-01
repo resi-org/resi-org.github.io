@@ -1,3 +1,7 @@
+## Academia panel title — December 1
+
+Rachel requested the complete “(whose responsibility is it anyway?)” parenthetical begin on a new line after “Academia and AI Safety.” Preserve canonical plain title text and existing font/size; insert a rendering-only break in the workshop timetable heading. Allow natural wrapping at the narrowest phone widths rather than overflow or a local type-size change. Other headings retain natural wrapping.
+
 ## Workshop registration explanation — December 1 refinement
 
 Rachel requested “Registration is closed.” on its own bold line and the capacity explanation beneath, matching the Program’s “Session times are subject to change.” Reuse `.schedule-note` and `em`:12px italic400 IBM Plex Sans/1.65/muted, with6px above. The earlier same-line body treatment is superseded only for this explanation. Wording and24px gap above the complete status group remain unchanged.
