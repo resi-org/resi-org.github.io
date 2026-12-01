@@ -1,3 +1,11 @@
+## December 1 — homepage box spacing and type refinement
+
+Rachel requested more even spacing, the screenshot’s bold green date/workshop label, a slightly larger or heavier title, and Program and directions at the same weight as the intro buttons. She clarified that the date/label must stay on one line wherever they fit, with wrapping only when narrower widths require it, and asked for equal space above/below the title.
+
+Implemented locally in /private/tmp/resi-home-workshop-box-refinement-dec1 / codex/home-workshop-box-refinement-dec1 from source4aaceba/mainb682358: consistent9px vertical gaps; label700/var(--accent) exactly matching existing workshop-kicker; title16.5→17.25px, retaining Cardo700/1.4; action500 exactly matching the intro buttons. Metadata inter-item/separator spacing7.5→6px gives the bold label enough room in the unchanged225px box with unchanged padding. No forced date/label stack; flex wrapping remains available. Actual1280–320px has one metadata row,240px wraps naturally with no overflow. Content, links, surrounding layout, fonts outside the box and workshop page are unchanged.
+
+Astrocheck66files/zero diagnostics, build/diff and mandatory check:publication passed. Generated comparison proves HomeHTML differs only in its stylesheet reference; all otherHTML identical. NewCSSasset index.BCUNQQWr.css. Actual preview measurements verify both title gaps9px, label700/#28513f matching the reference, action500 matching buttons, and no box/page overflow at1280/651/650/520/390/320/240px. Separate source/generated publication and actual live verification pending. Preserve unrelatedPR150, original dirty checkout and offline design history.
+
 ## December 1 — narrower homepage shortcut and panel title PUBLISHED AND LIVE VERIFIED
 
 Rachel’s requested narrower block and publication are complete. Source application370f8ab (with panel-break applicationcc4f1c1), sourcePR466 merged23f606a6158dabd842ab0e73ec50ec43d0b7114e. Generated-onlyPR467 mergedb682358aab0ab70dcc7c0cbffb3eea718e1006c4; Pages46684486422 succeeded and API confirms that exact revision built. Production changes only index.html, workshopHTML and _astro/index.ChJCCsnW.css. Mandatory publication check passed; no public preview/source/retired exports restored.
