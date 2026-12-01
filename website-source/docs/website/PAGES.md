@@ -151,3 +151,7 @@ November27 canonical workshop adoption: `src/pages/workshops/safe-by-design-supe
 November27 compact square framing: `src/data/workshop-compact-portraits.ts` owns compact-only overrides and the supplied wider Nickolai asset; exact People portrait/framing is used for Anat. Preserve independent larger/canonical crops and host references. See layout-options brief for publication evidence.
 
 November 27 About navigation: shared page-sections.ts uses How we define success for the success-section link (desktop hover and collapsed/mobile contents). The section itself remains What success will look like at #progress. See CHANGELOG for publication evidence.
+
+December1 registration status: Home shortcut, Home Announcements, Events workshop card, canonical workshop detail and event Search entry all read the canonical event registrationStatus. Current label Registration is closed.; card plumbing is EventEntry/getAnnouncements → WorkshopCallout. Detail/shortcut/Search already carried it; December1 follow-up adds the missing shared-card label. Broader Events preview must retain this when integrating current source. Release evidence: CHANGELOG.
+
+December1 follow-up: workshop announcement metadata now omits Save the date; upcoming shared Home/Events cards put Registration is closed. directly beneath Learn more. Other event/shortcut/detail copy remains unchanged.

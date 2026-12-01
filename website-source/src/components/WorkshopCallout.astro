@@ -53,11 +53,12 @@ const announcementCard = showMore && !featured;
       <Heading id={headingId}><a class="workshop-title-link" href={detailsHref}>{event.title.split(/\s+/).map((word, index) => <>{index > 0 && ' '}<span>{word}</span></>)}</a></Heading>
       {isUpcoming && <p class="workshop-detail">{event.location}</p>}
     </div>
-    {isUpcoming && (event.interestUrl || detailCard || showMore) && <div class="workshop-action">
+    {isUpcoming && (event.interestUrl || detailCard || showMore || event.registrationStatus) && <div class="workshop-action">
       {(detailCard || announcementCard) && <a class="button workshop-details-link" href={detailsHref} aria-label={`Learn more about ${event.title}`}>
         <span>Learn more</span><Arrow />
       </a>}
       {featured && showMore && <a class="workshop-more" href={detailsHref} aria-label={`Learn more about ${event.title}`}><span>Learn more</span><Arrow /></a>}
+      {event.registrationStatus && <p class="workshop-detail workshop-registration-status"><strong>{event.registrationStatus.label}</strong></p>}
       {event.interestUrl && <a class="workshop-link" href={event.interestUrl} target="_blank" rel="noopener noreferrer">
         {event.interestLabel || 'Interest form'} <Arrow />
       </a>}
@@ -513,6 +514,7 @@ const announcementCard = showMore && !featured;
       flex-direction: row; flex-wrap: wrap; gap: 9px;
     }
     :is(.detail-event, .announcement-event) .workshop-action > a { width: auto; }
+    .workshop-action > .workshop-registration-status { flex-basis: 100%; }
     .detail-event .workshop-lineup { grid-row: 4; }
     .announcement-event .workshop-action { grid-row: 4; align-self: start; }
     .announcement-event .workshop-lineup-names { grid-column: 1 / -1; }

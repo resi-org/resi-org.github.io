@@ -54,7 +54,7 @@ attendanceLabel: "In person only"
 registrationStatus:
   label: "Registration is closed."
   message: "We’re at capacity and regret that we can’t accommodate additional attendees."
-announcementLabel: "Save the date · Inaugural workshop"
+announcementLabel: "Inaugural workshop"
 anchor: "workshop"
 speakersLabel: "Confirmed speakers"
 speakers:
