@@ -192,7 +192,7 @@ const entries = [
     title: event.data.title,
     url: event.data.detailsHref || `/events#${event.data.anchor || `event-${event.id}`}`,
     category: 'Events',
-    text: [event.data.description, event.data.overview, event.data.location, event.data.attendanceLabel, event.data.announcementLabel,
+    text: [event.data.registrationStatus?.label, event.data.registrationStatus?.message, event.data.description, event.data.overview, event.data.location, event.data.attendanceLabel, event.data.announcementLabel,
       ...event.data.panels.flatMap((title) => [title, event.data.panelDescriptions[title],
         event.data.panelDetails[title] && `${event.data.panelDetails[title].participants.map((person) => person.affiliation ? `${person.name} (${person.affiliation})` : person.name).join(', ')}.`,
         event.data.panelDetails[title]?.moderator && `Moderated by ${event.data.panelDetails[title].moderator}.`]),

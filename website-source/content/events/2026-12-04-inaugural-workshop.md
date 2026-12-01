@@ -28,6 +28,8 @@ panelDetails:
         affiliation: "OpenAI"
       - name: "Zico Kolter"
         affiliation: "CMU"
+      - name: "Andrew Lo"
+        affiliation: "MIT"
       - name: "Jacob Tsimerman"
         affiliation: "MAISI, University of Toronto"
     moderator: "Shafi Goldwasser"
@@ -49,6 +51,9 @@ start: 2026-12-04
 timeLabel: "Full day"
 location: "Cambridge, MA"
 attendanceLabel: "In person only"
+registrationStatus:
+  label: "Registration is closed."
+  message: "We’re at capacity and regret that we can’t accommodate additional attendees."
 announcementLabel: "Save the date · Inaugural workshop"
 anchor: "workshop"
 speakersLabel: "Confirmed speakers"
