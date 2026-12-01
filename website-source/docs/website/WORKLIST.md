@@ -1,3 +1,11 @@
+## December 1 — Dylan centering PUBLISHED AND LIVE VERIFIED
+
+Rachel’s requested subtle rightward portrait adjustment is live. SourcePR489 mergeda97e389f9c50abfa10904bb7242b240668ec7bbf (application6686efc); generated-onlyPR488 merged270c6c377b0efca603cb949eb36c2e0e54b946eb. Pages46761165620 succeeded and API reports that exact revision built. Actual workshop matches reviewed release bytes; Home/Events/People/Search/stylesheet remain unchanged.
+
+Fresh live1280/390px checks confirm horizontal origin0%, zoom1.08, unchanged photoURL/vertical position and full frame coverage with no overflow. Native image dimensions remain58.32px over54px desktop and55.3247px over51.2266px mobile; only relative horizontal position changes. Actual default-width live screenshot visually confirms the improved framing with neighboring speakers. Katherine Taylor credit and all program/content/other portraits remain untouched. Previous66-file check/build/diff/publication inventory and strict one-inline-style scope comparison pass.
+
+Evidence /private/tmp/resi-workshop-id-dec1/output/proof/{dylan-scope.json,dylan-preview.json,dylan-live-layout.json,dylan-live-files.json,dylan-live.png,dylan-deployment.log}. Final proof is the native viewport screenshot, not earlier clip attempts. Default viewport restored, temporary QA tab closed, retained live workshop refreshed at Dylan’s session and owned4547server stopped. Original dirty checkout, unrelatedPR150 and other work preserved. Supersedes the preparation entry’s publication-pending status. No alternative public preview route created or restored.
+
 ## December 1 — Dylan portrait centering refinement
 
 Rachel asked for Dylan to be a little better centered. His compact portrait’s horizontal transform origin changes20%→0%, a rightward shift of0.864px in the54px desktop frame (proportional on phones). Zoom1.08, vertical origin/position, original image bytes and Katherine Taylor credit stay unchanged. The existing scale covers both frame edges; no background fill, image edits or new shared CSS introduced. Source src/data/workshop-compact-portraits.ts only; taller offline alternative and People/Home portraits unaffected.
