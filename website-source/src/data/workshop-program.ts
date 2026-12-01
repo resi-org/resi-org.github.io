@@ -15,7 +15,7 @@ export const workshopProgram: Session[] = [
   { start: '08:30', end: '09:00', kind: 'arrival', title: 'Check-in and breakfast' },
   { start: '09:00', end: '09:30', kind: 'remarks', title: 'RESI: What is safe by design?', speaker: 'Shafi Goldwasser' },
   { start: '09:30', end: '09:45', kind: 'talk', speaker: 'Boaz Barak' },
-  { start: '09:45', end: '09:55', kind: 'overview', title: 'Introducing RESI / research overview', speaker: 'Adam Tauman Kalai' },
+  { start: '09:45', end: '09:55', kind: 'overview', title: 'How science enables safety by design', speaker: 'Adam Tauman Kalai' },
   { start: '09:55', end: '10:25', kind: 'spotlights' },
   { start: '10:25', end: '10:50', kind: 'break', title: 'Coffee break' },
   { start: '10:50', end: '11:05', kind: 'talk', speaker: 'Yael Tauman Kalai' },
