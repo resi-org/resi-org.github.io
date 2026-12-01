@@ -1,3 +1,7 @@
+## Temporary homepage workshop shortcut — December 1 approved
+
+Rachel explicitly approved a compact right-hand shortcut to the December4 workshop, superseding the November30 intro-feature removal only for this temporary treatment. Use the existing600px homepage shell:225px shortcut,355px opening paragraph/definition and20px gutter above650px; final bridge paragraph and four actions full-width beneath. Below that existing breakpoint, stack the shortcut after the institute heading. Preserve all current Home copy and typography. The shortcut inherits ordinary News card title16.5pxCardo700/1.4,11.25pxmeta, shared SectionLinks12.75px and existing workshop hairline/tint. It says Program and directions and Registration is closed; no speaker list, signup, large Save the date card or global-nav change. Canonical event data supplies facts. Existing build-time event timing suppresses this shortcut after the workshop day on the next rebuild, restoring the one-column intro. This is an approved limited homepage layout, not a new sitewide card/type standard. Local banner/wider-block comparisons are superseded and remain offline.
+
 ## Academia panel title — December 1
 
 Rachel requested the complete “(whose responsibility is it anyway?)” parenthetical begin on a new line after “Academia and AI Safety.” Preserve canonical plain title text and existing font/size; insert a rendering-only break in the workshop timetable heading. Allow natural wrapping at the narrowest phone widths rather than overflow or a local type-size change. Other headings retain natural wrapping.
