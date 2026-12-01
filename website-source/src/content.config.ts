@@ -178,6 +178,10 @@ const events = defineCollection({
     // Approved detail-page copy; compact announcement cards keep description.
     overview: z.string().trim().min(1).optional(),
     interestNote: z.string().trim().min(1).optional(),
+    registrationStatus: z.object({
+      label: z.string().trim().min(1),
+      message: z.string().trim().min(1),
+    }).optional(),
     panels: z.array(z.string().trim().min(1)).optional().default([]),
     panelDescriptions: z.record(z.string(), z.string().trim().min(1)).optional().default({}),
     panelDetails: z.record(z.string(), z.object({

@@ -1,3 +1,7 @@
+## Workshop attendance status — December 1
+
+Rachel requested a prominent registration-closed/capacity notice on the workshop page. Place the concise status after the date/time/location facts and before section navigation, inheriting shared body type/color/leading; bold only the first sentence and use the existing24pxintro gap. No new banner treatment, form or admission promise. Preserve the November25signup removal. Construction approach belongs directly after the address; Andrew Lo’s panel portrait uses the approved uniform-square treatment. Homepage access remains a recommendation awaiting review, not authorization to restore the retired intro card.
+
 ## Workshop alternatives offline — November27 current status
 
 The three RESI preview routes have been removed: sourcePR431/474a148; generated-onlyPR432/c392838; successfulPages46080516103 and exact API built revision. All nine tested old URL forms (slash/no slash/index.html) return404 without a program. Canonical workshop remains HTTP200 and byte-for-byte identical to selected compact release. Archived route wrappers/reusable designs remain outside page generation; do not restore public alternatives without Rachel’s new request.
