@@ -1,3 +1,11 @@
+## December 1 — homepage box refinement PUBLISHED AND LIVE VERIFIED
+
+Rachel’s spacing/type requests and clarifications are fulfilled. SourcePR469 merged651befab590bcd31e14a82d372835590253ccd4d (application5059856); generated-onlyPR470 merged782cdc11ec07c23965d1801aa7713825cf897ecb. Pages46689451317 succeeded; API reports that exact revision built. Actual Home/newCSS/workshop bytes match the reviewed release. Generated scope is Home’s stylesheet reference plus index.BCUNQQWr.css only; homepage markup/copy, all otherHTML and program content are unchanged.
+
+Live1280/390px verifies9px immediately above/below the title, metadata700/#28513f matching the existing workshop kicker, title17.25px and action500 matching intro buttons. Date/label share one row at ordinary widths;240px live check confirms natural wrapping without overflow.225px box/padding and surrounding355/600px layout preserved. Dark-mode preview matches the reference accent as well. Native Program and directions opens the canonical26-session workshop. Earlier66-file Astrocheck/build/diff/publication checks passed; no additional logic/policy changes or new tests. No forms submitted.
+
+Proof in /private/tmp/resi-home-workshop-box-refinement-dec1/output/proof/{scope.json,preview-layout.json,title-gaps.json,preview-dark.json,live-files.json,live-layout.json,live-desktop.png,live-box.png}. The cropped live-box screenshot retains institute heading/intro/buttons context for clear comparison. Viewport restored; existing live homepage reloaded/retained; owned local4544server stopped and QA tab closed. Original dirty checkout/unrelatedPR150/other work preserved. This supersedes prior forced-stacked metadata and preparatory notes for this refinement. Existing post-December4 refresh action remains unchanged.
+
 ## December 1 — homepage box spacing and type refinement
 
 Rachel requested more even spacing, the screenshot’s bold green date/workshop label, a slightly larger or heavier title, and Program and directions at the same weight as the intro buttons. She clarified that the date/label must stay on one line wherever they fit, with wrapping only when narrower widths require it, and asked for equal space above/below the title.

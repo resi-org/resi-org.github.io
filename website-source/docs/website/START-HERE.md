@@ -1,3 +1,9 @@
+## December 1 — latest homepage box type/spacing LIVE
+
+Rachel’s box refinements are published: equal9px gaps above/below the workshop title, bold green date/label matching the event kicker, title17.25px and Program and directions weight500 matching intro buttons. Metadata stays on one row wherever it fits, wrapping naturally only at narrow widths;225px box and padding unchanged. This supersedes any forced date/label stacking in earlier previews.
+
+SourcePR469/651befa; productionPR470/782cdc1; successfulPages46689451317 and exact public-build match. Live1280/390/240px computed-style/wrapping/no-overflow checks and native workshop navigation pass. Only Home’s stylesheet reference/newCSS changed; markup/copy/workshop/otherpages preserved. Local4544QA stopped; live Home retained. See latest WORKLIST/CHANGELOG and DESIGN for this scoped type exception. The existing post-December4 rebuild action remains pending; preserve other previews/PR150/original dirty checkout.
+
 ## December 1 — narrower homepage workshop shortcut and panel break LIVE
 
 Rachel approved publishing the selected block slightly narrower. Live Home now has225px workshop block,355px intro/definition,20px gutter and full600px final paragraph/actions beneath; below650px it stacks after the H1. Canonical event date/title/Registration is closed and direct Program and directions link use shared styles. Academia panel’s parenthetical now starts a new line; all program text/facts/portraits/credits preserved.
