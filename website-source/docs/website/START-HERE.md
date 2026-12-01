@@ -1,3 +1,9 @@
+## December 1 — mobile Home order and workshop arrival/affiliation LIVE
+
+At650px/below, the Home workshop box now follows the opening paragraph and Safe by design definition, before the final bridge. DOM follows that order; desktop positions/dimensions remain unchanged. Workshop arrival copy now directs visitors to sweetgreen, then toward construction to reach the Akamai building entrance. Jacob’s affiliation is MAISI, UToronto in Program and Search; other content/portraits/credits preserved.
+
+SourcePR472/6b68e7a, productionPR473/4106aeb; successfulPages46692707751 and exact live-build match. Desktop/mobile/light/dark/order/navigation checks and native UToronto Search test pass. Only Home/workshop/SearchHTML and one HomeCSS changed. Local4545QA stopped, actual pages refreshed/retained. See latest WORKLIST/CHANGELOG and DESIGN/PAGES for the new narrow-screen order, which supersedes the earlier after-H1 rule. Existing post-December4 rebuild action remains; preserve other work/PR150/original dirty checkout.
+
 ## December 1 — latest homepage box type/spacing LIVE
 
 Rachel’s box refinements are published: equal9px gaps above/below the workshop title, bold green date/label matching the event kicker, title17.25px and Program and directions weight500 matching intro buttons. Metadata stays on one row wherever it fits, wrapping naturally only at narrow widths;225px box and padding unchanged. This supersedes any forced date/label stacking in earlier previews.
