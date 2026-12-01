@@ -1,3 +1,7 @@
+## December 1 — sweetgreen link boundary
+
+Rachel requested that only sweetgreen remain linked in the arrival sentence, with (201 Galileo Galilei Way) plain text. Implemented in WorkshopLayoutPreview.astro without changing the sentence, Maps destination, other links, styles or program. Isolated /private/tmp/resi-workshop-id-dec1 / codex/workshop-sweetgreen-link-dec1, based on source01bcd8a/mainabb2b85.66-file check/zero diagnostics, build, diff and mandatory publication inventory passed. Strict comparison proves the canonical workshopHTML changes only the closing-anchor position; every other HTML/asset is identical to the reviewed waiting-list release. Evidence output/proof/{sweetgreen-scope.json,sweetgreen-check.log,sweetgreen-build.log}. Publication and actual live verification pending; all earlier ID/waiting-list/ARIA updates and unrelated work preserved.
+
 ## December 1 — waiting-list wording PUBLISHED AND LIVE VERIFIED
 
 Rachel’s final approved sentence is Sign up for the waiting list as well as our mailing list to find out about future workshops. Only waiting list is linked to the supplied combined waitlist/future-event Google Form. The original capacity explanation remains; all text retains the existing italic12px style. Her final removal of here is included. SourcePR480 mergedce0f58b19a6a922592a75820d6120297a890e3bc (applicationsa3d27cc/664865d); generated-onlyPR481 mergedabb2b85c4734ea1bce9f18ee7177f61ce86b52eb. Pages46757257073 succeeded; API confirms that exact revision built.
