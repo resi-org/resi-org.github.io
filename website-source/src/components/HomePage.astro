@@ -10,8 +10,14 @@ import { selectHomepageAnnouncements } from '../lib/event-announcement-policy';
 import { external } from '../lib/external';
 import SectionLinks from './SectionLinks.astro';
 import WorkshopCallout from './WorkshopCallout.astro';
+import HomeWorkshopShortcut from './HomeWorkshopShortcut.astro';
 import { institute, researchAgenda } from '../data/institute';
-const entries = selectHomepageAnnouncements(await getAnnouncements());
+const announcements = await getAnnouncements();
+const entries = selectHomepageAnnouncements(announcements);
+// Keep this temporary shortcut current through the workshop's Cambridge day.
+// Like the existing announcement feed, timing is evaluated on each site build.
+const showWorkshopShortcut = announcements.some((entry) => entry.category === 'Events'
+  && entry.id === 'event-2026-12-04-inaugural-workshop' && entry.timing === 'upcoming');
 const people = await getCollection('people');
 // Every non-founder People profile with a photo joins automatically on rebuild.
 // Preserve the current research-first order; Operations follows in the rotation.
@@ -27,13 +33,14 @@ const founders = people
 ---
 
 <Base wide description="RESI is an independent nonprofit AI safety research institute in Cambridge, MA, building the scientific foundations for making superintelligence safe by design.">
-  <section class="hero shell" aria-labelledby="hero-title">
+  <section class:list={['hero', 'shell', { 'hero-workshop-active': showWorkshopShortcut }]} aria-labelledby="hero-title">
     <div class="hero-grid">
       <h1 id="hero-title">
         The Institute for
         <br />
         Responsible Superintelligence
       </h1>
+      {showWorkshopShortcut && <div class="home-workshop-access"><HomeWorkshopShortcut /></div>}
       <div class="hero-copy">
         <p class="hero-description">
           RESI is an independent nonprofit AI safety research institute based in Cambridge, Massachusetts, where
@@ -236,6 +243,8 @@ const founders = people
     font-size: clamp(31px, 6vw, 40px);
   }
   .hero-copy { grid-area: copy; }
+  .home-workshop-access { grid-area: event; }
+  .hero-workshop-active .hero-grid { grid-template-areas: "title" "event" "copy" "actions"; }
   .hero-actions {
     grid-area: actions;
     justify-content: space-between;
@@ -379,6 +388,19 @@ const founders = people
     #support-heading {
       font-size: 23.25px;
     }
+  }
+  /* Temporary December 4 utility block: the opening and definition sit beside
+     it; the final bridge paragraph retains the full shared reading width. */
+  @media (min-width: 651px) {
+    .hero-workshop-active .hero-grid {
+      grid-template-columns: minmax(0, 1fr) 225px;
+      grid-template-areas: "title title" "copy event" "definition event" "bridge bridge" "actions actions";
+      column-gap: 20px;
+    }
+    .hero-workshop-active .hero-copy, .hero-workshop-active .hero-mission { display: contents; }
+    .hero-workshop-active .hero-description { grid-area: copy; }
+    .hero-workshop-active .safe-definition { grid-area: definition; margin-top: 20px; }
+    .hero-workshop-active .mission-bridge { grid-area: bridge; margin-top: 15px; }
   }
 </style>
 

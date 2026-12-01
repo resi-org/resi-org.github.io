@@ -1,3 +1,7 @@
+## December 1 — temporary Home workshop access
+
+Rachel approved the narrower225px right-hand workshop shortcut, with355px opening/definition and full600px final paragraph/actions below. HomePage.astro and HomeWorkshopShortcut.astro use canonical event facts and the existing timing policy; phones stack after the H1. Program and directions links directly to the canonical workshop; closed registration is visible. No new navigation, registration route or public preview page. The normal Announcements feed/lower Home sections remain unchanged. This narrowly supersedes the November30 intro-event removal while the December4 event is current; publication/live status is in CHANGELOG.
+
 ## November 28 retired public exports
 
 /test/ and /site/ are obsolete and must not serve content. Their complete generated/source trees were removed from publication through PR447, including text payloads and scripts; all121 retired-URL checks return404. They are not current compatibility endpoints. npm run check:publication validates the reviewed dist HTML/current operational endpoints before a release. Existing aliases to current pages, unlisted current letterhead, current researcher role and canonical workshop/policy remain.

@@ -1,0 +1,39 @@
+---
+import { getEntry } from 'astro:content';
+import SectionLinks from './SectionLinks.astro';
+const workshop = await getEntry('events', '2026-12-04-inaugural-workshop');
+if (!workshop) throw new Error('Missing inaugural workshop.');
+const event = workshop.data;
+const date = event.start.toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' });
+---
+
+<aside class="announcement-item home-workshop-shortcut" aria-labelledby="workshop-shortcut-title">
+  <div class="shortcut-event">
+    <p class="announcement-meta"><time datetime={event.start.toISOString().slice(0, 10)}>{date}</time><span>Inaugural workshop</span></p>
+    <h2 id="workshop-shortcut-title">{event.title.split(' ').map((word, index) => <>{index > 0 && ' '}<span>{word}</span></>)}</h2>
+  </div>
+  <div class="shortcut-access">
+    <SectionLinks items={[{ label: 'Program and directions', href: event.detailsHref! }]} />
+    <p class="shortcut-status">{event.registrationStatus?.label}</p>
+  </div>
+</aside>
+
+<style>
+  .home-workshop-shortcut {
+    border: 0.75px solid color-mix(in srgb, var(--accent) 60%, var(--paper));
+    display: grid;
+    gap: 12px 18px;
+    margin: 18px 0 6px;
+  }
+  .shortcut-event, .shortcut-access { min-width: 0; }
+  .announcement-meta { margin-bottom: 6px; }
+  .shortcut-access :global(.section-links) { margin: 0; }
+  .shortcut-status { margin-top: 6px; font-size: 12px; line-height: 1.65; color: var(--muted); }
+  #workshop-shortcut-title span { white-space: nowrap; }
+  @media (min-width: 651px) {
+    .home-workshop-shortcut { margin-top: 0; }
+  }
+  @media (min-width: 521px) and (max-width: 650px) {
+    .home-workshop-shortcut { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  }
+</style>

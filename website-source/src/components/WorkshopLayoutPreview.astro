@@ -225,7 +225,9 @@ const programEntries = workshopProgram.map((session) => {
                 </div>
               </div>
             </div> : <div class="session-copy">
-              <h3 class="session-title" id={panel ? session.href?.slice(1) : session.kind === 'spotlights' ? 'spotlights' : undefined}>{session.title}</h3>
+              <h3 class="session-title" id={panel ? session.href?.slice(1) : session.kind === 'spotlights' ? 'spotlights' : undefined}>{panel && session.title === 'Academia and AI Safety (whose responsibility is it anyway?)'
+                ? <>{session.title.slice(0, session.title.indexOf(' ('))}{' '}<br />{session.title.slice(session.title.indexOf(' (') + 1)}</>
+                : session.title}</h3>
               {panel && <>
                 <ul class="participant-list" style={`--participant-count: ${panel.participants.length};`}>
                   {panel.participants.map((person) => <li>
