@@ -1,3 +1,7 @@
+## Workshop registration explanation — December 1 refinement
+
+Rachel requested “Registration is closed.” on its own bold line and the capacity explanation beneath, matching the Program’s “Session times are subject to change.” Reuse `.schedule-note` and `em`:12px italic400 IBM Plex Sans/1.65/muted, with6px above. The earlier same-line body treatment is superseded only for this explanation. Wording and24px gap above the complete status group remain unchanged.
+
 ## Workshop attendance status — December 1
 
 Rachel requested a prominent registration-closed/capacity notice on the workshop page. Place the concise status after the date/time/location facts and before section navigation, inheriting shared body type/color/leading; bold only the first sentence and use the existing24pxintro gap. No new banner treatment, form or admission promise. Preserve the November25signup removal. Construction approach belongs directly after the address; Andrew Lo’s panel portrait uses the approved uniform-square treatment. Homepage access remains a recommendation awaiting review, not authorization to restore the retired intro card.
