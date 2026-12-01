@@ -76,3 +76,8 @@ The December 4 workshop detail route reads optional overview, attendanceLabel, i
 `panelDetails` maps exact panel titles to confirmed `participants` (name and optional affiliation) and an optional `moderator`. `spotlights` contains the ordered confirmed `speakers` names and optional `moderator`. Both appear as text on the detail page and are indexed in Search. The November 20 opening-workshop announcement is the approved source for these rosters; it contains no individual spotlight talk titles. Do not infer titles or add portraits.
 
 Optional `timeLabel` supplies approved duration or hours for a standalone event page; keep date-only `start`/`end` semantics intact. The inaugural workshop retains Full day before its date; its program notice now gives the confirmed 9am–5pm hours, with check-in and breakfast starting at 8:30am.
+
+
+## Registration status across listings — December 1
+
+Use the canonical event record's optional `registrationStatus: { label, message }` for approved registration information. `label` appears on upcoming WorkshopCallout cards (Home Announcements and Events), the homepage shortcut and the detail page; Search includes both fields. The detail page retains the longer explanation. Forward the field through EventEntry/getAnnouncements; do not duplicate or omit status in a separate card copy. December4 currently says Registration is closed., with the approved capacity explanation. Existing removed registration/interest links stay removed. New or revised event-list templates must retain this status; unrelated Events previews must incorporate the continuing-source update before publication.

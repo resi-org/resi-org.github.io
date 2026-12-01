@@ -52,6 +52,7 @@ const announcementCard = showMore && !featured;
     <div class="workshop-description">
       <Heading id={headingId}><a class="workshop-title-link" href={detailsHref}>{event.title.split(/\s+/).map((word, index) => <>{index > 0 && ' '}<span>{word}</span></>)}</a></Heading>
       {isUpcoming && <p class="workshop-detail">{event.location}</p>}
+      {isUpcoming && event.registrationStatus && <p class="workshop-detail"><strong>{event.registrationStatus.label}</strong></p>}
     </div>
     {isUpcoming && (event.interestUrl || detailCard || showMore) && <div class="workshop-action">
       {(detailCard || announcementCard) && <a class="button workshop-details-link" href={detailsHref} aria-label={`Learn more about ${event.title}`}>

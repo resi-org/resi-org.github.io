@@ -41,6 +41,7 @@ export type EventEntry = BaseEntry & EventPlacement & {
   description?: string;
   interestUrl?: string;
   interestLabel?: string;
+  registrationStatus?: { label: string; message: string };
   anchor?: string;
   detailsHref?: string;
   /** Confirmed lineup. Rendered only where a card asks for it (Events). */
@@ -117,6 +118,7 @@ export async function getAnnouncements(now = new Date()): Promise<Entry[]> {
       description: timing === 'upcoming' ? e.data.description : e.data.pastAnnouncement?.description,
       interestUrl: e.data.interestUrl,
       interestLabel: e.data.interestLabel,
+      registrationStatus: e.data.registrationStatus,
       anchor: e.data.anchor,
       speakers: e.data.speakers,
       speakersLabel: e.data.speakersLabel,
