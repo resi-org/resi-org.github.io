@@ -181,6 +181,12 @@ const events = defineCollection({
     registrationStatus: z.object({
       label: z.string().trim().min(1),
       message: z.string().trim().min(1),
+      followUp: z.object({
+        beforeLink: z.string().trim().min(1),
+        linkLabel: z.string().trim().min(1),
+        linkUrl: z.url(),
+        afterLink: z.string().trim().min(1),
+      }).optional(),
     }).optional(),
     panels: z.array(z.string().trim().min(1)).optional().default([]),
     panelDescriptions: z.record(z.string(), z.string().trim().min(1)).optional().default({}),
