@@ -54,6 +54,11 @@ attendanceLabel: "In person only"
 registrationStatus:
   label: "Registration is closed."
   message: "We’re at capacity and regret that we can’t accommodate additional attendees."
+  followUp:
+    beforeLink: "Sign up here for the"
+    linkLabel: "waiting list"
+    linkUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdo49xzfFRVM0moCOZUeyo6sL35oAnarMEN88uCMP8c813xBQ/viewform"
+    afterLink: "as well as our mailing list to find out about future workshops."
 announcementLabel: "Inaugural workshop"
 anchor: "workshop"
 speakersLabel: "Confirmed speakers"

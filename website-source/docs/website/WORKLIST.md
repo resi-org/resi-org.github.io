@@ -1,3 +1,13 @@
+## December 1 — waiting-list link below closed registration
+
+Rachel supplied the additional sentence and clarified that only waiting list should be linked. Canonical event registrationStatus.followUp now holds the approved text and Google Forms destination; optional validated data is rendered inside the existing italic12px/1.65 explanation. Search includes the same sentence. Home/Events compact closed-status labels remain unchanged. The supplied form was freshly read in the browser: its title is Safe-by-Design Superintelligence Workshop Waitlist & RESI Mailing List Sign-Up, and visitors can independently choose waitlist and/or future-event email announcements. No fields completed or form submitted.
+
+Implemented in /private/tmp/resi-workshop-id-dec1 / codex/workshop-waitlist-dec1 from source6a2ab45/mainee28fe9.66-file Astrocheck/zero diagnostics, build, diff and mandatory publication inventory pass. Strict comparison shows only the workshop’s linked sentence and its two Search copies change; all other HTML/assets match the preceding published ID release.1280/390/320px preview checks confirm correct link text/URL, inherited italic style and no overflow. Evidence output/proof/{waitlist-scope.json,waitlist-preview.json,waitlist-check.log,waitlist-build.log}. Publication/live verification pending.
+
+## December 1 — ID requirement and ARIA PUBLISHED AND LIVE VERIFIED
+
+SourcePR478 merged6a2ab4526e6145fb0701767bbcb6769015fcde39 (application6f475a2); generated-onlyPR479 mergedee28fe90ff2e8c5a826a621d793d9af37671067c. Pages46756408059 succeeded; API reports the exact revision built. Actual Home/Events/People/workshop/Search/newworkshopCSS all match reviewed release bytes. Live browser confirms the approved four fact lines, ARIA and26 sessions with no overflow. Prior preview1280/390/320px/66-file check/build/publication checks passed; current program/portraits/credits and recent Home/Events work preserved. Supersedes the preparation entry’s publication-pending status. The later waiting-list edit is a separate approved follow-up.
+
 ## December 1 — government-issued ID requirement and ARIA capitalization
 
 Rachel approved four separate intro-fact lines: Friday, December 4, 2026; Cambridge, MA · In person only; 9am–5pm · Breakfast from 8:30am; Government-issued ID required for check-in. WorkshopLayoutPreview.astro keeps the existing IBM Plex Sans12.75px/600/1.65 styling and3px line gap, removing duplicate check-in wording from the timing line. Nicola Greco’s canonical panel affiliation is now ARIA, matching Rachel’s earlier request; both Search fields update automatically.

@@ -110,7 +110,7 @@ const programEntries = workshopProgram.map((session) => {
       </div>
       {event.registrationStatus && <div class="workshop-registration-status">
         <p><strong>{event.registrationStatus.label}</strong></p>
-        <p class="schedule-note registration-explanation"><em>{event.registrationStatus.message}</em></p>
+        <p class="schedule-note registration-explanation"><em>{event.registrationStatus.message}{event.registrationStatus.followUp && <>{' '}{event.registrationStatus.followUp.beforeLink}{' '}<a href={event.registrationStatus.followUp.linkUrl} target="_blank" rel="noopener noreferrer">{event.registrationStatus.followUp.linkLabel}</a>{' '}{event.registrationStatus.followUp.afterLink}</>}</em></p>
       </div>}
       {event.interestUrl && <div class="workshop-invitation">
         <p class="workshop-join-label">Join us:</p>
