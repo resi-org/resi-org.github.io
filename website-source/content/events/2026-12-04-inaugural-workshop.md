@@ -31,7 +31,7 @@ panelDetails:
       - name: "Andrew Lo"
         affiliation: "MIT"
       - name: "Jacob Tsimerman"
-        affiliation: "MAISI, University of Toronto"
+        affiliation: "MAISI, UToronto"
     moderator: "Shafi Goldwasser"
 spotlights:
   speakers:

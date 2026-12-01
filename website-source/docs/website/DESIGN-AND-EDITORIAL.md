@@ -1,3 +1,7 @@
+## Homepage single-column shortcut order — December 1
+
+Rachel moved the temporary workshop box below the first two introduction paragraphs on single-column layouts. At650px and below, the order is institute heading → opening paragraph → Safe by design definition → event box → final bridge paragraph → actions. DOM follows that reading order. Above650px retain the current225px right-hand box/355px prose, full600px final paragraph and all established positions/type/spacing. This supersedes the earlier mobile placement directly below the H1. The shortcut’s lifecycle/typography/metadata wrapping remain unchanged.
+
 ## Homepage workshop box typography/spacing — December 1 refinement
 
 Rachel explicitly requested equal spacing above/below the workshop title, bold green date/label like the existing event kicker, a slightly larger/heavier title and the link at intro-button weight. Scoped shortcut treatment:9px vertical gaps between label/title/action/status, title17.25pxCardo700/1.4 (supersedes16.5px for this box only), metadata11.25px700/accent, action12.75px500. Date and Inaugural workshop stay on one row wherever they fit; each item stays intact and may wrap at narrower widths. Use6px metadata/separator spacing to retain the225px box and original padding. No forced two-line metadata, new global type/link standard, width change or other-card change. This is Rachel’s explicit exception for the temporary homepage shortcut.

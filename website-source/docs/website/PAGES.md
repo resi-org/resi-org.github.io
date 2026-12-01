@@ -1,6 +1,6 @@
 ## December 1 — temporary Home workshop access
 
-Rachel approved the narrower225px right-hand workshop shortcut, with355px opening/definition and full600px final paragraph/actions below. HomePage.astro and HomeWorkshopShortcut.astro use canonical event facts and the existing timing policy; phones stack after the H1. Program and directions links directly to the canonical workshop; closed registration is visible. No new navigation, registration route or public preview page. The normal Announcements feed/lower Home sections remain unchanged. This narrowly supersedes the November30 intro-event removal while the December4 event is current; publication/live status is in CHANGELOG.
+Rachel approved the narrower225px right-hand workshop shortcut, with355px opening/definition and full600px final paragraph/actions below. HomePage.astro and HomeWorkshopShortcut.astro use canonical event facts and the existing timing policy; at650px/below the box follows the opening paragraph and Safe by design definition, before the final bridge. Program and directions links directly to the canonical workshop; closed registration is visible. No new navigation, registration route or public preview page. The normal Announcements feed/lower Home sections remain unchanged. This narrowly supersedes the November30 intro-event removal while the December4 event is current; publication/live status is in CHANGELOG.
 
 ## November 28 retired public exports
 
