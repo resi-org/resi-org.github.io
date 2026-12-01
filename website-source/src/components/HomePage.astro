@@ -40,7 +40,6 @@ const founders = people
         <br />
         Responsible Superintelligence
       </h1>
-      {showWorkshopShortcut && <div class="home-workshop-access"><HomeWorkshopShortcut /></div>}
       <div class="hero-copy">
         <p class="hero-description">
           RESI is an independent nonprofit AI safety research institute based in Cambridge, Massachusetts, where
@@ -51,6 +50,7 @@ const founders = people
             <strong>Safe by design</strong> means safety properties are specified in advance and
             achieved by mechanisms whose guarantees can be analyzed before deployment.
           </p>
+          {showWorkshopShortcut && <div class="home-workshop-access"><HomeWorkshopShortcut /></div>}
           <p class="mission-bridge">
             As AI systems become more capable, we need to understand what will keep them trustworthy
             and under human control. RESI brings technical, legal, and economic research together
@@ -243,8 +243,7 @@ const founders = people
     font-size: clamp(31px, 6vw, 40px);
   }
   .hero-copy { grid-area: copy; }
-  .home-workshop-access { grid-area: event; }
-  .hero-workshop-active .hero-grid { grid-template-areas: "title" "event" "copy" "actions"; }
+  .home-workshop-access { grid-area: event; min-width: 0; display: flow-root; }
   .hero-actions {
     grid-area: actions;
     justify-content: space-between;
