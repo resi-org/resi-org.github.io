@@ -20,10 +20,11 @@ embedUrl.searchParams.set('embedded', 'true');
   </header>
   <div class="prose">
     <iframe src={embedUrl.href} title={`Audience questions for ${title}`} height="600"></iframe>
-    <p>Form not loading? <a href={responderUrl}>Open in Google Forms</a></p>
+    <p class="form-fallback">Form not loading? <a href={responderUrl}>Open in Google Forms</a></p>
   </div>
 </Base>
 
 <style>
   iframe { display: block; width: 100%; border: 0; }
+  .form-fallback { text-align: center; }
 </style>
