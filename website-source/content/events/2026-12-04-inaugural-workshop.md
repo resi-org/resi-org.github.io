@@ -85,6 +85,7 @@ speakers:
     talkTitle: "Verification in the Age of AI"
   - name: "Zico Kolter"
     affiliation: "CMU"
+    talkTitle: "Constructing, and repairing, the implicit code of models' internal algorithms"
   - name: "Orr Paradise"
     affiliation: "Resolution"
     talkTitle: "How to verify probabilistic consistency of predictive models"
