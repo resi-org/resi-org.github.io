@@ -1,3 +1,9 @@
+## December 2 — Zico Kolter talk title
+
+Rachel supplied the title Constructing, and repairing, the implicit code of models' internal algorithms. The canonical event record now replaces Zico’s title-to-be-announced placeholder with that exact text; Search derives the same title. CMU affiliation, time, portrait, panel membership and every other workshop fact remain unchanged. Latest Shafi biography update preserved.
+
+Implemented in /private/tmp/resi-workshop-id-dec1 / codex/workshop-zico-title-dec2 from source623d5cb/maina14f2db.66-file Astrocheck/zero diagnostics, build/diff and mandatory publication inventory pass. Strict comparison proves only Zico’s placeholder and both Search copies change; all other HTML/assets match current production. Actual1280/390/320px preview verifies exact punctuation, inherited heading style, natural wrapping/no overflow and26 sessions. Evidence output/proof/{zico-scope.json,zico-preview.json,zico-check.log,zico-build.log}. Publication/live verification pending. Original dirty checkout/unrelatedPR150/other work preserved.
+
 ## December 1 — Dylan centering PUBLISHED AND LIVE VERIFIED
 
 Rachel’s requested subtle rightward portrait adjustment is live. SourcePR489 mergeda97e389f9c50abfa10904bb7242b240668ec7bbf (application6686efc); generated-onlyPR488 merged270c6c377b0efca603cb949eb36c2e0e54b946eb. Pages46761165620 succeeded and API reports that exact revision built. Actual workshop matches reviewed release bytes; Home/Events/People/Search/stylesheet remain unchanged.
