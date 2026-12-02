@@ -4,5 +4,8 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'ignore',
   build: { format: 'directory' },
-  redirects: { '/workshops/safe-by-design-superintelligence/code-of-conduct': '/code-of-conduct/', '/mission': '/about/', '/announcements': '/news/', '/home-announcements': '/' },
+  redirects: {
+    '/ask-Cryptographic-Resilience': '/ask-resilience/',
+    '/ask-academia-AI-safety': '/ask-academia/',
+    '/workshops/safe-by-design-superintelligence/code-of-conduct': '/code-of-conduct/', '/mission': '/about/', '/announcements': '/news/', '/home-announcements': '/' },
 });
