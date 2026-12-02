@@ -25,6 +25,14 @@ embedUrl.searchParams.set('embedded', 'true');
 </Base>
 
 <style>
+  /* Use the homepage hero's responsive title sizes. */
+  .page-hero h1 { font-size: clamp(31px, 6vw, 40px); }
+  @media (max-width: 600px) {
+    .page-hero h1 { font-size: clamp(34.1px, 6.6vw, 44px); }
+  }
+  @media (max-width: 520px) {
+    .page-hero h1 { font-size: clamp(29.7px, 6.875vw, 36.3px); }
+  }
   iframe { display: block; width: 100%; border: 0; }
   .form-fallback { text-align: center; }
 </style>
