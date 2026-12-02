@@ -22,4 +22,4 @@ publications:
     url: "https://arxiv.org/abs/2204.06974"
 ---
 
-MIT cryptographer and theoretical computer scientist, co-inventor of zero-knowledge proofs, and Turing Award winner. Her work helped establish the foundations of modern cryptography, including how to define security precisely and prove that a system satisfies it.
+MIT cryptographer and theoretical computer scientist, co-inventor of zero-knowledge proofs, and Turing Award winner. Her [current research](https://math.mit.edu/~shafi/) builds on these foundations by developing models that prove answers correct and finding methods for removing the effects of undetectable backdoors.
