@@ -156,7 +156,7 @@ const entries = [
       title: p.data.name,
       url: `/people#${p.id}`,
       category: 'People',
-      text: [p.data.role, p.body || p.data.summary || ''].filter(Boolean).join('. '),
+      text: [p.data.role, p.body?.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') || p.data.summary || ''].filter(Boolean).join('. '),
     })),
   ...(showVisitingResearchers ? await getCollection('visitors') : []).map((v) => ({
     title: v.data.name,
