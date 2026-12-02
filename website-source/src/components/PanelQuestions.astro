@@ -1,0 +1,29 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+interface Props {
+  panelIndex: number;
+  responderUrl: string;
+}
+
+const { panelIndex, responderUrl } = Astro.props;
+const workshop = await getEntry('events', '2026-12-04-inaugural-workshop');
+const title = workshop?.data.panels[panelIndex];
+if (!title) throw new Error('Missing workshop panel title.');
+const embedUrl = new URL(responderUrl);
+embedUrl.searchParams.set('embedded', 'true');
+---
+<Base title={title} description={`Submit a question for the ${title} panel.`} noindex>
+  <header class="page-hero">
+    <h1>{title}</h1>
+  </header>
+  <div class="prose">
+    <iframe src={embedUrl.href} title={`Audience questions for ${title}`} height="600"></iframe>
+    <p><a href={responderUrl}>Open form directly</a></p>
+  </div>
+</Base>
+
+<style>
+  iframe { display: block; width: 100%; border: 0; }
+</style>
