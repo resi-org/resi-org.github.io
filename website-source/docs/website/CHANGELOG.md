@@ -1,8 +1,8 @@
-## December 2: lunch ordering shortcut prepared
+## December 2: lunch ordering shortcut published
 
 Adam requested a reusable /lunch shortcut. The publication branch adds lunch/index.html and lunch/destination.json using the existing /ask forwarding pattern and the shared LunchDrop destination. Repeat visits use a unique destination lookup with cache: no-store; HTTPS/self-loop validation, retry, history restoration and visibility refresh are retained. Existing pages and endpoints are unchanged.
 
-Current source build and mandatory publication inventory passed. Focused checks passed for forwarding, fresh repeat lookups, failure/retry and invalid targets; the destination returned HTTP 200. Source inventory and PAGES now include lunch. Production publication and live verification are pending.
+Current source build and mandatory publication inventory passed. Focused checks passed for forwarding, fresh repeat lookups, failure/retry and invalid targets; the destination returned HTTP 200. Source inventory and PAGES now include lunch. Production PR496 merged at d9343bf589982649c699894d0e027f2b0fa24e6b; Pages47025587446 succeeded. Both /lunch and /lunch/ and destination.json match the reviewed files. Ordinary browser navigation to /lunch forwards to LunchDrop and displays the RESI 145 Broadway invitation. No account creation or order was submitted. Source inventory/documentation are tracked in PR497.
 
 ## December 2 — Zico Kolter title PUBLISHED AND LIVE VERIFIED
 
