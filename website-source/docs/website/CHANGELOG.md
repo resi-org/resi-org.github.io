@@ -1,3 +1,7 @@
+## December 3 — Nicola Greco affiliation published and verified
+
+Nicola Greco is listed as ARIA, RESI in the Cryptographic Resilience in the AI World panel and in the connected Search entry. Source PR 501 merged at d67bee0e8cc1f3a93926c785bdb8bc4ea9b9ab20. Production PR 500 merged at 393b9b43e32b3425740b25cffd5004ac92f5eb84 and Pages run 47132683979 succeeded. Astro check (69 files, zero diagnostics), build, diff and publication inventory passed. The live workshop and Search matched the reviewed build, and the panel was verified in the live browser. Only the affiliation and its Search copies changed. Evidence: /private/tmp/resi-workshop-id-dec1/output/proof/nicola-live.png and nicola-live-files.json.
+
 ## December 3: Cooperation without collusion PDF published
 
 Adam requested publishing his supplied PDF at /papers/cooperation_without_collusion.pdf. The exact file is stored in website-source/public/papers/ and copied unchanged by Astro into dist/papers/. Only that PDF was published; navigation, Research listings and other pages are unchanged. Build and mandatory publication inventory passed. Production PR499 merged at 8768253366ca66b5e8c98a42bf06324cf0cfcd9e; Pages47084685654 succeeded. The ordinary public URL returns application/pdf and exactly matches the 1,161,886-byte Downloads original (SHA-256 4047bc0a258e00d323aa52d8c862517534922a2339cf2a640568c8d63036881d). Source asset and record are tracked in PR498.
