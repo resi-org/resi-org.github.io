@@ -1,3 +1,7 @@
+## December 3: Cooperation without collusion PDF prepared
+
+Adam requested publishing his supplied PDF at /papers/cooperation_without_collusion.pdf. The exact file is stored in website-source/public/papers/ and copied unchanged by Astro into dist/papers/. Only that PDF will be published; navigation, Research listings and other pages are unchanged. Publication and live verification are pending.
+
 ## December 2: lunch ordering shortcut published
 
 Adam requested a reusable /lunch shortcut. The publication branch adds lunch/index.html and lunch/destination.json using the existing /ask forwarding pattern and the shared LunchDrop destination. Repeat visits use a unique destination lookup with cache: no-store; HTTPS/self-loop validation, retry, history restoration and visibility refresh are retained. Existing pages and endpoints are unchanged.
