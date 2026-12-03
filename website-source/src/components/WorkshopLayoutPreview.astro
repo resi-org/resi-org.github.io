@@ -12,7 +12,7 @@ import { portraitFor } from '../lib/portraits';
 import { workshopParticipantPortraits, workshopTeamPhotoCredits } from '../data/workshop-participant-portraits';
 import { workshopCompactPortraits } from '../data/workshop-compact-portraits';
 import type { WorkshopPhoto } from '../data/workshop-portraits';
-import { workshopProgram, workshopTalkAnchor, workshopTimeRange } from '../data/workshop-program';
+import { workshopProgram, workshopTalkAnchor, workshopTimeLabel, workshopTimeRange } from '../data/workshop-program';
 
 interface Props { layout: 'roster' | 'integrated' | 'compact'; preview?: boolean; }
 const { layout, preview = true } = Astro.props;
@@ -229,6 +229,9 @@ const programEntries = workshopProgram.map((session) => {
               <h3 class="session-title" id={panel ? session.href?.slice(1) : session.kind === 'spotlights' ? 'spotlights' : undefined}>{panel && session.title === 'Academia and AI Safety (whose responsibility is it anyway?)'
                 ? <>{session.title.slice(0, session.title.indexOf(' ('))}{' '}<br />{session.title.slice(session.title.indexOf(' (') + 1)}</>
                 : session.title}</h3>
+              {'gameTime' in session && session.gameTime && <p class="session-byline">
+                At <time datetime={`2026-12-04T${session.gameTime}:00-05:00`}>{workshopTimeLabel(session.gameTime)}</time>, play <a href="/stego-game/">An AI Steganography Game</a>. Meet fellow players at the back of floor 19.
+              </p>}
               {panel && <>
                 <ul class="participant-list" style={`--participant-count: ${panel.participants.length};`}>
                   {panel.participants.map((person) => <li>

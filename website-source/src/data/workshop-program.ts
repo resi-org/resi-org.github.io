@@ -8,7 +8,8 @@ type Session = {
   | { kind: 'panel'; panel: number }
   | { kind: 'spotlights' }
   | { kind: 'remarks' | 'overview'; title: string; speaker: string }
-  | { kind: 'break' | 'meal' | 'arrival'; title: string }
+  | { kind: 'break' | 'meal'; title: string; gameTime?: string }
+  | { kind: 'arrival'; title: string }
 );
 
 export const workshopProgram: Session[] = [
@@ -17,12 +18,12 @@ export const workshopProgram: Session[] = [
   { start: '09:30', end: '09:45', kind: 'talk', speaker: 'Boaz Barak' },
   { start: '09:45', end: '09:55', kind: 'overview', title: 'How science enables safety by design', speaker: 'Adam Tauman Kalai' },
   { start: '09:55', end: '10:25', kind: 'spotlights' },
-  { start: '10:25', end: '10:50', kind: 'break', title: 'Coffee break' },
+  { start: '10:25', end: '10:50', kind: 'break', title: 'Coffee break', gameTime: '10:40' },
   { start: '10:50', end: '11:05', kind: 'talk', speaker: 'Yael Tauman Kalai' },
   { start: '11:05', end: '11:10', kind: 'break', title: 'Break' },
   { start: '11:10', end: '11:55', kind: 'panel', panel: 0 },
   { start: '11:55', end: '12:10', kind: 'talk', speaker: 'Dylan Hadfield-Menell' },
-  { start: '12:10', end: '13:10', kind: 'meal', title: 'Lunch' },
+  { start: '12:10', end: '13:10', kind: 'meal', title: 'Lunch', gameTime: '13:00' },
   { start: '13:10', end: '13:35', kind: 'keynote', speaker: 'Roy Rinberg' },
   { start: '13:35', end: '13:50', kind: 'talk', speaker: 'Zico Kolter' },
   { start: '13:50', end: '13:55', kind: 'break', title: 'Break' },
@@ -32,7 +33,7 @@ export const workshopProgram: Session[] = [
   { start: '14:40', end: '14:45', kind: 'break', title: 'Break' },
   { start: '14:45', end: '15:00', kind: 'talk', speaker: 'Orr Paradise' },
   { start: '15:00', end: '15:15', kind: 'talk', speaker: 'Vincent Conitzer' },
-  { start: '15:15', end: '15:35', kind: 'break', title: 'Coffee break' },
+  { start: '15:15', end: '15:35', kind: 'break', title: 'Coffee break', gameTime: '15:25' },
   { start: '15:35', end: '15:50', kind: 'talk', speaker: 'Adam Gleave' },
   { start: '15:50', end: '16:05', kind: 'talk', speaker: 'Anat Perry' },
   { start: '16:05', end: '16:10', kind: 'break', title: 'Break' },
@@ -47,6 +48,11 @@ export function workshopTalkAnchor(name: string) {
 function clock(value: string) {
   const [hour, minute] = value.split(':').map(Number);
   return { text: `${hour % 12 || 12}:${String(minute).padStart(2, '0')}`, period: hour < 12 ? 'am' : 'pm' };
+}
+
+export function workshopTimeLabel(value: string) {
+  const { text, period } = clock(value);
+  return `${text}${period}`;
 }
 
 export function workshopTimeRange(start: string, end: string) {
