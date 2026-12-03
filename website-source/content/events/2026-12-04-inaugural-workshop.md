@@ -12,7 +12,7 @@ panelDetails:
       - name: "Ran Canetti"
         affiliation: "BU"
       - name: "Nicola Greco"
-        affiliation: "ARIA"
+        affiliation: "ARIA, RESI"
       - name: "Yuval Ishai"
         affiliation: "Technion"
       - name: "Tal Rabin"
