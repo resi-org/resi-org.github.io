@@ -1,6 +1,6 @@
-## December 3: Cooperation without collusion PDF prepared
+## December 3: Cooperation without collusion PDF published
 
-Adam requested publishing his supplied PDF at /papers/cooperation_without_collusion.pdf. The exact file is stored in website-source/public/papers/ and copied unchanged by Astro into dist/papers/. Only that PDF will be published; navigation, Research listings and other pages are unchanged. Publication and live verification are pending.
+Adam requested publishing his supplied PDF at /papers/cooperation_without_collusion.pdf. The exact file is stored in website-source/public/papers/ and copied unchanged by Astro into dist/papers/. Only that PDF was published; navigation, Research listings and other pages are unchanged. Build and mandatory publication inventory passed. Production PR499 merged at 8768253366ca66b5e8c98a42bf06324cf0cfcd9e; Pages47084685654 succeeded. The ordinary public URL returns application/pdf and exactly matches the 1,161,886-byte Downloads original (SHA-256 4047bc0a258e00d323aa52d8c862517534922a2339cf2a640568c8d63036881d). Source asset and record are tracked in PR498.
 
 ## December 2: lunch ordering shortcut published
 
