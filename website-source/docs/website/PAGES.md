@@ -155,3 +155,7 @@ November 27 About navigation: shared page-sections.ts uses How we define success
 December1 registration status: Home shortcut, Home Announcements, Events workshop card, canonical workshop detail and event Search entry all read the canonical event registrationStatus. Current label Registration is closed.; card plumbing is EventEntry/getAnnouncements → WorkshopCallout. Detail/shortcut/Search already carried it; December1 follow-up adds the missing shared-card label. Broader Events preview must retain this when integrating current source. Release evidence: CHANGELOG.
 
 December1 follow-up: workshop announcement metadata now omits Save the date; upcoming shared Home/Events cards put Registration is closed. directly beneath Learn more. Other event/shortcut/detail copy remains unchanged.
+
+### Stego game workshop link
+
+Miranda Christ’s slide QR encodes https://resi.org/stego-game. The temporary page is in `src/pages/stego-game.astro`. When Miranda supplies her game URL, change this same route to redirect to it. Keep the slide QR and short URL.
