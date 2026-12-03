@@ -40,7 +40,7 @@ Paths are relative to website-source/. The implementation holds current copy; th
 | Search `/search` | Find people, areas, groups, papers and institutional content. src/pages/search.astro plus collections/data. | Some excerpts are manual: update them alongside copy. Hidden visitors stay excluded. Verify query behavior before reviving an older bug report. |
 | Privacy, 404, redirects | Actual hosting/data handling, navigation and recovery. src/pages/privacy.astro, 404.astro; astro.config.mjs; public/robots.txt and sitemap.xml. | Check actual service use, canonical links, discovery and aliases when routes/services change. |
 | Letterhead `/letterhead/` (unlisted) | Blank Word, PDF and LaTeX stationery downloads. `src/pages/letterhead.astro`; generic files and preview in `public/letterhead/`. | Adam requested direct-link access only on November 14. `Base.astro` supplies an optional `noindex` directive. Keep this page out of navigation, Search, sitemap and public inbound links. The blank templates contain no recommendation letter or personal signature. |
-| Independent endpoints | Repository directories seminar-zoom/ and reading-group/ outside the Astro build. | Preserve them during publication. Zoom target is in root seminar-zoom/destination.json. Building Astro does not manage these endpoints. |
+| Independent endpoints | Repository directories ask/, dinner-rsvp/, inaug/, lunch/, reading-group/ and seminar-zoom/ outside the Astro build. | Preserve them during publication. Lunch and Zoom targets are in root lunch/destination.json and seminar-zoom/destination.json on main. Building Astro does not manage these endpoints; scripts/check-publication.mjs inventories their HTML. |
 
 ## Shared source map
 

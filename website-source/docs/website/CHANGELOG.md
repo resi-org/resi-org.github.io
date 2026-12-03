@@ -1,3 +1,9 @@
+## December 2: lunch ordering shortcut prepared
+
+Adam requested a reusable /lunch shortcut. The publication branch adds lunch/index.html and lunch/destination.json using the existing /ask forwarding pattern and the shared LunchDrop destination. Repeat visits use a unique destination lookup with cache: no-store; HTTPS/self-loop validation, retry, history restoration and visibility refresh are retained. Existing pages and endpoints are unchanged.
+
+Current source build and mandatory publication inventory passed. Focused checks passed for forwarding, fresh repeat lookups, failure/retry and invalid targets; the destination returned HTTP 200. Source inventory and PAGES now include lunch. Production publication and live verification are pending.
+
 ## December 2 — Zico Kolter title PUBLISHED AND LIVE VERIFIED
 
 Rachel supplied Constructing, and repairing, the implicit code of models' internal algorithms. Canonical event data now replaces Zico’s pending-title placeholder with that exact title; both Search copies derive the same text. CMU affiliation, time, portrait, panel membership and every other workshop fact remain unchanged. Latest Shafi biography update preserved.
