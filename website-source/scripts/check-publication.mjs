@@ -6,7 +6,7 @@ if (!target) throw new Error('Usage: npm run check:publication -- /absolute/publ
 const publication = resolve(target);
 const dist = resolve('dist');
 const retired = ['test/', 'site/', 'website-source/', 'docs/', 'archive/', 'previews/', 'workshop-integrated-program/', 'workshop-compact-program/'];
-const independentPages = ['ask/index.html', 'dinner-rsvp/index.html', 'inaug/index.html', 'reading-group/index.html', 'seminar-zoom/index.html'];
+const independentPages = ['ask/index.html', 'dinner-rsvp/index.html', 'inaug/index.html', 'lunch/index.html', 'reading-group/index.html', 'seminar-zoom/index.html'];
 async function files(directory) {
   const result = [];
   for (const entry of await readdir(directory, { withFileTypes: true })) {
