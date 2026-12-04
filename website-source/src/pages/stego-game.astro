@@ -1,9 +1,17 @@
 ---
-import Base from '../layouts/Base.astro';
+const gameUrl = 'https://independently-lanes-processed-frequently.trycloudflare.com';
 ---
 
-<Base title="The AI Stego Game" description="Miranda Christ’s AI steganography game." noindex>
-  <header class="page-hero">
-    <h1>The AI Stego Game<br /><br />Coming soon... :)</h1>
-  </header>
-</Base>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta http-equiv="refresh" content={`0; url=${gameUrl}`} />
+    <title>The AI Stego Game · RESI</title>
+  </head>
+  <body>
+    <p><a href={gameUrl}>Open The AI Stego Game</a></p>
+  </body>
+</html>

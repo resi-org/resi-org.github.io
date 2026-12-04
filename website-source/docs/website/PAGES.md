@@ -158,4 +158,4 @@ December1 follow-up: workshop announcement metadata now omits Save the date; upc
 
 ### Stego game workshop link
 
-Miranda Christ’s slide QR encodes https://resi.org/stego-game. The temporary page is in `src/pages/stego-game.astro`. When Miranda supplies her game URL, change this same route to redirect to it. Keep the slide QR and short URL.
+Miranda Christ’s slide QR encodes https://resi.org/stego-game. The route redirects immediately to Miranda’s game. To update its destination, edit `gameUrl` in `src/pages/stego-game.astro`.
