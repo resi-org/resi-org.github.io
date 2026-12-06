@@ -1,4 +1,4 @@
-## December 6 — Events intro refinements approved for publication
+## December 6 — Events intro refinements published and verified
 
 Rachel requested publishing the Events refinements together with her workshop wording. The first workshop sentence now says “interrogate both emerging and established concepts at the root of AI safety,” removing the repeated phrase. The intro buttons sit closer to their copy. Padding and arrow gaps reduce as the column narrows. All three reading-group buttons fit across the full 600px column and wrap when space runs out. Miranda Christ, Tal Herman and Jonathan Shafer link to their People bios. See CHANGELOG for release verification.
 
