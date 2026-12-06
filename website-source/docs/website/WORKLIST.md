@@ -1,3 +1,7 @@
+## December 6 — David Bau seminar and post-workshop refresh
+
+Adam authorized the upcoming David Bau seminar and marking the opening event completed. Implemented and preview-verified in `codex/david-bau-events-dec6`. Wednesday December 9, 3–4 p.m. Eastern, exact supplied title/abstract/bio, no venue or Home promotion. Shared past-event card and concluded detail notice replace the December 4 invitation. Retained program/portraits/links, removed the expired waitlist; normal Home timing removes its shortcut/announcement. Community heading/navigation no longer imply every listed workshop is upcoming. This implements the previously pending post-December 4 rebuild action. No automation added. Publication/deployment/live confirmation pending; evidence and scope in CHANGELOG and the December 6 release brief. Preserve unrelated PR150 and other previews.
+
 ## December 2 — Zico Kolter title PUBLISHED AND LIVE VERIFIED
 
 Rachel supplied Constructing, and repairing, the implicit code of models' internal algorithms. Canonical event data now replaces Zico’s pending-title placeholder with that exact title; both Search copies derive the same text. CMU affiliation, time, portrait, panel membership and every other workshop fact remain unchanged. Latest Shafi biography update preserved.

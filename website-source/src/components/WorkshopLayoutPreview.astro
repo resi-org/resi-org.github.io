@@ -13,6 +13,7 @@ import { workshopParticipantPortraits, workshopTeamPhotoCredits } from '../data/
 import { workshopCompactPortraits } from '../data/workshop-compact-portraits';
 import type { WorkshopPhoto } from '../data/workshop-portraits';
 import { workshopProgram, workshopTalkAnchor, workshopTimeLabel, workshopTimeRange } from '../data/workshop-program';
+import { eventTiming } from '../lib/event-announcement-policy';
 
 interface Props { layout: 'roster' | 'integrated' | 'compact'; preview?: boolean; }
 const { layout, preview = true } = Astro.props;
@@ -20,6 +21,7 @@ const { layout, preview = true } = Astro.props;
 const entry = await getEntry('events', '2026-12-04-inaugural-workshop');
 if (!entry) throw new Error('The inaugural workshop record is missing.');
 const event = entry.data;
+const isPast = eventTiming(event) === 'past';
 const titleExtension = "RESI's inaugural workshop on developing scientific foundations for safer advanced AI";
 const pageTitle = `${event.title}: ${titleExtension}`;
 const subtitle = "RESI's inaugural workshop on developing scientific foundations for safer advanced AI, bringing together researchers from frontier labs, safety organizations, and academia.";
@@ -105,20 +107,23 @@ const programEntries = workshopProgram.map((session) => {
           <span><time datetime={event.start.toISOString().slice(0, 10)}>{date}</time></span>
           <span class="workshop-location">{event.location}{event.attendanceLabel && <> · {event.attendanceLabel}</>}</span>
           <span class="workshop-hours">9am–5pm · Breakfast from 8:30am</span>
-          <span>Government-issued ID required for check-in</span>
+          <span>{isPast ? 'Government-issued ID was required for check-in' : 'Government-issued ID required for check-in'}</span>
         </div>
       </div>
-      {event.registrationStatus && <div class="workshop-registration-status">
+      {isPast && <div class="workshop-registration-status">
+        <p><strong>This workshop has concluded.</strong></p>
+      </div>}
+      {!isPast && event.registrationStatus && <div class="workshop-registration-status">
         <p><strong>{event.registrationStatus.label}</strong></p>
         <p class="schedule-note registration-explanation"><em>{event.registrationStatus.message}{event.registrationStatus.followUp && <><br /><a href={event.registrationStatus.followUp.linkUrl} target="_blank" rel="noopener noreferrer">{event.registrationStatus.followUp.linkLabel}</a>{' '}{event.registrationStatus.followUp.afterLink}</>}</em></p>
       </div>}
-      {event.interestUrl && <div class="workshop-invitation">
+      {!isPast && event.interestUrl && <div class="workshop-invitation">
         <p class="workshop-join-label">Join us:</p>
         <a class="workshop-interest" href={event.interestUrl} target="_blank" rel="noopener noreferrer">
           {event.interestLabel || 'Interest form'}<Arrow />
         </a>
       </div>}
-      {event.interestNote && <p class="interest-note">{event.interestNote}</p>}
+      {!isPast && event.interestNote && <p class="interest-note">{event.interestNote}</p>}
       <nav class="workshop-sections" aria-label="Workshop sections">
         {layout === 'roster' && <>
           <a href="#speakers">Speakers</a>
@@ -126,7 +131,7 @@ const programEntries = workshopProgram.map((session) => {
           <a href="#spotlights">RESI research spotlights</a>
         </>}
         <a href="#schedule">Program</a>
-        <a href="#directions">Getting here</a>
+        <a href="#directions">{isPast ? 'Venue and directions' : 'Getting here'}</a>
       </nav>
     </header>
 
@@ -178,7 +183,7 @@ const programEntries = workshopProgram.map((session) => {
     </>}
 
     <Section id="schedule" label="Program" divider>
-      <p class="schedule-note"><em>Session times are subject to change.</em></p>
+      {!isPast && <p class="schedule-note"><em>Session times are subject to change.</em></p>}
       {layout === 'roster' ? <>
       <ol class="timetable">
         {programEntries.map((session) => <li id={session.id} tabindex="-1" class:list={['schedule-row', { 'schedule-pause': ['arrival', 'break', 'meal'].includes(session.kind) }]}>
@@ -283,7 +288,7 @@ const programEntries = workshopProgram.map((session) => {
 
     </>}
 
-    <Section id="directions" label="Getting here" divider>
+    <Section id="directions" label={isPast ? 'Venue and directions' : 'Getting here'} divider>
       <div class="arrival-copy">
         <p>Akamai building, 145 Broadway, Cambridge, MA. <a href="https://www.google.com/maps/search/?api=1&query=145+Broadway%2C+Cambridge%2C+MA+02142" target="_blank" rel="noopener noreferrer">Google Maps</a></p>
         <p>To reach the Akamai building entrance, head first to <a href="https://www.google.com/maps/search/?api=1&query=sweetgreen%2C+201+Galileo+Galilei+Way%2C+Cambridge%2C+MA" target="_blank" rel="noopener noreferrer">sweetgreen</a> (201 Galileo Galilei Way), then walk toward the construction.</p>
@@ -292,13 +297,13 @@ const programEntries = workshopProgram.map((session) => {
     </Section>
 
     <div class="workshop-closing-invitation" id="join-us">
-      {event.interestUrl && <div class="workshop-invitation">
+      {!isPast && event.interestUrl && <div class="workshop-invitation">
         <p class="workshop-join-label">Join us:</p>
         <a class="workshop-interest" href={event.interestUrl} target="_blank" rel="noopener noreferrer">
           {event.interestLabel || 'Interest form'}<Arrow />
         </a>
       </div>}
-      {event.interestNote && <p class="interest-note">{event.interestNote}</p>}
+      {!isPast && event.interestNote && <p class="interest-note">{event.interestNote}</p>}
       <p class="conduct-link"><a href="/code-of-conduct/">Code of conduct</a></p>
     </div>
 
