@@ -3,50 +3,115 @@ import Base from '../layouts/Base.astro';
 import { getAnnouncements } from '../lib/announcements';
 import WorkshopCallout from '../components/WorkshopCallout.astro';
 import { isSeriesEvent } from '../lib/event-announcement-policy';
-const events = (await getAnnouncements()).filter((entry) => entry.category === 'Events').filter((entry) => !isSeriesEvent(entry.eventType)).sort((a, b) => a.start.valueOf() - b.start.valueOf());
+const events = (await getAnnouncements()).filter((entry) => entry.category === 'Events').filter((entry) => !isSeriesEvent(entry.eventType));
 import Section from '../components/Section.astro';
+import IntroActions from '../components/IntroActions.astro';
+import { external } from '../lib/external';
+import ReadingGroupSession from '../components/ReadingGroupSession.astro';
+import { readingGroupSchedule } from '../data/reading-group-sessions';
 import PageShortcuts from '../components/PageShortcuts.astro';
 import { pageSections } from '../data/page-sections';
 import seminars from '../data/seminars.json';
 const upcomingSeminars: (typeof seminars.talks)[number][] = seminars.upcoming;
-import { seminarDisclosure, pastSeminarDisclosure } from '../lib/disclosure';
+import { upcomingSeminarDisclosure, pastSeminarDisclosure } from '../lib/disclosure';
 import { institute } from '../data/institute';
+import { readingGroup } from '../data/reading-group';
+import { eventsHeading, workshopsOverview } from '../data/events-intro';
 // Move completed entries from upcoming to talks in seminars.json, preserving their IDs.
+// Event types share the existing muted date line, without badges or a legend.
+const archiveType = (html: string, type: 'Seminar' | 'Workshop' | 'Reading group') =>
+  html.replace('<p class="date">', `<p class="date">${type} · `);
+// Preserve canonical format data; only Past mixes the three formats by date.
+const seminarDate = (talk: (typeof seminars.talks)[number]) => {
+  const value = talk.html.match(/<time datetime="([^"]+)"/);
+  if (!value || !Number.isFinite(Date.parse(value[1]))) throw new Error(`Missing seminar date: ${talk.id}`);
+  return Date.parse(value[1]);
+};
+const upcomingWorkshops = events.filter(event => event.timing === 'upcoming').sort((a, b) => a.start.valueOf() - b.start.valueOf());
+const groupSessions = readingGroupSchedule();
+const upcomingReadingGroups = groupSessions.filter(session => session.timing === 'upcoming').sort((a, b) => a.start.valueOf() - b.start.valueOf());
+const sortedUpcomingSeminars = [...upcomingSeminars].sort((a, b) => seminarDate(a) - seminarDate(b));
+const past = [
+  ...events.filter(event => event.timing === 'past').map(event => ({ kind: 'event' as const, date: event.start.valueOf(), event })),
+  ...seminars.talks.map(talk => ({ kind: 'seminar' as const, date: seminarDate(talk), talk })),
+  ...groupSessions.filter(session => session.timing === 'past').map(session => ({ kind: 'reading-group' as const, date: session.start.valueOf(), session })),
+].sort((a, b) => b.date - a.date);
 ---
 
-<Base title="Events" description="Seminars, workshops, and discussions on building the foundations of superintelligence safety. Find upcoming events and past talks.">
+<Base title="Events" description={`${eventsHeading}. Find upcoming events and past talks.`}>
   <header class="page-hero">
-    <h1>Seminars, workshops, and discussions on building the foundations of superintelligence safety</h1>
+    <h1>{eventsHeading}</h1>
+    <div class="events-intro" id="ongoing">
+      <section id="workshops" class="program-intro" aria-labelledby="workshop-intro-title">
+        <p><strong id="workshop-intro-title">Workshops</strong> {workshopsOverview}</p>
+        <IntroActions items={[
+          { label: 'Upcoming workshops', href: '#upcoming-workshops' },
+          { label: 'Join the RESI mailing list', href: institute.announcements },
+        ]} />
+      </section>
+      <section id="seminars" class="program-intro" aria-labelledby="seminar-series-title">
+        <Fragment set:html={seminars.intro} />
+        <IntroActions items={[
+          { label: 'Upcoming seminars', href: '#upcoming-seminars' },
+          { label: 'Seminar Zoom link', href: institute.seminarZoom },
+          { label: 'Join the Seminar mailing list', href: institute.talks },
+        ]} />
+      </section>
+      <section id="reading-group" class="program-intro" aria-labelledby="reading-group-title">
+        <p><strong id="reading-group-title">The AI Safety Reading Group</strong> {readingGroup.overview}</p>
+        <IntroActions items={[
+          { label: 'Upcoming reading groups', href: '#upcoming-reading-group' },
+          { label: 'Join the Reading Group mailing list', href: readingGroup.mailingListHref },
+          { label: 'Visitor interest form', href: readingGroup.interestHref },
+        ]} />
+      </section>
+    </div>
   </header>
   <PageShortcuts id="events-shortcuts" items={pageSections['/events']} />
 
-  <Section id="community-events" label="Workshops and community events" divider>
+  <Section id="upcoming-workshops" label="Upcoming Workshops" labelId="community-events" divider>
     <div class="event-list">
-      {events.map((event) => (
+      {upcomingWorkshops.map(event => (
         <div class="event-entry" id={event.anchor || event.id}>
-          <WorkshopCallout event={event} integrated lineup="full" />
+          <WorkshopCallout event={event} integrated lineup="full" showKicker={false} />
         </div>
       ))}
     </div>
+    {!upcomingWorkshops.length && <p>No upcoming workshops are currently listed.</p>}
   </Section>
-  <Section id="upcoming-seminars" label="Upcoming seminars" divider>
-    <span id="seminars" aria-hidden="true"></span>
-    <Fragment set:html={seminars.intro} />
-    <p><a href={institute.talks}>Sign up for seminar announcements</a></p>
-    {upcomingSeminars.length > 0 ? (
-      <div class="seminar-list upcoming-seminar-cards" set:html={upcomingSeminars.map((talk) => seminarDisclosure(talk.html)).join('\n')} />
-    ) : (
-      <p>No upcoming seminars are currently listed.</p>
-    )}
+  <Section id="upcoming-seminars" label="Upcoming Seminars" labelId="upcoming" divider>
+    <p class="seminar-zoom-section"><a href={institute.seminarZoom} {...external(institute.seminarZoom)}>Seminar Zoom link</a></p>
+    {sortedUpcomingSeminars.length ? (
+      <div class="seminar-list upcoming-seminar-cards" set:html={sortedUpcomingSeminars.map(talk => upcomingSeminarDisclosure(talk.html, institute.seminarZoom)).join('\n')} />
+    ) : <p>No upcoming seminars are currently listed.</p>}
   </Section>
-  <Section id="past-seminars" label="Past seminars" divider>
-    <div class="seminar-list" set:html={seminars.talks.map((talk) => pastSeminarDisclosure(talk.html)).join('\n')} />
+  <Section id="upcoming-reading-group" label="Upcoming Reading Group Sessions" divider>
+    <div class="seminar-list upcoming-seminar-cards">
+      {upcomingReadingGroups.map(session => <ReadingGroupSession session={session} upcoming />)}
+    </div>
+    {!upcomingReadingGroups.length && <p>No upcoming reading-group sessions are currently listed.</p>}
+  </Section>
+  <Section id="past-events" label="Past events" labelId="past-seminars" divider>
+    <div class="event-list">
+      {past.map(entry => entry.kind === 'seminar' ? (
+        <div class="seminar-list" set:html={archiveType(pastSeminarDisclosure(entry.talk.html), 'Seminar')} />
+      ) : entry.kind === 'reading-group' ? (
+        <div class="seminar-list"><ReadingGroupSession session={entry.session} /></div>
+      ) : (
+        <div class="event-entry" id={entry.event.anchor || entry.event.id}>
+          <WorkshopCallout event={entry.event} integrated archiveLabel={entry.event.detailsHref?.startsWith('/workshops/') ? 'Workshop' : 'Community event'} />
+        </div>
+      ))}
+    </div>
   </Section>
 </Base>
 
 <style>
   .event-entry { scroll-margin-top: 82.5px; }
-  .event-entry + .event-entry { margin-top: 12px; }
+  .program-intro { scroll-margin-top: 82.5px; }
+  #upcoming-workshops .event-list { display: grid; gap: 15px; }
+  .program-intro + .program-intro { margin-top: 24px; }
+  .seminar-zoom-section + .upcoming-seminar-cards { margin-top: 18px; }
   .seminar-list :global(article) {
     padding: 15px 12px;
     scroll-margin-top: 82.5px;
@@ -55,7 +120,7 @@ import { institute } from '../data/institute';
   .seminar-list :global(article + article) {
     margin-top: 0;
   }
-  .seminar-list :global(article:last-child) {
+  #past-events .event-list > :last-child :global(article) {
     border-bottom: 0.75px solid var(--line);
   }
   .seminar-list :global(h3) {
@@ -106,7 +171,6 @@ import { institute } from '../data/institute';
     .seminar-list :global(article) { padding-inline: 6px; }
   }
   /* Standard upcoming seminar cards; the series introduction stays outside. */
-  .upcoming-seminar-cards { margin-top: 18px; }
   .upcoming-seminar-cards :global(article),
   .upcoming-seminar-cards :global(article:last-child) {
     padding: 20px 18px;

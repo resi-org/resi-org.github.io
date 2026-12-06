@@ -26,8 +26,9 @@ export const pageSections: Record<string, PageSection[]> = {
     { label: 'Affiliated groups', href: '#affiliated' },
   ],
   '/events': [
-    { label: 'Workshops & events', href: '#community-events' },
-    { label: 'Upcoming seminars', href: '#upcoming-seminars' },
-    { label: 'Past seminars', href: '#past-seminars' },
+    { label: 'Workshops', href: '#upcoming-workshops' },
+    { label: 'Seminars', href: '#upcoming-seminars' },
+    { label: 'Reading group', href: '#upcoming-reading-group' },
+    { label: 'Past events', href: '#past-events' },
   ],
 };

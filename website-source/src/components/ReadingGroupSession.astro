@@ -1,0 +1,43 @@
+---
+import DisclosureControl from './DisclosureControl.astro';
+import { external } from '../lib/external';
+import { readingGroup } from '../data/reading-group';
+import type { ReadingGroupSession } from '../data/reading-group-sessions';
+
+interface Props { session: ReadingGroupSession; upcoming?: boolean; }
+const { session, upcoming = false } = Astro.props;
+const date = new Date(`${session.date}T12:00:00Z`);
+const dateLabel = date.toLocaleDateString('en-US', {
+  month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+  ...(upcoming ? { weekday: 'long' as const } : {}),
+});
+const headingId = `${session.id}-title`;
+---
+
+<!-- Uses the same Events list/card wrapper and disclosure geometry as seminars. -->
+<article id={session.id} aria-labelledby={headingId}>
+  <h3 id={headingId}>{session.title}</h3>
+  <div class="seminar-meta">
+    <div class="seminar-citation">
+      <p class="speaker">Discussion {session.discussionLeaders.length > 1 ? 'leaders' : 'leader'}: <strong>{session.discussionLeaders.join(' and ') || 'To be announced'}</strong></p>
+      <p class="date">{!upcoming && 'Reading Group · '}<time datetime={session.date}>{dateLabel}</time>{upcoming && ' · 11 a.m. Eastern'}</p>
+      {upcoming && <p class="location">RESI Offices<br /><em class="access-note">Address is shared with participants. Fill out the <a href={readingGroup.interestHref} {...external(readingGroup.interestHref)}>visitor interest form</a>.</em></p>}
+    </div>
+    <details class="seminar-details explanatory-disclosure">
+      <summary aria-label={`Session details for ${session.title}`}><DisclosureControl /></summary>
+      <div class="seminar-details-body">
+        <p><a href={session.sourceHref} {...external(session.sourceHref)}>Session page{!upcoming && ' and readings'}</a></p>
+        {!upcoming && <div class="seminar-logistics">
+          <h4>Event details</h4>
+          <p class="date"><time datetime={session.date}>{dateLabel}</time> · 11 a.m. Eastern</p>
+          <p class="location">RESI Offices<br /><em class="access-note">Address is shared with participants. Fill out the <a href={readingGroup.interestHref} {...external(readingGroup.interestHref)}>visitor interest form</a>.</em></p>
+        </div>}
+      </div>
+    </details>
+  </div>
+</article>
+
+<style>
+  /* Match the workshop schedule/capacity note treatment. */
+  .access-note { color: var(--muted); font: italic 400 12px/1.65 var(--sans); }
+</style>

@@ -4,6 +4,9 @@ import DisclosureControl from './DisclosureControl.astro';
 import type { EventEntry } from '../lib/announcements';
 interface Props {
   integrated?: boolean;
+  /** Events section headings identify the format; Home keeps its announcement labels. */
+  showKicker?: boolean;
+  archiveLabel?: string;
   headingId?: string;
   featured?: boolean;
   /** Confirmed lineup: 'full' lists speakers with affiliations plus hosts below the
@@ -12,7 +15,7 @@ interface Props {
   lineup?: 'full' | 'names';
   event: EventEntry;
 }
-const { integrated = false, featured = false, lineup, event, headingId: customHeadingId } = Astro.props;
+const { integrated = false, featured = false, showKicker = true, archiveLabel, lineup, event, headingId: customHeadingId } = Astro.props;
 const headingId = customHeadingId || `${event.anchor || event.id}-heading`;
 const calendarDate = event.start;
 const month = calendarDate.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' }).toUpperCase();
@@ -22,7 +25,7 @@ const isUpcoming = event.timing === 'upcoming';
 const detailCard = isUpcoming && lineup === 'full' && Boolean(event.detailsHref);
 const labels = isUpcoming
   ? event.announcementLabel?.split(' · ') || []
-  : [event.pastAnnouncement?.label || 'Past event'];
+  : [archiveLabel || event.pastAnnouncement?.label || 'Past event'];
 // The lineup is part of the upcoming invitation; past cards keep their approved quiet treatment.
 const lineupGroups = lineup === 'full' && isUpcoming
   ? [
@@ -39,8 +42,8 @@ const announcementCard = showMore && !featured;
 
 <aside class:list={['announcement-item', 'workshop-card', { 'past-event': !isUpcoming, 'featured-event': featured, 'detail-event': detailCard, 'announcement-event': announcementCard }]} aria-labelledby={headingId}>
   <slot name="heading" />
-  {!detailCard && <p class="announcement-meta workshop-kicker">
-    {!featured && !detailCard && <span>Events</span>}
+  {showKicker && !detailCard && <p class="announcement-meta workshop-kicker">
+    {!featured && !detailCard && !archiveLabel && <span>Events</span>}
     {labels.filter(label => (!featured && !detailCard) || label !== 'Save the date').map(label => <span class:list={{ 'workshop-save-date': label === 'Save the date' }}>{label}</span>)}
   </p>}
   <time class="workshop-date" datetime={calendarDate.toISOString().slice(0, 10)} aria-label={dateLabel}>

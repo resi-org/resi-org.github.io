@@ -2,6 +2,9 @@
 import Base from '../layouts/Base.astro';
 import { showVisitingResearchers } from '../data/visibility';
 import seminars from '../data/seminars.json';
+import { readingGroup } from '../data/reading-group';
+import { readingGroupSessions } from '../data/reading-group-sessions';
+import { eventsHeading, workshopsOverview } from '../data/events-intro';
 import { getCollection } from 'astro:content';
 import { areas, faq } from '../data/institute';
 import { groups } from '../data/groups';
@@ -13,6 +16,18 @@ const [people, papers, updates, events] = await Promise.all([
   getCollection('events'),
 ]);
 const sections = [
+  ...readingGroupSessions.map(session => ({
+    title: session.title,
+    url: `/events#${session.id}`,
+    category: 'Reading Group',
+    text: `Reading Group. ${session.date}. Wednesdays at 11 a.m. Eastern. Discussion ${session.discussionLeaders.length > 1 ? 'leaders' : 'leader'}: ${session.discussionLeaders.join(' and ') || 'to be announced'}. RESI Offices. Address is shared with participants. Fill out the visitor interest form. Session page and readings on the reading-group website.`,
+  })),
+  {
+    title: readingGroup.title,
+    url: '/events#reading-group',
+    category: 'Reading group',
+    text: `The ${readingGroup.title} ${readingGroup.overview} Upcoming reading groups. Join the Reading Group mailing list. Visitor interest form.`,
+  },
   {
     title: 'Code of conduct',
     url: '/code-of-conduct/',
@@ -29,7 +44,7 @@ const sections = [
     title: 'Events',
     url: '/events',
     category: 'Events',
-    text: 'Seminars, workshops, and discussions on building the foundations of superintelligence safety. Find upcoming events and past talks.',
+    text: `${eventsHeading}. Workshops ${workshopsOverview} ${seminars.intro.replace(/<[^>]+>/g, '')} Seminar Zoom link. Join the Seminar mailing list. Join the RESI mailing list. Upcoming Workshops. Upcoming Seminars. Upcoming Reading Group Sessions. Past events.`,
   },
   {
     title: 'Making superintelligence safe by design',

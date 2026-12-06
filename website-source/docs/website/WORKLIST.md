@@ -1,3 +1,7 @@
+## December 6 — selected Events layout
+
+Rachel selected the full-width Events introduction with the card draft’s workshop and reading-group descriptions and her revised seminar description. The heading starts “Workshops, seminars and discussions”. The introductory buttons include the seminar and reading-group mailing lists. Upcoming workshops, seminars and reading-group sessions each have their own section. Past events mixes all three formats by date, with type labels only in the archive. The archived workshop retains the shared quiet card treatment and a linked title. Existing section and event anchors still work. The optional card preview remains available for reference. Check CHANGELOG for release status.
+
 ## December 6 — David Bau seminar and post-workshop refresh
 
 **Published and live verified:** source PR506 / `0398195`, generated PR507 / `010830b`, successful Pages run `47679896393`. Actual Home/Events/Search/workshop match the build. Live 1280/390/320px, stable Search link, disclosure keyboard/pointer, 26 program rows, no venue for David, no expired waitlist/Home workshop, and no overflow pass. This completes both Adam's request and the pending post-December4 refresh. No further publication is pending for this scope; historical preparation status below is superseded. Evidence in CHANGELOG and task `output/bau-dec6/`. Owned preview stopped, other work preserved.
