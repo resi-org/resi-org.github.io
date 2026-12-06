@@ -67,8 +67,8 @@ const past = [
         </p>
         <IntroActions items={[
           { label: 'Upcoming reading groups', href: '#upcoming-reading-group' },
-          { label: 'Join the Reading Group mailing list', href: readingGroup.mailingListHref },
           { label: 'Visitor interest form', href: readingGroup.interestHref },
+          { label: 'Join the Reading Group mailing list', href: readingGroup.mailingListHref },
         ]} />
       </section>
     </div>
@@ -116,8 +116,10 @@ const past = [
   .event-entry { scroll-margin-top: 82.5px; }
   .program-intro { scroll-margin-top: 82.5px; }
   #upcoming-workshops .event-list { display: grid; gap: 15px; }
-  .program-intro + .program-intro { margin-top: 24px; }
   @media screen {
+    /* Follow the site's one-em gap between introductory paragraphs. */
+    .program-intro + .program-intro { margin-top: 1em; }
+    .program-intro:not(:last-child) > :global(.intro-actions) { margin-bottom: 0; }
     .program-intro {
       container-type: inline-size;
       --intro-arrow-gap: 19.5px;
