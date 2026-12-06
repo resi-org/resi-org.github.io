@@ -1942,3 +1942,8 @@ Rachel requested publishing the Events refinements together with her workshop wo
 The gap before the Seminars and Reading Group paragraphs matches the existing one-em Research paragraph spacing. Reading Group actions put the visitor form ahead of the mailing list.
 
 Published and live verified. Source [PR 517](https://github.com/resi-org/resi-org.github.io/pull/517) merged at `f442864`. Production [PR 516](https://github.com/resi-org/resi-org.github.io/pull/516) merged at `e9ed854`. [Pages run 47718855186](https://github.com/resi-org/resi-org.github.io/actions/runs/47718855186) succeeded. Astro check, build and publication inventory passed. Live Events, Search, the Events stylesheet and People matched their reviewed build bytes. The live desktop and mobile intro gaps both equal the Research paragraph gap of 12.75px. Reading-group buttons form one row at the full 600px column and two rows at a 390px viewport without overflow. Live button order and organizer links were verified.
+
+
+## December 6 — Events intro spacing balance
+
+Rachel asked for buttons closer to the paragraph they follow and more room before the next paragraph. The Events intro uses 15px before each action group and 21px before the next program paragraph, using the site’s existing spacing values at all screen widths.
