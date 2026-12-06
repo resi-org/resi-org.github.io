@@ -1,3 +1,7 @@
+## December 6 — Events intro refinements published and verified
+
+Rachel requested publishing the Events refinements together with her workshop wording. The first workshop sentence now says “interrogate both emerging and established concepts at the root of AI safety,” removing the repeated phrase. The intro buttons sit closer to their copy. Padding and arrow gaps reduce as the column narrows. All three reading-group buttons fit across the full 600px column and wrap when space runs out. Miranda Christ, Tal Herman and Jonathan Shafer link to their People bios. See CHANGELOG for release verification.
+
 ## December 6 — selected Events layout
 
 Rachel selected the full-width Events introduction with the card draft’s workshop and reading-group descriptions and her revised seminar description. The heading starts “Workshops, seminars and discussions”. The introductory buttons include the seminar and reading-group mailing lists. Upcoming workshops, seminars and reading-group sessions each have their own section. Past events mixes all three formats by date, with type labels only in the archive. The archived workshop retains the shared quiet card treatment and a linked title. Existing section and event anchors still work. The optional card preview remains available for reference. Published and live verified on December 6. See CHANGELOG for the source and deployment revisions.

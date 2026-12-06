@@ -58,11 +58,17 @@ const past = [
         ]} />
       </section>
       <section id="reading-group" class="program-intro" aria-labelledby="reading-group-title">
-        <p><strong id="reading-group-title">The AI Safety Reading Group</strong> {readingGroup.overview}</p>
+        <p>
+          <strong id="reading-group-title">The AI Safety Reading Group</strong>{' '}{readingGroup.overviewLead}{' '}
+          {readingGroup.organizers.map(({ name, id }, index) => <>
+            {index > 0 && (index === readingGroup.organizers.length - 1 ? ', and ' : ', ')}
+            <a href={`/people/#${id}`}>{name}</a>
+          </>)}{' '}{readingGroup.overviewEnd}
+        </p>
         <IntroActions items={[
           { label: 'Upcoming reading groups', href: '#upcoming-reading-group' },
-          { label: 'Join the Reading Group mailing list', href: readingGroup.mailingListHref },
           { label: 'Visitor interest form', href: readingGroup.interestHref },
+          { label: 'Join the Reading Group mailing list', href: readingGroup.mailingListHref },
         ]} />
       </section>
     </div>
@@ -110,7 +116,27 @@ const past = [
   .event-entry { scroll-margin-top: 82.5px; }
   .program-intro { scroll-margin-top: 82.5px; }
   #upcoming-workshops .event-list { display: grid; gap: 15px; }
-  .program-intro + .program-intro { margin-top: 24px; }
+  @media screen {
+    /* Follow the site's one-em gap between introductory paragraphs. */
+    .program-intro + .program-intro { margin-top: 1em; }
+    .program-intro:not(:last-child) > :global(.intro-actions) { margin-bottom: 0; }
+    .program-intro {
+      container-type: inline-size;
+      --intro-arrow-gap: 19.5px;
+    }
+    #reading-group { --intro-arrow-gap: 16.5px; }
+    .program-intro > :global(.intro-actions) { margin-top: 24px; }
+    .program-intro :global(.intro-actions .button) {
+      /* Spend space on the links before wrapping the row. */
+      column-gap: clamp(6px, calc(var(--intro-arrow-gap) - (600px - 100cqi) / 3), var(--intro-arrow-gap));
+      padding-inline: clamp(6px, calc(11.25px - (565px - 100cqi) / 6), 11.25px);
+      flex: 0 0 auto;
+      max-width: 100%;
+    }
+  }
+  @media screen and (max-width: 480px) {
+    .program-intro > :global(.intro-actions) { margin-top: 21px; }
+  }
   .seminar-zoom-section + .upcoming-seminar-cards { margin-top: 18px; }
   .seminar-list :global(article) {
     padding: 15px 12px;
