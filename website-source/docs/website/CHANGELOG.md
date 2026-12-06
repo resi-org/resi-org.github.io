@@ -1926,3 +1926,11 @@ The selected prose Events layout is live. Source [PR 512](https://github.com/res
 ## December 6 — Seminar introduction links to Research areas
 
 Rachel supplied new Events seminar wording. The phrase “research areas” links to the Research page’s `#areas` section. Search inherits the revised sentence. This copy release is scoped to those two pages.
+
+## December 6 — Fortune commentary approved for publication
+
+Rachel reviewed the News/Home previews, approved the revised closing sentence “She advocates responsible disclosure, open research, and technologies that protect sensitive data during computation,” and explicitly requested publication. One shared Press record retains the original Fortune headline, December4 date, Shafi Goldwasser byline, plain paraphrase and shorter Home copy. Home selection is Fortune → Anthropic → September18 LessWrong, total3; all5 News records remain. No new layout/style/policy changes. The December4 workshop is past and is not retrospectively promoted.
+
+Release isolated in `/private/tmp/resi-news-fortune-release-dec6`, branch `codex/news-fortune-release-dec6`, from source `12c21cbbd345d4ada8ac1d64d86fabf7118d55a2` and production `aaff63888e2a757aa362d88d7bac0ef86bf69592`. Preserves the latest Events research-area link and unrelated PR150/previews. Source incorporation, generated publication, Pages deployment and live verification are pending and will be recorded separately. Earlier preview evidence remains in original workspace `output/news-fortune-preview-dec6/`.
+
+Final checks: Astro74files/zero diagnostics and static build passed. Mandatory `check:publication` passed against `/private/tmp/resi-news-fortune-publish-dec6`; retired/source-only paths absent and all current generated HTML matches the reviewed build. Publication is scoped to Home/News/Search HTML; Home outside Announcements, all prior News markup and protected endpoints are byte-preserved. Unreferenced duplicate source-image outputs were omitted. Exact revised description present; earlier desktop/390px/shared-style and18policy checks retained because no layout/policy changed.
