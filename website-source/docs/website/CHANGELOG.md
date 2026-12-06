@@ -1921,3 +1921,8 @@ Rachel selected the full-width Events introduction with the card draft’s works
 Built from source `17e29bd` and production `4443196`, preserving Adam’s December 9 David Bau seminar and completed workshop program. The December 4 workshop and December 2 Subliminal Learning session are in Past events. The [reading-group schedule](https://resi-ai-safety.github.io/reading-group/) confirms Miranda Christ led Subliminal Learning, and the December 9 session remains upcoming with its leader to be announced. Search uses the current introduction and confirmed session details. Astro check, build, 18 announcement tests, and 1280/700/390/320px browser checks passed.
 
 The selected prose Events layout is live. Source [PR 512](https://github.com/resi-org/resi-org.github.io/pull/512) merged at `ddbb554`. Generated-only [PR 511](https://github.com/resi-org/resi-org.github.io/pull/511) merged at `72abd20`. [Pages run 47716849938](https://github.com/resi-org/resi-org.github.io/actions/runs/47716849938) succeeded. The required publication inventory passed. Live Events, Search, Home and the workshop page matched the reviewed build byte for byte. The live Events page shows the correct heading, current December 9 listings, the Workshop and Reading Group archive tags, and the canonical link on the archived workshop title. Shared navigation changed across the site. All other changes were confined to Events and Search.
+
+
+## December 6 — Seminar introduction links to Research areas
+
+Rachel supplied new Events seminar wording. The phrase “research areas” links to the Research page’s `#areas` section. Search inherits the revised sentence. This copy release is scoped to those two pages.
