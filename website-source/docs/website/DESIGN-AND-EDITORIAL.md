@@ -1,3 +1,7 @@
+## Events layout selected December 6
+
+Rachel selected the full-width Events introduction with the card draft’s workshop and reading-group descriptions and her revised seminar description. The heading starts “Workshops, seminars and discussions”. The introductory buttons include the seminar and reading-group mailing lists. Upcoming workshops, seminars and reading-group sessions each have their own section. Past events mixes all three formats by date, with type labels only in the archive. The archived workshop retains the shared quiet card treatment and a linked title. Existing section and event anchors still work. The plain section Zoom link and upcoming seminar card link use the same canonical Zoom endpoint as the intro button. Reading-group cards use the established muted italic access note below “RESI Offices”.
+
 ## Homepage single-column shortcut order — December 1
 
 Rachel moved the temporary workshop box below the first two introduction paragraphs on single-column layouts. At650px and below, the order is institute heading → opening paragraph → Safe by design definition → event box → final bridge paragraph → actions. DOM follows that reading order. Above650px retain the current225px right-hand box/355px prose, full600px final paragraph and all established positions/type/spacing. This supersedes the earlier mobile placement directly below the H1. The shortcut’s lifecycle/typography/metadata wrapping remain unchanged.

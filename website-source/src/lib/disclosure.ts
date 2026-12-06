@@ -1,4 +1,4 @@
-// Shared static markup also serves the imported seminar HTML. No content is injected.
+// Shared static markup also serves the imported seminar HTML.
 export function disclosureControl(showHint = true): string {
   const hint = showHint ? '<span class="disclosure-control-label">details</span>' : '';
   return `<span class="disclosure-control" aria-hidden="true">${hint}<span class="disclosure-control-icon"><span class="disclosure-control-mark"><span></span><span></span><span></span><span></span></span></span></span>`;
@@ -13,6 +13,16 @@ export function seminarDisclosure(html: string): string {
     .replace(/(<div class="seminar-meta">)([\s\S]*?)(<details class="seminar-details")/, '$1<div class="seminar-citation">$2</div>$3')
     .replace('class="seminar-details"', 'class="seminar-details explanatory-disclosure"')
     .replace(summary, `$1${disclosureControl()}$2`);
+}
+
+// Every upcoming card gets the same visible evergreen Zoom route. Archives
+// keep their historical content and never receive the current meeting link.
+export function upcomingSeminarDisclosure(html: string, zoomHref: string): string {
+  const href = zoomHref.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+  return seminarDisclosure(html.replace(
+    '<details class="seminar-details"',
+    `<p class="seminar-zoom"><a href="${href}" target="_blank" rel="noopener noreferrer">Zoom link</a></p>\n    <details class="seminar-details"`,
+  ));
 }
 
 // A malformed archive entry must fail the build rather than reintroduce an
