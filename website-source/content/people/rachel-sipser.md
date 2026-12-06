@@ -1,7 +1,7 @@
 ---
 name: "Rachel Sipser"
 group: operations
-role: "Operations, Strategy & Special Projects"
+role: "Operations and Special Projects"
 order: 2
 photo: /people/rachel-sipser.png
 ---
