@@ -1,3 +1,7 @@
+## December 6 — Events prose layout live
+
+The selected prose Events layout is live. Source [PR 512](https://github.com/resi-org/resi-org.github.io/pull/512) merged at `ddbb554`. Generated-only [PR 511](https://github.com/resi-org/resi-org.github.io/pull/511) merged at `72abd20`. [Pages run 47716849938](https://github.com/resi-org/resi-org.github.io/actions/runs/47716849938) succeeded. The required publication inventory passed. Live Events, Search, Home and the workshop page matched the reviewed build byte for byte. The live Events page shows the correct heading, current December 9 listings, the Workshop and Reading Group archive tags, and the canonical link on the archived workshop title. Shared navigation changed across the site. All other changes were confined to Events and Search.
+
 ## December 1 — mobile Home order and workshop arrival/affiliation LIVE
 
 At650px/below, the Home workshop box now follows the opening paragraph and Safe by design definition, before the final bridge. DOM follows that order; desktop positions/dimensions remain unchanged. Workshop arrival copy now directs visitors to sweetgreen, then toward construction to reach the Akamai building entrance. Jacob’s affiliation is MAISI, UToronto in Program and Search; other content/portraits/credits preserved.

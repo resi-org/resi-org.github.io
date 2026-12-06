@@ -1,6 +1,6 @@
 ## December 6 — selected Events layout
 
-Rachel selected the full-width Events introduction with the card draft’s workshop and reading-group descriptions and her revised seminar description. The heading starts “Workshops, seminars and discussions”. The introductory buttons include the seminar and reading-group mailing lists. Upcoming workshops, seminars and reading-group sessions each have their own section. Past events mixes all three formats by date, with type labels only in the archive. The archived workshop retains the shared quiet card treatment and a linked title. Existing section and event anchors still work. The optional card preview remains available for reference. Check CHANGELOG for release status.
+Rachel selected the full-width Events introduction with the card draft’s workshop and reading-group descriptions and her revised seminar description. The heading starts “Workshops, seminars and discussions”. The introductory buttons include the seminar and reading-group mailing lists. Upcoming workshops, seminars and reading-group sessions each have their own section. Past events mixes all three formats by date, with type labels only in the archive. The archived workshop retains the shared quiet card treatment and a linked title. Existing section and event anchors still work. The optional card preview remains available for reference. Published and live verified on December 6. See CHANGELOG for the source and deployment revisions.
 
 ## December 6 — David Bau seminar and post-workshop refresh
 
