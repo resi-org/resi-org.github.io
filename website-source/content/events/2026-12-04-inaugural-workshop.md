@@ -1,8 +1,8 @@
 ---
 title: "Safe-by-Design Superintelligence"
 eventType: community
-description: "Join us for RESI's inaugural workshop bringing together researchers from frontier AI labs, AI safety organizations, and academia to discuss the scientific foundations for safer advanced AI"
-overview: "This workshop marks our opening, bringing together researchers from frontier AI labs, AI safety organizations, and academia."
+description: "RESI's inaugural workshop brought together researchers from frontier AI labs, AI safety organizations, and academia to discuss the scientific foundations for safer advanced AI."
+overview: "This workshop marked our opening, bringing together researchers from frontier AI labs, AI safety organizations, and academia."
 panels:
   - "Cryptographic Resilience in the AI World"
   - "Academia and AI Safety (whose responsibility is it anyway?)"
@@ -51,13 +51,6 @@ start: 2026-12-04
 timeLabel: "Full day"
 location: "Cambridge, MA"
 attendanceLabel: "In person only"
-registrationStatus:
-  label: "Registration is closed."
-  message: "We’re at capacity and regret that we can’t accommodate additional attendees."
-  followUp:
-    linkLabel: "Sign up for the waiting list"
-    linkUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdo49xzfFRVM0moCOZUeyo6sL35oAnarMEN88uCMP8c813xBQ/viewform"
-    afterLink: "as well as our mailing list to find out about future workshops."
 announcementLabel: "Inaugural workshop"
 anchor: "workshop"
 speakersLabel: "Confirmed speakers"
