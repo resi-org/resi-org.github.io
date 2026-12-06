@@ -1926,3 +1926,10 @@ The selected prose Events layout is live. Source [PR 512](https://github.com/res
 ## December 6 — Seminar introduction links to Research areas
 
 Rachel supplied new Events seminar wording. The phrase “research areas” links to the Research page’s `#areas` section. Search inherits the revised sentence. This copy release is scoped to those two pages.
+
+
+## December 6 — Events intro refinements and workshop wording
+
+Rachel requested publishing the Events refinements together with her workshop wording. The first workshop sentence now says “interrogate both emerging and established concepts at the root of AI safety,” removing the repeated phrase. The intro buttons sit closer to their copy. Padding and arrow gaps reduce as the column narrows. All three reading-group buttons fit across the full 600px column and wrap when space runs out. Miranda Christ, Tal Herman and Jonathan Shafer link to their People bios.
+
+The gap before the Seminars and Reading Group paragraphs matches the existing one-em Research paragraph spacing. Reading Group actions put the visitor form ahead of the mailing list.

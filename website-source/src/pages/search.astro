@@ -15,6 +15,7 @@ const [people, papers, updates, events] = await Promise.all([
   getCollection('updates'),
   getCollection('events'),
 ]);
+const organizerNames = new Intl.ListFormat('en-US').format(readingGroup.organizers.map(({ name }) => name));
 const sections = [
   ...readingGroupSessions.map(session => ({
     title: session.title,
@@ -26,7 +27,7 @@ const sections = [
     title: readingGroup.title,
     url: '/events#reading-group',
     category: 'Reading group',
-    text: `The ${readingGroup.title} ${readingGroup.overview} Upcoming reading groups. Join the Reading Group mailing list. Visitor interest form.`,
+    text: `The ${readingGroup.title} ${readingGroup.overviewLead} ${organizerNames} ${readingGroup.overviewEnd} Upcoming reading groups. Visitor interest form. Join the Reading Group mailing list.`,
   },
   {
     title: 'Code of conduct',
