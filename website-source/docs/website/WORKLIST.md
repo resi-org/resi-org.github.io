@@ -1,5 +1,7 @@
 ## December 6 — David Bau seminar and post-workshop refresh
 
+**Published and live verified:** source PR506 / `0398195`, generated PR507 / `010830b`, successful Pages run `47679896393`. Actual Home/Events/Search/workshop match the build. Live 1280/390/320px, stable Search link, disclosure keyboard/pointer, 26 program rows, no venue for David, no expired waitlist/Home workshop, and no overflow pass. This completes both Adam's request and the pending post-December4 refresh. No further publication is pending for this scope; historical preparation status below is superseded. Evidence in CHANGELOG and task `output/bau-dec6/`. Owned preview stopped, other work preserved.
+
 Adam authorized the upcoming David Bau seminar and marking the opening event completed. Implemented and preview-verified in `codex/david-bau-events-dec6`. Wednesday December 9, 3–4 p.m. Eastern, exact supplied title/abstract/bio, no venue or Home promotion. Shared past-event card and concluded detail notice replace the December 4 invitation. Retained program/portraits/links, removed the expired waitlist; normal Home timing removes its shortcut/announcement. Community heading/navigation no longer imply every listed workshop is upcoming. This implements the previously pending post-December 4 rebuild action. No automation added. Publication/deployment/live confirmation pending; evidence and scope in CHANGELOG and the December 6 release brief. Preserve unrelated PR150 and other previews.
 
 ## December 2 — Zico Kolter title PUBLISHED AND LIVE VERIFIED
