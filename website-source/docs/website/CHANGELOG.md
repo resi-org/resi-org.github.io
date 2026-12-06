@@ -1,4 +1,8 @@
-## December 6 — David Bau seminar and opening-workshop archive prepared
+## December 6 — David Bau seminar and opening-workshop archive published and verified
+
+Source PR506 merged at `039819534c112ec076a8fdc22ab886cad42ddbbc`. Generated-only PR507 merged at `010830bd3e278571e9f4e102b0c7c2d6b89ca672`. GitHub Pages run `47679896393` succeeded at that exact production revision. Actual public Home, Events, Search and workshop HTML match the reviewed build byte-for-byte. Live browser checks at 1280/390/320px all pass: seminar title/date/time/bio/no venue, pointer and keyboard disclosure, quiet past-workshop card, concluded detail notice, 26 preserved program rows, no expired waitlist or temporary Home promotion, no overflow, and Search navigation to the canonical talk fragment (including the normal /events/ trailing-slash redirect). Proof: task workspace `output/bau-dec6/live-checks.json` and `live-{bau,workshop}-*.png`. This supersedes the historical preparation-stage status below. Owned local preview stopped; unrelated PR150 and independent endpoints remain unchanged.
+
+### Preparation and preview evidence
 
 Adam supplied David Bau's title, abstract and biography and confirmed Wednesday, 3–4 p.m. Added the upcoming December 9 seminar verbatim, without a location or Home promotion. Stable Events/Search anchor: `david-bau-2026-12-09`. The December 4 workshop now uses the shared past-event treatment, keeps its program and portraits, and explicitly says it has concluded on the detail page. Removed expired capacity/waitlist copy and provisional timing notice. The normal rebuild removes its temporary Home shortcut and expired announcement. Community-event heading/navigation are now timing-neutral, retaining existing anchors.
 

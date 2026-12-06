@@ -14,4 +14,4 @@ Adam requested adding David Bau's upcoming seminar to Events without a location 
 
 Prepared from continuing source `be19a6a` and production `8133805` in separate clean source/publication checkouts. Preserve unrelated draft PR150 and all independent endpoints, including the recently updated stego-game route. Source and generated main remain separate.
 
-Checks, publication PRs, deployment and live verification are recorded in CHANGELOG and WORKLIST. At initial preparation, publication is pending.
+Published and live verified through source PR506 (`0398195`), generated-only PR507 (`010830b`) and successful Pages run `47679896393`. Actual Home/Events/Search/workshop HTML match the reviewed build. All 1280/390/320px live checks pass, including keyboard/pointer disclosure, Search fragment navigation, no David venue, the preserved 26-session program, expired-invitation removal and no overflow. The local preview has been stopped. Full evidence and original preparation results are recorded in CHANGELOG, WORKLIST and the task's `output/bau-dec6/` directory.
