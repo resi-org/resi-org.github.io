@@ -1,6 +1,6 @@
-## December 7: David Bau seminar location prepared
+## December 7: David Bau seminar location published
 
-Adam supplied “RESI, 145 Broadway, Cambridge MA 02142” for David Bau’s December 9 seminar. Added it below the date in the existing location style, outside the details disclosure, and to the canonical Search text. Recorded this explicit exception to the older office-address omission. Title, date/time, abstract, biography, Zoom links and all other events are unchanged. Publication and verification are pending.
+Adam supplied “RESI, 145 Broadway, Cambridge MA 02142” for David Bau’s December 9 seminar. Added it below the date in the existing location style, outside the details disclosure, and to the canonical Search text. Recorded this explicit exception to the older office-address omission. Title, date/time, abstract, biography, Zoom links and all other events are unchanged. Source PR525 tracks the canonical change. Production PR526 merged at 1733f8eac4322fb1c648e681d0264785e73756c1; Pages47873736951 succeeded. Astro check (74 files, zero diagnostics), build, 18 announcement tests, diff check and mandatory publication inventory passed. Strict comparison confirms only one location paragraph in Events and the address in both Search representations. Local 1280/390px and live desktop/390px checks confirm the address is outside the disclosure with no overflow. Search for David Bau returns the seminar with the address and stable link. Actual live Events/Search match the reviewed build. Evidence is in the chat artifact folder bau-location-2026-12-07; owned temporary preview and browser tab closed.
 
 ## December 6 — David Bau seminar and opening-workshop archive published and verified
 
