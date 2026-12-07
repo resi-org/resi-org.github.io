@@ -1,3 +1,7 @@
+## December 7: Past events multi-select filter live
+
+Rachel approved the compact “Filter by type” preview for publication. The same release removes “Please” from the reading-group interest-form sentence. Both changes are deployed and live verified through source PR546, generated PR545 and Pages run47926495278. The paragraph occupies four lines at the full 600px column in Chromium and WebKit and wraps naturally at narrower widths. See CHANGELOG.
+
 ## December 7: Events participation and access edits
 
 Rachel’s revisions to seminar access, Zoom and the reading-group introduction are published and live verified. This release includes the previously approved bold section-level Zoom link and supersedes the interim reading-group mailing-list button. See CHANGELOG for source, production and live verification.

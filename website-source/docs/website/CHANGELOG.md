@@ -1,3 +1,9 @@
+## December 7: Past events filter and shorter reading-group intro live
+
+The approved “Filter by type” disclosure accepts multiple category selections. The archive starts complete. Clear filters restores all listings and a direct link can reveal a filtered-out entry. A separate one-word edit shortens the reading-group interest-form invitation on Events and Search.
+
+Source [PR 546](https://github.com/resi-org/resi-org.github.io/pull/546) merged at `b91ea93`. Generated [PR 545](https://github.com/resi-org/resi-org.github.io/pull/545) merged at `0814642`. [Pages run 47926495278](https://github.com/resi-org/resi-org.github.io/actions/runs/47926495278) succeeded. Astro check (75 files, zero diagnostics), build and mandatory publication inventory passed. Live Events, Search and Events CSS match the reviewed release byte for byte. Live Chromium and WebKit at 1280 and 390 px verified combined selection, keyboard operation, clearing, no overflow and four intro lines at the full desktop column. The release contains only Events and Search HTML and the Events stylesheet.
+
 ## December 7: reading-group interest form invitation live
 
 The Events introduction and matching Search excerpt now say “Please fill out the interest form below to join. No particular background is required.” Source PR542 merged at `bd7fb4c` and generated PR543 at `0c8467d`. Pages run47925339985 succeeded. Astro check, build and required publication inventory passed. The two live HTML files matched the reviewed output byte for byte; compared with the previous release, the only change is the inserted sentence. The local multi-select filter preview includes this wording and remains a preview.
