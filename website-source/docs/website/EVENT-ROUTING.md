@@ -28,6 +28,8 @@ Reading-group session venues display “RESI Offices” followed by the muted it
 
 Current and past RESI-office events use `RESI Offices, Akami Building` followed on the next line by `<a href="mailto:rachel@resi.org">Contact</a> for access details`. Do not add the office street address, floor or postal code; building access arrangements remain under review. Keep this wording and the contact link when archiving, and update canonical Search text. This exception overrides historical address preservation for RESI-office venues only. Other venues are unchanged.
 
+December 7 explicit exception: Adam requested the public location “RESI, 145 Broadway, Cambridge MA 02142” for David Bau’s December 9, 2026 seminar. Show that exact location in its visible metadata and Search text. This seminar-specific instruction supersedes the November 20 address omission for this entry; other venues and access wording are unchanged.
+
 ## Recorded settings and explicit exceptions
 
 Every `content/events/` record requires `eventType`: `community`, `seminar`, `reading-group`, `working-group`, or `other`. The current workshop is explicitly `community`. `audience` defaults to `unspecified`; set `public` only from confirmed audience/promotion intent. `homepage` defaults to `auto` and accepts `include` or `exclude` for an explicit instruction.
