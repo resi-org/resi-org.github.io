@@ -1,3 +1,7 @@
+## December 7: seminar signup shortcut
+
+`/seminar-signup/` is an Astro-generated redirect defined in `astro.config.mjs`. It opens the general announcements Google Form with only “Also send me RESI seminar announcements” preselected. The option remains optional. `institute.talks` points to this stable shortcut for Events and People; `institute.announcements` remains the unprefilled form. Keep both existing Google Forms active. If the checkbox or choice changes, regenerate the prefilled link through Forms and update the redirect/test together. No signup data belongs in source or public URLs.
+
 ## December 1 — temporary Home workshop access
 
 Rachel approved the narrower225px right-hand workshop shortcut, with355px opening/definition and full600px final paragraph/actions below. HomePage.astro and HomeWorkshopShortcut.astro use canonical event facts and the existing timing policy; at650px/below the box follows the opening paragraph and Safe by design definition, before the final bridge. Program and directions links directly to the canonical workshop; closed registration is visible. No new navigation, registration route or public preview page. The normal Announcements feed/lower Home sections remain unchanged. This narrowly supersedes the November30 intro-event removal while the December4 event is current; publication/live status is in CHANGELOG.

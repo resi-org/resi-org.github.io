@@ -1,3 +1,7 @@
+## December 7: seminar signup shortcut
+
+Adam requested `/seminar-signup/` and website seminar signup links that open the existing announcements form with seminars selected by default. Implemented in the shared `institute.talks` URL and Astro redirect configuration. Regular announcement links and both original forms remain active and unchanged. Prefilled URL generated through Forms; only the seminar choice is included, no personal fields. Browser verified checked seminar choice and blank email/name fields without submitting. Source checks, publication and final live verification are pending.
+
 ## December 6 — Events intro refinements published and verified
 
 Rachel requested publishing the Events refinements together with her workshop wording. The first workshop sentence now says “interrogate both emerging and established concepts at the root of AI safety,” removing the repeated phrase. The intro buttons sit closer to their copy. Padding and arrow gaps reduce as the column narrows. All three reading-group buttons fit across the full 600px column and wrap when space runs out. Miranda Christ, Tal Herman and Jonathan Shafer link to their People bios. See CHANGELOG for release verification.

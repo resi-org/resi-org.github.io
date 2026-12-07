@@ -11,7 +11,7 @@ export const institute = {
     'https://docs.google.com/forms/d/e/1FAIpQLScQF5-tTmDOiZJLnKHeYaF-w8CoRYQy36b5BBi5kACsXjoseQ/viewform',
   seminarZoom: 'https://resi.org/seminar-zoom/',
   talks:
-    'https://docs.google.com/forms/d/e/1FAIpQLSc6s3Vw8bT2lt6H1iCW8_XfXrQf3QJtVO0Du56JzmdT9VfJww/viewform',
+    'https://resi.org/seminar-signup/',
   launch:
     'https://www.lesswrong.com/posts/BZHEczCfkD7ntC76t/launching-resi-the-institute-for-responsible',
   formalVerification:
