@@ -28,7 +28,7 @@ Reading-group session venues display “RESI Offices” followed by the muted it
 
 Current and past RESI-office events use `RESI Offices, Akami Building` followed on the next line by `<a href="mailto:rachel@resi.org">Contact</a> for access details`. Do not add the office street address, floor or postal code; building access arrangements remain under review. Keep this wording and the contact link when archiving, and update canonical Search text. This exception overrides historical address preservation for RESI-office venues only. Other venues are unchanged.
 
-December 7 update from Rachel: use “RESI offices” on the upcoming David Bau seminar. On the next line use the same muted italic style as the reading-group access note and the text “Please join the seminar mailing list for building access and contact us with questions”. Link “seminar mailing list” to /seminar-signup/ and “contact us” to Rachel’s RESI email. Use the same wording in Search.
+December 7 update from Rachel: use “RESI offices” on the upcoming David Bau seminar. Use the same muted italic style as the reading-group access note. Put “Please join the seminar mailing list for building access.” on the next line and “contact us with questions.” after a line break. Link “seminar mailing list” to /seminar-signup/ and “contact us” to Rachel’s RESI email. Use the same wording in Search.
 
 ## Recorded settings and explicit exceptions
 
