@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { getAnnouncements } from '../lib/announcements';
 import WorkshopCallout from '../components/WorkshopCallout.astro';
 import PastWorkshop from '../components/PastWorkshop.astro';
+import DisclosureControl from '../components/DisclosureControl.astro';
 import { isSeriesEvent } from '../lib/event-announcement-policy';
 const events = (await getAnnouncements()).filter((entry) => entry.category === 'Events').filter((entry) => !isSeriesEvent(entry.eventType));
 import Section from '../components/Section.astro';
@@ -37,6 +38,11 @@ const past = [
   ...seminars.talks.map(talk => ({ kind: 'seminar' as const, date: seminarDate(talk), talk })),
   ...groupSessions.filter(session => session.timing === 'past').map(session => ({ kind: 'reading-group' as const, date: session.start.valueOf(), session })),
 ].sort((a, b) => b.date - a.date);
+const pastEventFilters = [
+  { value: 'workshop', label: 'Workshops' },
+  { value: 'seminar', label: 'Seminars' },
+  { value: 'reading-group', label: 'Reading groups' },
+];
 ---
 
 <Base title="Events" description={`${eventsHeading}. Find upcoming events and past talks.`}>
@@ -97,21 +103,85 @@ const past = [
     {!upcomingReadingGroups.length && <p>No upcoming reading-group sessions are currently listed.</p>}
   </Section>
   <Section id="past-events" label="Past events" labelId="past-seminars" divider>
-    <div class="event-list">
+    <details class="explanatory-disclosure inline-disclosure past-event-filters" id="past-event-filters" hidden>
+      <summary>
+        <span>Filter by type</span>
+        <DisclosureControl showHint={false} />
+        <span class="filter-count" data-filter-count hidden></span>
+      </summary>
+      <fieldset>
+        <legend class="visually-hidden">Past event types to show</legend>
+        {pastEventFilters.map(({ value, label }) => (
+          <label><input type="checkbox" value={value} /> {label}</label>
+        ))}
+        <button class="clear-event-filters" type="button" hidden>Clear filters</button>
+      </fieldset>
+    </details>
+    <p class="visually-hidden" id="past-event-status" role="status"></p>
+    <p id="past-event-empty" hidden={past.length > 0}>
+      {past.length ? 'No past events match these filters.' : 'No past events are currently listed.'}
+    </p>
+    <div class="event-list" id="past-event-list">
       {past.map(entry => entry.kind === 'seminar' ? (
-        <div class="seminar-list" set:html={archiveType(pastSeminarDisclosure(entry.talk.html), 'Seminar')} />
+        <div class="seminar-list" data-past-event="seminar" set:html={archiveType(pastSeminarDisclosure(entry.talk.html), 'Seminar')} />
       ) : entry.kind === 'reading-group' ? (
-        <div class="seminar-list"><ReadingGroupSession session={entry.session} /></div>
+        <div class="seminar-list" data-past-event="reading-group"><ReadingGroupSession session={entry.session} /></div>
       ) : entry.event.detailsHref?.startsWith('/workshops/') ? (
-        <div class="seminar-list"><PastWorkshop event={entry.event} href={entry.event.detailsHref} /></div>
+        <div class="seminar-list" data-past-event="workshop"><PastWorkshop event={entry.event} href={entry.event.detailsHref} /></div>
       ) : (
-        <div class="event-entry" id={entry.event.anchor || entry.event.id}>
+        <div class="event-entry" data-past-event="other" id={entry.event.anchor || entry.event.id}>
           <WorkshopCallout event={entry.event} integrated archiveLabel="Community event" />
         </div>
       ))}
     </div>
   </Section>
 </Base>
+
+<script>
+  const filters = document.getElementById('past-event-filters');
+  const count = filters?.querySelector<HTMLElement>('[data-filter-count]');
+  const clear = filters?.querySelector('button');
+  const status = document.getElementById('past-event-status');
+  const empty = document.getElementById('past-event-empty');
+  if (filters && count && clear && status && empty) {
+    const checkboxes = Array.from(filters.querySelectorAll('input'));
+    const entries = document.querySelectorAll<HTMLElement>('#past-event-list > [data-past-event]');
+
+    const applyFilters = (announce = true) => {
+      const selected = new Set(checkboxes.filter(input => input.checked).map(input => input.value));
+      let visible = 0;
+      for (const entry of entries) {
+        entry.hidden = selected.size > 0 && !selected.has(entry.dataset.pastEvent ?? '');
+        if (!entry.hidden) visible++;
+      }
+      count.textContent = `${selected.size} selected`;
+      count.hidden = clear.hidden = selected.size === 0;
+      empty.hidden = visible > 0;
+      if (announce) {
+        status.textContent = visible ? `${visible} past ${visible === 1 ? 'event' : 'events'} shown.` : empty.textContent;
+      }
+    };
+    const clearFilters = () => {
+      for (const input of checkboxes) input.checked = false;
+      applyFilters();
+    };
+
+    filters.addEventListener('change', () => applyFilters());
+    clear.addEventListener('click', () => {
+      checkboxes[0]?.focus();
+      clearFilters();
+    });
+    window.addEventListener('hashchange', () => {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target?.closest('#past-event-list > [hidden]')) {
+        clearFilters();
+        target.scrollIntoView();
+      }
+    });
+    applyFilters(false);
+    filters.hidden = false;
+  }
+</script>
 
 <style>
   .event-entry { scroll-margin-top: 82.5px; }
@@ -144,8 +214,54 @@ const past = [
   .seminar-list :global(article + article) {
     margin-top: 0;
   }
-  #past-events .event-list > :last-child :global(article) {
+  #past-event-list > :nth-last-child(1 of :not([hidden])) :global(article) {
     border-bottom: 0.75px solid var(--line);
+  }
+  .past-event-filters {
+    margin: 0 0 9px;
+    font: 400 11.25px/1.55 var(--sans);
+  }
+  .past-event-filters summary {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 33px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .past-event-filters summary:hover > :first-child {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .filter-count { color: var(--muted); font-weight: 400; }
+  .past-event-filters fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 15px;
+    min-inline-size: 0;
+    margin: 0 0 6px;
+    padding: 0;
+    border: 0;
+  }
+  .past-event-filters label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 33px;
+    cursor: pointer;
+  }
+  .past-event-filters input {
+    margin: 0;
+    accent-color: var(--accent);
+  }
+  .clear-event-filters {
+    min-height: 33px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
   .seminar-list :global(h3) {
     margin: 0 0 6px;
@@ -210,6 +326,7 @@ const past = [
     .upcoming-seminar-cards :global(article:last-child) { padding: 18px 14px; }
   }
   @media print {
+    .past-event-filters { display: none; }
     .seminar-list :global(h3),
     .seminar-list :global(h4),
     .seminar-list :global(.date),
