@@ -1,3 +1,9 @@
+## December 7: shared seminar venue and Zoom rules live
+
+Events and Search now read normalized seminar listings. The RESI office name, building name and known street-address form render the approved office access note, including for archived seminars. Pasted meeting links are removed from individual seminar output and its Search entry. Upcoming Seminars links to the shared Zoom redirect. Workshop pages and event records are unaffected.
+
+Source PR555 merged at `4b378e7`; generated PR556 merged at `c7484aa`. Pages run47932692750 succeeded. All 24 tests, Astro check, build and mandatory publication inventory passed. A separate build using a sample pasted address and meeting URL verified that neither reached the Events or Search output and that the shared section link remained. Only Events and Search HTML changed. Both live pages and the workshop page matched the scoped release. Live Chromium at 1280 and 390 px verified the closed archive disclosure, its italic access note and links, the off-site MIT venue, and the shared Zoom link.
+
 ## December 7: seminar contact capitalization live
 
 Capitalized “Contact us” on the second italic line of the David Bau seminar access note and in Search. Source PR552 merged at `2b397d5`; generated PR553 at `c50314c`. Pages run47931313113 succeeded. Astro check, build and mandatory publication inventory passed. Exact comparison verified the capitalization as the only change in Events and Search, and both live pages matched the reviewed files.
