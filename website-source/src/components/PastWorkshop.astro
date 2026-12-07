@@ -6,18 +6,30 @@ interface Props { event: EventEntry; href: string; }
 const { event, href } = Astro.props;
 const id = event.anchor || event.id;
 const headingId = `${id}-heading`;
+const names = new Intl.ListFormat('en-US');
 ---
 
 <article id={id} aria-labelledby={headingId}>
   <h3 id={headingId}><a href={href}>{event.title}</a></h3>
   <div class="seminar-meta">
     <div class="seminar-citation">
+      {event.hosts.length > 0 && <p class="speaker">{event.hostsLabel || 'Hosted by'}: {names.format(event.hosts)}</p>}
       <p class="date">Workshop · <time datetime={event.start.toISOString().slice(0, 10)}>{fmtDay(event.start)}</time></p>
     </div>
     <details class="seminar-details explanatory-disclosure">
       <summary aria-label={`Event details for ${event.title}`}><DisclosureControl /></summary>
       <div class="seminar-details-body">
         {event.description && <p>{event.description}</p>}
+        {event.speakers.length > 0 && <>
+          <h4>Speakers</h4>
+          <p>{names.format(event.speakers.map(speaker => speaker.name))}</p>
+        </>}
+        {event.panels.length > 0 && <>
+          <h4>Panels</h4>
+          <ul>
+            {event.panels.map(title => <li>{title}</li>)}
+          </ul>
+        </>}
         <div class="seminar-logistics">
           <h4>Event details</h4>
           <p class="location">{event.location}</p>

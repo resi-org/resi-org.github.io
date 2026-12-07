@@ -1977,3 +1977,8 @@ Applied Rachel’s three supplied sentences. Workshops refers to frontier labs a
 Rachel also asked to align past workshops with the other archive rows. The December 4 workshop now uses the same unboxed archive typography, divider, tagged date and disclosure. Its existing title link and stable section anchor are preserved. The standalone workshop page and shared announcement treatment are unaffected.
 
 Source PR 531 merged at `399a06f`. Generated PR 530 merged at `e4b3080` and Pages run 47896667069 succeeded. Astro check, build, publication inventory and 1280/390/320px preview checks passed. The live Events, Search and archived workshop detail pages matched the reviewed build. The live Events page confirmed all three wording edits and an unboxed workshop row with the same title size, padding and top rule as the seminar and reading-group rows.
+
+
+## December 7 — Seminar wording and past workshop details
+
+The seminar introduction and Search say biographies and abstracts appear alongside planned and past talks. The workshop archive row lists the RESI co-founders beneath the linked title. Its existing disclosure shows speaker names and panel titles from the canonical workshop record, followed by the event location. The Workshop tag and date retain the existing archive style.
