@@ -54,22 +54,20 @@ const past = [
         <Fragment set:html={seminars.intro} />
         <IntroActions items={[
           { label: 'Upcoming seminars', href: '#upcoming-seminars' },
-          { label: 'Seminar Zoom link', href: institute.seminarZoom },
           { label: 'Join the Seminar mailing list', href: institute.talks },
         ]} />
       </section>
       <section id="reading-group" class="program-intro" aria-labelledby="reading-group-title">
         <p>
-          <strong id="reading-group-title">The AI Safety Reading Group</strong>{' '}{readingGroup.overviewLead}{' '}
+          <strong id="reading-group-title"><a href={readingGroup.websiteHref} {...external(readingGroup.websiteHref)}>The {readingGroup.title}</a></strong>{' '}{readingGroup.overviewLead}{' '}
           {readingGroup.organizers.map(({ name, id }, index) => <>
             {index > 0 && (index === readingGroup.organizers.length - 1 ? ', and ' : ', ')}
             <a href={`/people/#${id}`}>{name}</a>
-          </>)}{' '}{readingGroup.overviewEnd}
+          </>)}.{' '}{readingGroup.overviewEnd}
         </p>
         <IntroActions items={[
           { label: 'Upcoming reading groups', href: '#upcoming-reading-group' },
           { label: 'Visitor interest form', href: readingGroup.interestHref },
-          { label: 'Join the Reading Group mailing list', href: readingGroup.mailingListHref },
         ]} />
       </section>
     </div>
@@ -164,6 +162,7 @@ const past = [
   .seminar-list :global(.seminar-details) { position: relative; grid-row: 2; grid-column: 1 / -1; }
   .seminar-list :global(.speaker) { margin: 0; font-size: 11.25px; line-height: 1.55; }
   .seminar-list :global(.location) { color: var(--muted); }
+  .seminar-list :global(.access-note) { color: var(--muted); font: italic 400 12px/1.65 var(--sans); }
   .seminar-list :global(details) { margin: 0; }
   .seminar-list :global(summary) {
     position: absolute;
