@@ -1,3 +1,9 @@
+## December 7: Events participation and access edits
+
+Rachel’s revisions to seminar access, Zoom and the reading-group introduction are published and live verified. This release includes the previously approved bold section-level Zoom link and supersedes the interim reading-group mailing-list button. See CHANGELOG for source, production and live verification.
+
+Reading-group schedule sync was discussed as a possible future change. The organizers currently maintain dated entries in their public site's index.html. A shared machine-readable schedule owned by the organizers would let both pages render the same session facts. A scheduled RESI rebuild could refresh the listings and archive completed sessions. An optional publish trigger from the organizers' repository could shorten the delay. No automation or external repository change was made.
+
 ## December 7: seminar signup shortcut
 
 Adam requested `/seminar-signup/` and website seminar signup links that open the existing announcements form with seminars selected by default. Published and live verified through source PR527 (`145d61c`), generated PR528 (`32f982a`) and successful Pages run47893150056. Shared `institute.talks` and Astro redirect configuration implement it; Events and People are exact URL-only changes. Regular announcement links and both original forms remain active and unchanged. Browser verified the live short URL opens the checked seminar choice with blank email/name fields; the ordinary form is unchecked. No forms submitted. Astro check/build,19 tests and publication inventory pass. See CHANGELOG for evidence.
