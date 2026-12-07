@@ -40,7 +40,7 @@ const showMore = lineup === 'names' && isUpcoming;
 const announcementCard = showMore && !featured;
 ---
 
-<aside class:list={['announcement-item', 'workshop-card', { 'past-event': !isUpcoming, 'featured-event': featured, 'detail-event': detailCard, 'announcement-event': announcementCard }]} aria-labelledby={headingId}>
+<aside class:list={['announcement-item', 'workshop-card', { 'past-event': !isUpcoming, 'disclosure-card': !isUpcoming, 'featured-event': featured, 'detail-event': detailCard, 'announcement-event': announcementCard }]} aria-labelledby={headingId}>
   <slot name="heading" />
   {showKicker && !detailCard && <p class="announcement-meta workshop-kicker">
     {!featured && !detailCard && !archiveLabel && <span>Events</span>}
@@ -528,6 +528,16 @@ const announcementCard = showMore && !featured;
   .workshop-card.past-event {
     --workshop-title-size: 16.5px;
     border: 0;
+  }
+  @media screen {
+    .workshop-card.past-event {
+      --disclosure-card-padding-inline: 18px;
+      --disclosure-card-padding-end: var(--disclosure-card-clearance);
+      padding-bottom: var(--disclosure-card-padding-end);
+    }
+  }
+  @media screen and (max-width: 480px) {
+    .workshop-card.past-event { --disclosure-card-padding-inline: 13.5px; }
   }
   .past-event .workshop-kicker {
     font-weight: 400;

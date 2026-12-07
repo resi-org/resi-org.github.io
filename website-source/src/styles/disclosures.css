@@ -5,6 +5,37 @@
   --disclosure-stroke-width: 1.1px;
   --disclosure-dot-size: 3px;
   --disclosure-dot-offset: calc((var(--disclosure-mark-size) - var(--disclosure-dot-size)) / 2);
+  --disclosure-target-size: 33px;
+  --disclosure-corner-gap: 12px;
+  --disclosure-target-padding: calc((var(--disclosure-target-size) - var(--disclosure-mark-size)) / 2);
+  --disclosure-corner-offset: calc(var(--disclosure-corner-gap) - var(--disclosure-target-padding));
+  --disclosure-card-clearance: calc(var(--disclosure-target-size) + var(--disclosure-corner-offset) + 9px);
+  --disclosure-card-padding-inline: 13.5px;
+  --disclosure-card-padding-end: 7.5px;
+  --disclosure-card-body-gap: 9px;
+  /* Unboxed rows share the visible card rail, including the card's hairline. */
+  --disclosure-rail-offset: calc(var(--disclosure-corner-offset) + 0.75px);
+}
+@media screen {
+  /* Details start at the end of the stable collapsed content. Derive the
+     corner from that point, so expansion below it never moves the control. */
+  :is(.disclosure-card, .upcoming-seminar-cards article) { position: relative; }
+  :is(.disclosure-card, .upcoming-seminar-cards article) .explanatory-disclosure {
+    position: relative;
+  }
+  :is(.disclosure-card, .upcoming-seminar-cards article) .explanatory-disclosure[open] {
+    padding-top: calc(var(--disclosure-card-padding-end) + var(--disclosure-card-body-gap));
+  }
+  :is(.disclosure-card, .upcoming-seminar-cards article) .explanatory-disclosure[open] > summary + *,
+  :is(.disclosure-card, .upcoming-seminar-cards article) .explanatory-disclosure[open] > summary + * > :first-child {
+    margin-top: 0;
+  }
+  :is(.disclosure-card, .upcoming-seminar-cards article) .explanatory-disclosure > summary {
+    position: absolute;
+    top: calc(var(--disclosure-card-padding-end) - var(--disclosure-target-size) - var(--disclosure-corner-offset));
+    right: calc(var(--disclosure-corner-offset) - var(--disclosure-card-padding-inline));
+    bottom: auto;
+  }
 }
 .explanatory-disclosure > summary {
   position: relative;
@@ -15,17 +46,17 @@
 .disclosure-control {
   position: relative;
   display: inline-flex;
-  flex: 0 0 33px;
-  width: 33px;
-  height: 33px;
+  flex: 0 0 var(--disclosure-target-size);
+  width: var(--disclosure-target-size);
+  height: var(--disclosure-target-size);
   vertical-align: middle;
 }
 .disclosure-control-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 33px;
-  height: 33px;
+  width: var(--disclosure-target-size);
+  height: var(--disclosure-target-size);
   color: color-mix(in srgb, var(--accent) 72%, var(--paper));
 }
 .disclosure-control-mark {
@@ -61,6 +92,9 @@
   opacity: 0;
   pointer-events: none;
 }
+.disclosure-label-open,
+.explanatory-disclosure[open] > summary .disclosure-label-closed { display: none; }
+.explanatory-disclosure[open] > summary .disclosure-label-open { display: inline; }
 /* The FAQ mark follows the final word without changing the text's line height.
    Its configured visible square ends at the text baseline plus the font descent. */
 .faq-list .explanatory-disclosure > summary { padding-right: 0; }

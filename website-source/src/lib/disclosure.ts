@@ -1,6 +1,8 @@
 // Shared static markup also serves the imported seminar HTML.
 export function disclosureControl(showHint = true): string {
-  const hint = showHint ? '<span class="disclosure-control-label">details</span>' : '';
+  const hint = showHint
+    ? '<span class="disclosure-control-label"><span class="disclosure-label-closed">details</span><span class="disclosure-label-open">hide details</span></span>'
+    : '';
   return `<span class="disclosure-control" aria-hidden="true">${hint}<span class="disclosure-control-icon"><span class="disclosure-control-mark"><span></span><span></span><span></span><span></span></span></span></span>`;
 }
 

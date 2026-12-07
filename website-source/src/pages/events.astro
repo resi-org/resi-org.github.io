@@ -207,7 +207,8 @@ const pastEventFilters = [
   }
   .seminar-zoom-section + .upcoming-seminar-cards { margin-top: 18px; }
   .seminar-list :global(article) {
-    padding: 15px 12px;
+    --disclosure-row-padding: 12px;
+    padding: 15px var(--disclosure-row-padding);
     scroll-margin-top: 82.5px;
     border-top: 0.75px solid var(--line);
   }
@@ -287,7 +288,7 @@ const pastEventFilters = [
   .seminar-list :global(summary) {
     position: absolute;
     top: calc(-18.75px - var(--disclosure-mark-size) / 2);
-    right: 0;
+    right: calc(var(--disclosure-rail-offset) - var(--disclosure-row-padding));
     display: flex;
     justify-content: flex-end;
     align-items: center;
@@ -313,11 +314,13 @@ const pastEventFilters = [
   .seminar-list :global(.seminar-logistics) { margin-top: 18px; }
   .seminar-list :global(.seminar-logistics .location) { margin-top: 6px; font-size: 11.25px; }
   @media (max-width: 525px) {
-    .seminar-list :global(article) { padding-inline: 6px; }
+    .seminar-list :global(article) { --disclosure-row-padding: 6px; }
   }
   /* Standard upcoming seminar cards; the series introduction stays outside. */
   .upcoming-seminar-cards :global(article),
   .upcoming-seminar-cards :global(article:last-child) {
+    --disclosure-card-padding-inline: 18px;
+    --disclosure-card-padding-end: 20px;
     padding: 20px 18px;
     border: 0.75px solid color-mix(in srgb, var(--accent) 60%, var(--paper));
     border-radius: 1.5px;
@@ -327,7 +330,11 @@ const pastEventFilters = [
   .upcoming-seminar-cards :global(h3) { font-size: 24px; line-height: 1.25; margin-bottom: 9px; }
   @media (max-width: 525px) {
     .upcoming-seminar-cards :global(article),
-    .upcoming-seminar-cards :global(article:last-child) { padding: 18px 14px; }
+    .upcoming-seminar-cards :global(article:last-child) {
+      --disclosure-card-padding-inline: 14px;
+      --disclosure-card-padding-end: 18px;
+      padding: 18px 14px;
+    }
   }
   @media print {
     .past-event-filters { display: none; }
