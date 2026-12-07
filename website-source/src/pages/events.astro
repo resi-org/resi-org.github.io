@@ -13,7 +13,7 @@ import ReadingGroupSession from '../components/ReadingGroupSession.astro';
 import { readingGroupSchedule } from '../data/reading-group-sessions';
 import PageShortcuts from '../components/PageShortcuts.astro';
 import { pageSections } from '../data/page-sections';
-import seminars from '../data/seminars.json';
+import seminars from '../data/seminars';
 const upcomingSeminars: (typeof seminars.talks)[number][] = seminars.upcoming;
 import { seminarDisclosure, pastSeminarDisclosure } from '../lib/disclosure';
 import { institute } from '../data/institute';
