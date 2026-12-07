@@ -1,3 +1,7 @@
+## December 7: seminar contact capitalization live
+
+Capitalized “Contact us” on the second italic line of the David Bau seminar access note and in Search. Source PR552 merged at `2b397d5`; generated PR553 at `c50314c`. Pages run47931313113 succeeded. Astro check, build and mandatory publication inventory passed. Exact comparison verified the capitalization as the only change in Events and Search, and both live pages matched the reviewed files.
+
 ## December 7: seminar access lines and reading-group button live
 
 The David Bau seminar uses the requested mailing-list and contact sentences with a line break between them. Both lines retain the muted italic style and link destinations. The upcoming-seminar location can use the available width above the disclosure control. The reading-group action is now “Upcoming group sessions” and retains its section target. Search reflects both text edits.
