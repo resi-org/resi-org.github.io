@@ -10,18 +10,27 @@
   --disclosure-target-padding: calc((var(--disclosure-target-size) - var(--disclosure-mark-size)) / 2);
   --disclosure-corner-offset: calc(var(--disclosure-corner-gap) - var(--disclosure-target-padding));
   --disclosure-card-clearance: calc(var(--disclosure-target-size) + var(--disclosure-corner-offset) + 9px);
+  --disclosure-card-padding-inline: 13.5px;
+  --disclosure-card-padding-end: 7.5px;
+  --disclosure-card-body-gap: 9px;
   /* Unboxed rows share the visible card rail, including the card's hairline. */
   --disclosure-rail-offset: calc(var(--disclosure-corner-offset) + 0.75px);
 }
 @media screen {
-  /* The whole card owns the containing block, including when details are open.
-     The visible mark has one equal inset; its larger hit target stays inside. */
+  /* Details start at the end of the stable collapsed content. Derive the
+     corner from that point, so expansion below it never moves the control. */
   :is(.disclosure-card, .upcoming-seminar-cards article) { position: relative; }
+  :is(.disclosure-card, .upcoming-seminar-cards article) .explanatory-disclosure {
+    position: relative;
+  }
+  :is(.disclosure-card, .upcoming-seminar-cards article) .explanatory-disclosure[open] {
+    padding-top: calc(var(--disclosure-card-padding-end) + var(--disclosure-card-body-gap));
+  }
   :is(.disclosure-card, .upcoming-seminar-cards article) .explanatory-disclosure > summary {
     position: absolute;
-    top: auto;
-    right: var(--disclosure-corner-offset);
-    bottom: var(--disclosure-corner-offset);
+    top: calc(var(--disclosure-card-padding-end) - var(--disclosure-target-size) - var(--disclosure-corner-offset));
+    right: calc(var(--disclosure-corner-offset) - var(--disclosure-card-padding-inline));
+    bottom: auto;
   }
 }
 .explanatory-disclosure > summary {

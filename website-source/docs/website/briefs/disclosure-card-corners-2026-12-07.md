@@ -1,5 +1,11 @@
 # Equal card-corner disclosure placement — December7 preview
 
+## Current revision2 — stationary on expansion
+
+Rachel clarified that the symbol stays at its collapsed position when expanded. Equal bottom/right insets apply to the closed card; expanded text opens below a stationary plus/dots control. This supersedes the initial expanded-bottom anchoring described in the historical implementation/evidence below. Shared offsets now derive from actual card inline/end padding and a stable collapsed-content boundary. Working groups use a stable metadata grid row; Events retains its citation grid. Body clearance precedes expanded content, rather than becoming an empty bottom control row. Default closed geometry, alignment rails, marks/motion/hints, native accessibility and FAQ/filter exceptions are unchanged.
+
+Revision2 check75files/zero diagnostics/build pass. Both Events cards at1280/600/390/320px and all12 groups at1280px plus first/last groups at601/600/390/320px have exactly zero measured x/y control movement through expansion, and exactly equal closed-card bottom/right gaps. Same4460preview/draftPR551; no publication. New evidence: output/proof/stationary-controls.json and revision2 JPEGs. The following initial trial remains historical evidence only where it conflicts with this correction.
+
 Rachel requires explanatory plus/dots inside cards to sit equally from the bottom and right edges, driven by the card bounds rather than text. Nearby unboxed controls should share the same horizontal rail unless that produces an awkward layout. FAQ remains inline by its question under the permitted exception.
 
 ## Implementation

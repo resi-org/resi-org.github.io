@@ -530,7 +530,14 @@ const announcementCard = showMore && !featured;
     border: 0;
   }
   @media screen {
-    .workshop-card.past-event { padding-bottom: var(--disclosure-card-clearance); }
+    .workshop-card.past-event {
+      --disclosure-card-padding-inline: 18px;
+      --disclosure-card-padding-end: var(--disclosure-card-clearance);
+      padding-bottom: var(--disclosure-card-padding-end);
+    }
+  }
+  @media screen and (max-width: 480px) {
+    .workshop-card.past-event { --disclosure-card-padding-inline: 13.5px; }
   }
   .past-event .workshop-kicker {
     font-weight: 400;

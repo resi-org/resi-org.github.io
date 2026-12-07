@@ -319,22 +319,22 @@ const pastEventFilters = [
   /* Standard upcoming seminar cards; the series introduction stays outside. */
   .upcoming-seminar-cards :global(article),
   .upcoming-seminar-cards :global(article:last-child) {
+    --disclosure-card-padding-inline: 18px;
+    --disclosure-card-padding-end: 20px;
     padding: 20px 18px;
     border: 0.75px solid color-mix(in srgb, var(--accent) 60%, var(--paper));
     border-radius: 1.5px;
     background: color-mix(in srgb, var(--accent) 10%, var(--paper));
   }
   .upcoming-seminar-cards :global(article + article) { margin-top: 15px; }
-  .upcoming-seminar-cards :global(.seminar-details) { position: static; }
-  @media screen {
-    .upcoming-seminar-cards :global(article:has(.explanatory-disclosure[open])) {
-      padding-bottom: var(--disclosure-card-clearance);
-    }
-  }
   .upcoming-seminar-cards :global(h3) { font-size: 24px; line-height: 1.25; margin-bottom: 9px; }
   @media (max-width: 525px) {
     .upcoming-seminar-cards :global(article),
-    .upcoming-seminar-cards :global(article:last-child) { padding: 18px 14px; }
+    .upcoming-seminar-cards :global(article:last-child) {
+      --disclosure-card-padding-inline: 14px;
+      --disclosure-card-padding-end: 18px;
+      padding: 18px 14px;
+    }
   }
   @media print {
     .past-event-filters { display: none; }

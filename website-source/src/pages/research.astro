@@ -348,11 +348,6 @@ const papers = (await getCollection('selectedResearch')).sort(
     margin: 0;
     padding: 13.5px 13.5px 7.5px;
   }
-  @media screen {
-    .research-group-cards > .working-group:has(.working-group-details[open]) {
-      padding-bottom: var(--disclosure-card-clearance);
-    }
-  }
   .research-group-cards > .working-group > h3 {
     margin: 0;
     /* One common two-line title slot aligns closed cards and their leaders.
@@ -368,10 +363,16 @@ const papers = (await getCollection('selectedResearch')).sort(
     margin-bottom: 0;
   }
   .working-group-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(27px, auto) auto;
     min-height: 33px;
     padding-top: 6px;
   }
+  .working-group-details { grid-row: 2; grid-column: 1; }
   .research-group-cards .wg-lead {
+    grid-row: 1;
+    grid-column: 1;
     margin: 0;
     padding-right: 78px;
   }
