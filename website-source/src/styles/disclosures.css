@@ -26,6 +26,10 @@
   :is(.disclosure-card, .upcoming-seminar-cards article) .explanatory-disclosure[open] {
     padding-top: calc(var(--disclosure-card-padding-end) + var(--disclosure-card-body-gap));
   }
+  :is(.disclosure-card, .upcoming-seminar-cards article) .explanatory-disclosure[open] > summary + *,
+  :is(.disclosure-card, .upcoming-seminar-cards article) .explanatory-disclosure[open] > summary + * > :first-child {
+    margin-top: 0;
+  }
   :is(.disclosure-card, .upcoming-seminar-cards article) .explanatory-disclosure > summary {
     position: absolute;
     top: calc(var(--disclosure-card-padding-end) - var(--disclosure-target-size) - var(--disclosure-corner-offset));
