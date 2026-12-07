@@ -47,6 +47,7 @@ export type EventEntry = BaseEntry & EventPlacement & {
   /** Confirmed lineup. Rendered only where a card asks for it (Events). */
   speakers: { name: string; affiliation?: string }[];
   speakersLabel?: string;
+  panels: string[];
   hosts: string[];
   hostsLabel?: string;
 };
@@ -122,6 +123,7 @@ export async function getAnnouncements(now = new Date()): Promise<Entry[]> {
       anchor: e.data.anchor,
       speakers: e.data.speakers,
       speakersLabel: e.data.speakersLabel,
+      panels: e.data.panels,
       hosts: e.data.hosts,
       hostsLabel: e.data.hostsLabel,
       kind: 'From the institute',
