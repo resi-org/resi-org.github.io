@@ -1,3 +1,7 @@
+## December 7: seminar mailing-form correction
+
+Rachel supplied the dedicated Announcements + Weekly Talks form for People’s Join announcements + weekly talks and Events’ Join the Seminar mailing list and authorized publication. Both already use institute.talks → /seminar-signup/. Retarget that shared shortcut to her exact URL, preserving existing labels/design, regular announcements and both active forms. This supersedes only the earlier same-day prefilled-general-form destination below. Isolated /private/tmp/resi-mailing-links-dec7 from sourcebb20124/main36475f6 preserves reading-group sync PR560, unrelatedPR150 and all previews. Published and live verified through generated PR561/1aa3c51 and successful Pages47943196929. Both exact requested live actions were clicked and reached the supplied form; no data entered/submitted. Source PR562 carries the correction. Full evidence: CHANGELOG.
+
 ## December 7: Past events multi-select filter live
 
 Rachel approved the compact “Filter by type” preview for publication. The same release removes “Please” from the reading-group interest-form sentence. Both changes are deployed and live verified through source PR546, generated PR545 and Pages run47926495278. The paragraph occupies four lines at the full 600px column in Chromium and WebKit and wraps naturally at narrower widths. See CHANGELOG.

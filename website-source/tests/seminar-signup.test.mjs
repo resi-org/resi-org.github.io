@@ -2,11 +2,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import config from '../astro.config.mjs';
 
-test('seminar shortcut prefills only the optional seminar choice', () => {
+test('seminar shortcut opens the approved weekly-talks form without response data', () => {
   const destination = new URL(config.redirects['/seminar-signup']);
   assert.equal(destination.origin, 'https://docs.google.com');
-  assert.equal(destination.pathname, '/forms/d/e/1FAIpQLScQF5-tTmDOiZJLnKHeYaF-w8CoRYQy36b5BBi5kACsXjoseQ/viewform');
-  assert.deepEqual([...destination.searchParams.keys()].sort(), ['entry.951739097', 'usp']);
-  assert.equal(destination.searchParams.get('entry.951739097'), 'Also send me RESI seminar announcements');
-  assert.equal(destination.searchParams.get('usp'), 'pp_url');
+  assert.equal(destination.pathname, '/forms/d/e/1FAIpQLSc6s3Vw8bT2lt6H1iCW8_XfXrQf3QJtVO0Du56JzmdT9VfJww/viewform');
+  assert.equal(destination.search, '');
 });
