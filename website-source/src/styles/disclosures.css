@@ -92,6 +92,9 @@
   opacity: 0;
   pointer-events: none;
 }
+.disclosure-label-open,
+.explanatory-disclosure[open] > summary .disclosure-label-closed { display: none; }
+.explanatory-disclosure[open] > summary .disclosure-label-open { display: inline; }
 /* The FAQ mark follows the final word without changing the text's line height.
    Its configured visible square ends at the text baseline plus the font descent. */
 .faq-list .explanatory-disclosure > summary { padding-right: 0; }
