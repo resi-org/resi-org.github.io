@@ -1,3 +1,7 @@
+## December 7: reading-group interest form invitation live
+
+The Events introduction and matching Search excerpt now say “Please fill out the interest form below to join. No particular background is required.” Source PR542 merged at `bd7fb4c` and generated PR543 at `0c8467d`. Pages run47925339985 succeeded. Astro check, build and required publication inventory passed. The two live HTML files matched the reviewed output byte for byte; compared with the previous release, the only change is the inserted sentence. The local multi-select filter preview includes this wording and remains a preview.
+
 ## December 7: seminar access and reading-group introduction live
 
 Events links “online” in the seminar introduction to the existing Zoom endpoint and keeps its bold link below Upcoming Seminars. The upcoming David Bau listing uses “RESI offices” with a muted italic seminar mailing-list and contact note. Its signup link uses the verified prefilled /seminar-signup/ redirect. The bold reading-group name now links to the group’s website, the updated introduction keeps all three People links, and the group mailing-list button is removed. Search reflects the published copy.
