@@ -1,4 +1,4 @@
-// Public session facts imported from the reading-group schedule and checked December 6, 2026.
+// Public session facts imported from the reading-group schedule and checked December 7, 2026.
 // Add confirmed sessions here; do not invent omitted weeks, leaders or end times.
 // These canonical Events records do not enter Home Announcements.
 import { eventTiming } from '../lib/event-announcement-policy';

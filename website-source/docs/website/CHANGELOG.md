@@ -1982,3 +1982,10 @@ Source PR 531 merged at `399a06f`. Generated PR 530 merged at `e4b3080` and Page
 ## December 7 — Seminar wording and past workshop details
 
 The seminar introduction and Search say biographies and abstracts appear alongside planned and past talks. The workshop archive row lists the RESI co-founders beneath the linked title. Its existing disclosure shows speaker names and panel titles from the canonical workshop record, followed by the event location. The Workshop tag and date retain the existing archive style.
+
+
+The seminar and workshop detail changes were published through source PR 533 (`a13fd72`) and generated PR 534 (`8a02d04`). Pages run 47899358839 succeeded. The live Events and Search HTML matched the reviewed build. The archive displayed the workshop host line and its disclosure opened by keyboard at desktop and mobile widths.
+
+## December 7 — Reading-group mailing-list link and schedule check
+
+The Events mailing-list button now points to the main Google Group URL supplied by Rachel. Compared all eight dated records against the [reading-group schedule](https://resi-ai-safety.github.io/reading-group/). No sessions, dates, titles, discussion leaders or weekly time needed changes. December 9 is the only upcoming session. The site’s December 2 listing goes under Past based on its date.
