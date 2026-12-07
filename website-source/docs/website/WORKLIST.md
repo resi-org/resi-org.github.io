@@ -1,6 +1,6 @@
 ## December 7: seminar signup shortcut
 
-Adam requested `/seminar-signup/` and website seminar signup links that open the existing announcements form with seminars selected by default. Implemented in the shared `institute.talks` URL and Astro redirect configuration. Regular announcement links and both original forms remain active and unchanged. Prefilled URL generated through Forms; only the seminar choice is included, no personal fields. Browser verified checked seminar choice and blank email/name fields without submitting. Source checks, publication and final live verification are pending.
+Adam requested `/seminar-signup/` and website seminar signup links that open the existing announcements form with seminars selected by default. Published and live verified through source PR527 (`145d61c`), generated PR528 (`32f982a`) and successful Pages run47893150056. Shared `institute.talks` and Astro redirect configuration implement it; Events and People are exact URL-only changes. Regular announcement links and both original forms remain active and unchanged. Browser verified the live short URL opens the checked seminar choice with blank email/name fields; the ordinary form is unchecked. No forms submitted. Astro check/build,19 tests and publication inventory pass. See CHANGELOG for evidence.
 
 ## December 6 — Events intro refinements published and verified
 
