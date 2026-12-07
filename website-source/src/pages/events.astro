@@ -72,7 +72,7 @@ const pastEventFilters = [
           </>)}.{' '}{readingGroup.overviewEnd}
         </p>
         <IntroActions items={[
-          { label: 'Upcoming reading groups', href: '#upcoming-reading-group' },
+          { label: 'Upcoming group sessions', href: '#upcoming-reading-group' },
           { label: 'Visitor interest form', href: readingGroup.interestHref },
         ]} />
       </section>
@@ -279,6 +279,10 @@ const pastEventFilters = [
   .seminar-list :global(.speaker) { margin: 0; font-size: 11.25px; line-height: 1.55; }
   .seminar-list :global(.location) { color: var(--muted); }
   .seminar-list :global(.access-note) { color: var(--muted); font: italic 400 12px/1.65 var(--sans); }
+  :global(#upcoming-seminars) .upcoming-seminar-cards :global(.location:has(.access-note)) {
+    /* Use the clear space above the details control for the longer access line. */
+    inline-size: calc(100% + var(--disclosure-gutter, 75px));
+  }
   .seminar-list :global(details) { margin: 0; }
   .seminar-list :global(summary) {
     position: absolute;
