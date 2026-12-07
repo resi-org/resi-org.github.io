@@ -1,0 +1,48 @@
+# Install as .github/workflows/reading-group-sync.yml on production main.
+name: Reading group schedule sync
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reading-group-schedule-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          path: publication
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: codex/default-size-90-source
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: source/website-source/package-lock.json
+      - name: Import and check the public schedule
+        run: |
+          set -euo pipefail
+          python3 source/website-source/scripts/sync-reading-group.py
+          npm ci --prefix source/website-source
+          npm run check --prefix source/website-source
+          npm run build --prefix source/website-source
+          python3 source/website-source/integrations/reading-group/stage-release.py source/website-source/dist publication
+          npm run check:publication --prefix source/website-source -- "$PWD/publication"
+      - name: Publish the verified reading-group changes
+        if: vars.READING_GROUP_AUTO_PUBLISH == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.READING_GROUP_PUBLISH_TOKEN }}
+        run: bash source/website-source/integrations/reading-group/publish.sh "$PWD/source" "$PWD/publication"

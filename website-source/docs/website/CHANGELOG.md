@@ -1,3 +1,7 @@
+## December 7: reading-group sync prepared in isolation
+
+Confirmed Rachel has repository-admin rights on the reading-group project. The isolated importer validated eight sessions from the live schedule, including the December 9 title and leader correction. The Astro build, page scope guard, publication inventory and local signed webhook tests passed. The receiver and production workflow are not yet active.
+
 ## December 7: shared seminar venue and Zoom rules live
 
 Events and Search now read normalized seminar listings. The RESI office name, building name and known street-address form render the approved office access note, including for archived seminars. Pasted meeting links are removed from individual seminar output and its Search entry. Upcoming Seminars links to the shared Zoom redirect. Workshop pages and event records are unaffected.
