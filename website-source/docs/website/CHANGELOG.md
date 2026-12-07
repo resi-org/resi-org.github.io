@@ -1,3 +1,9 @@
+## December 7: seminar access and reading-group introduction live
+
+Events links “online” in the seminar introduction to the existing Zoom endpoint and keeps its bold link below Upcoming Seminars. The upcoming David Bau listing uses “RESI offices” with a muted italic seminar mailing-list and contact note. Its signup link uses the verified prefilled /seminar-signup/ redirect. The bold reading-group name now links to the group’s website, the updated introduction keeps all three People links, and the group mailing-list button is removed. Search reflects the published copy.
+
+Source [PR 539](https://github.com/resi-org/resi-org.github.io/pull/539) merged at `789e2eb`. Generated [PR 540](https://github.com/resi-org/resi-org.github.io/pull/540) merged at `8980b43`. [Pages run 47921642167](https://github.com/resi-org/resi-org.github.io/actions/runs/47921642167) succeeded. Astro check (75 files with zero diagnostics), build and mandatory publication inventory passed. Preview checks at 1280, 390 and 320 px verified no horizontal overflow, the text and links, and both access notes using the same computed style. Live Events, Search, Events CSS and seminar signup redirect matched the reviewed files byte for byte. Only Events and Search HTML and the new Events CSS were published.
+
 ## December 7: prefilled seminar signup shortcut published
 
 Adam requested a stable seminar signup link to the existing general announcements form with its optional seminar checkbox preselected. `/seminar-signup/` is an Astro redirect, using the URL generated through Forms with only `entry.951739097=Also+send+me+RESI+seminar+announcements` and `usp=pp_url`. Shared `institute.talks` updates Events and People; the normal announcements URL remains unprefilled. Both original forms remain active, and no personal data is included in the shortcut. The checkbox remains optional.
