@@ -1973,3 +1973,5 @@ Source PR 523 merged at `cf19db3` and generated PR 522 merged at `80dc1c7`. Page
 ## December 7 — Events introduction wording
 
 Applied Rachel’s three supplied sentences. Workshops refers to frontier labs and the wider responsible AI community. The reading-group opening describes open discussion and both kinds of readings. The seminar introduction points to speaker biographies and research abstracts alongside planned talks. Search inherits the copy. Based on source `6ef4b54` and production `32f982a`, including the latest seminar signup shortcut and David Bau venue.
+
+Rachel also asked to align past workshops with the other archive rows. The December 4 workshop now uses the same unboxed archive typography, divider, tagged date and disclosure. Its existing title link and stable section anchor are preserved. The standalone workshop page and shared announcement treatment are unaffected.
