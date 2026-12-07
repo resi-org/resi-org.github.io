@@ -5,6 +5,24 @@
   --disclosure-stroke-width: 1.1px;
   --disclosure-dot-size: 3px;
   --disclosure-dot-offset: calc((var(--disclosure-mark-size) - var(--disclosure-dot-size)) / 2);
+  --disclosure-target-size: 33px;
+  --disclosure-corner-gap: 12px;
+  --disclosure-target-padding: calc((var(--disclosure-target-size) - var(--disclosure-mark-size)) / 2);
+  --disclosure-corner-offset: calc(var(--disclosure-corner-gap) - var(--disclosure-target-padding));
+  --disclosure-card-clearance: calc(var(--disclosure-target-size) + var(--disclosure-corner-offset) + 9px);
+  /* Unboxed rows share the visible card rail, including the card's hairline. */
+  --disclosure-rail-offset: calc(var(--disclosure-corner-offset) + 0.75px);
+}
+@media screen {
+  /* The whole card owns the containing block, including when details are open.
+     The visible mark has one equal inset; its larger hit target stays inside. */
+  :is(.disclosure-card, .upcoming-seminar-cards article) { position: relative; }
+  :is(.disclosure-card, .upcoming-seminar-cards article) .explanatory-disclosure > summary {
+    position: absolute;
+    top: auto;
+    right: var(--disclosure-corner-offset);
+    bottom: var(--disclosure-corner-offset);
+  }
 }
 .explanatory-disclosure > summary {
   position: relative;
@@ -15,17 +33,17 @@
 .disclosure-control {
   position: relative;
   display: inline-flex;
-  flex: 0 0 33px;
-  width: 33px;
-  height: 33px;
+  flex: 0 0 var(--disclosure-target-size);
+  width: var(--disclosure-target-size);
+  height: var(--disclosure-target-size);
   vertical-align: middle;
 }
 .disclosure-control-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 33px;
-  height: 33px;
+  width: var(--disclosure-target-size);
+  height: var(--disclosure-target-size);
   color: color-mix(in srgb, var(--accent) 72%, var(--paper));
 }
 .disclosure-control-mark {

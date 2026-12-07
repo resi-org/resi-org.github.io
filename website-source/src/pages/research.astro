@@ -135,7 +135,7 @@ const papers = (await getCollection('selectedResearch')).sort(
     </p>
     <ul class="group-list research-group-cards">
       {orderedGroups.map((g) => (
-        <li class="working-group">
+        <li class="working-group disclosure-card">
           <h3 id={g.id}>{g.name.split(' ').map((word, index) => <Fragment>{index > 0 && ' '}{index === titleBreakAfter[g.id] && <br />}{word}</Fragment>)}</h3>
           <div class="working-group-body">
           {g.lead && (
@@ -348,6 +348,11 @@ const papers = (await getCollection('selectedResearch')).sort(
     margin: 0;
     padding: 13.5px 13.5px 7.5px;
   }
+  @media screen {
+    .research-group-cards > .working-group:has(.working-group-details[open]) {
+      padding-bottom: var(--disclosure-card-clearance);
+    }
+  }
   .research-group-cards > .working-group > h3 {
     margin: 0;
     /* One common two-line title slot aligns closed cards and their leaders.
@@ -363,7 +368,6 @@ const papers = (await getCollection('selectedResearch')).sort(
     margin-bottom: 0;
   }
   .working-group-body {
-    position: relative;
     min-height: 33px;
     padding-top: 6px;
   }
@@ -376,9 +380,6 @@ const papers = (await getCollection('selectedResearch')).sort(
     align-items: center;
     justify-content: flex-end;
     gap: 7.5px;
-    position: absolute;
-    top: 6px;
-    right: -13.5px;
     width: fit-content;
     min-width: 33px;
     min-height: 33px;
@@ -406,6 +407,7 @@ const papers = (await getCollection('selectedResearch')).sort(
     display: block;
   }
   .research-publications .papers > li {
+    --disclosure-row-padding: 12px;
     min-width: 0;
     margin: 0;
     padding: 15px 12px;
@@ -427,6 +429,7 @@ const papers = (await getCollection('selectedResearch')).sort(
       text-align: left;
     }
     .research-publications .papers > li {
+      --disclosure-row-padding: 6px;
       padding-inline: 6px;
     }
   }

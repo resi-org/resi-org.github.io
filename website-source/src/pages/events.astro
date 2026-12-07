@@ -137,7 +137,8 @@ const past = [
   }
   .seminar-zoom-section + .upcoming-seminar-cards { margin-top: 18px; }
   .seminar-list :global(article) {
-    padding: 15px 12px;
+    --disclosure-row-padding: 12px;
+    padding: 15px var(--disclosure-row-padding);
     scroll-margin-top: 82.5px;
     border-top: 0.75px solid var(--line);
   }
@@ -167,7 +168,7 @@ const past = [
   .seminar-list :global(summary) {
     position: absolute;
     top: calc(-18.75px - var(--disclosure-mark-size) / 2);
-    right: 0;
+    right: calc(var(--disclosure-rail-offset) - var(--disclosure-row-padding));
     display: flex;
     justify-content: flex-end;
     align-items: center;
@@ -193,7 +194,7 @@ const past = [
   .seminar-list :global(.seminar-logistics) { margin-top: 18px; }
   .seminar-list :global(.seminar-logistics .location) { margin-top: 6px; font-size: 11.25px; }
   @media (max-width: 525px) {
-    .seminar-list :global(article) { padding-inline: 6px; }
+    .seminar-list :global(article) { --disclosure-row-padding: 6px; }
   }
   /* Standard upcoming seminar cards; the series introduction stays outside. */
   .upcoming-seminar-cards :global(article),
@@ -204,6 +205,12 @@ const past = [
     background: color-mix(in srgb, var(--accent) 10%, var(--paper));
   }
   .upcoming-seminar-cards :global(article + article) { margin-top: 15px; }
+  .upcoming-seminar-cards :global(.seminar-details) { position: static; }
+  @media screen {
+    .upcoming-seminar-cards :global(article:has(.explanatory-disclosure[open])) {
+      padding-bottom: var(--disclosure-card-clearance);
+    }
+  }
   .upcoming-seminar-cards :global(h3) { font-size: 24px; line-height: 1.25; margin-bottom: 9px; }
   @media (max-width: 525px) {
     .upcoming-seminar-cards :global(article),
