@@ -20,7 +20,7 @@ New seminars retain the JSON structure, stable ID, HTML details and search text.
 
 ## Events schedule and access notes
 
-Keep dated reading-group facts in `src/data/reading-group-sessions.ts` and link each session to its public source. Verify changed dates and leaders against the group's current schedule. Cambridge dates classify workshops and reading groups at build time. Upcoming format headings identify their entries. Past events displays Workshop, Seminar or Reading Group labels. In the Events archive, use the unboxed row and muted date line for workshops, linking the title to its own page. Keep the workshop’s venue in the closed Event details disclosure. The existing Zoom redirect appears in the seminar intro, below Upcoming Seminars and automatically on every upcoming seminar card.
+Keep dated reading-group facts in `src/data/reading-group-sessions.ts` and link each session to its public source. Verify changed dates and leaders against the group's current schedule. Cambridge dates classify workshops and reading groups at build time. Upcoming format headings identify their entries. Past events displays Workshop, Seminar or Reading Group labels. In the Events archive, use the unboxed row and muted date line for workshops, linking the title to its own page. Keep the workshop’s venue in the closed Event details disclosure. The existing Zoom redirect appears in the seminar intro and as a bold link immediately below Upcoming Seminars.
 
 Reading-group session venues display “RESI Offices” followed by the muted italic sentence “Address is shared with participants. Fill out the visitor interest form.” Link only the form label. The general office rule below still applies to other events.
 
@@ -28,7 +28,7 @@ Reading-group session venues display “RESI Offices” followed by the muted it
 
 Current and past RESI-office events use `RESI Offices, Akami Building` followed on the next line by `<a href="mailto:rachel@resi.org">Contact</a> for access details`. Do not add the office street address, floor or postal code; building access arrangements remain under review. Keep this wording and the contact link when archiving, and update canonical Search text. This exception overrides historical address preservation for RESI-office venues only. Other venues are unchanged.
 
-December 7 explicit exception: Adam requested the public location “RESI, 145 Broadway, Cambridge MA 02142” for David Bau’s December 9, 2026 seminar. Show that exact location in its visible metadata and Search text. This seminar-specific instruction supersedes the November 20 address omission for this entry; other venues and access wording are unchanged.
+December 7 update from Rachel: use “RESI offices” and “Contact for building access” on the upcoming David Bau seminar. Link only “Contact” to Rachel’s RESI email. This replaces the previously published street address for this listing and in Search.
 
 ## Recorded settings and explicit exceptions
 
