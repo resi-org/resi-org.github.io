@@ -15,16 +15,6 @@ export function seminarDisclosure(html: string): string {
     .replace(summary, `$1${disclosureControl()}$2`);
 }
 
-// Every upcoming card gets the same visible evergreen Zoom route. Archives
-// keep their historical content and never receive the current meeting link.
-export function upcomingSeminarDisclosure(html: string, zoomHref: string): string {
-  const href = zoomHref.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-  return seminarDisclosure(html.replace(
-    '<details class="seminar-details"',
-    `<p class="seminar-zoom"><a href="${href}" target="_blank" rel="noopener noreferrer">Zoom link</a></p>\n    <details class="seminar-details"`,
-  ));
-}
-
 // A malformed archive entry must fail the build rather than reintroduce an
 // upcoming-style venue/time into the compact past-seminar summary.
 export function pastSeminarDisclosure(html: string): string {

@@ -1989,3 +1989,8 @@ The seminar and workshop detail changes were published through source PR 533 (`a
 ## December 7 — Reading-group mailing-list link and schedule check
 
 The Events mailing-list button now points to the main Google Group URL supplied by Rachel. Compared all eight dated records against the [reading-group schedule](https://resi-ai-safety.github.io/reading-group/). No sessions, dates, titles, discussion leaders or weekly time needed changes. December 9 is the only upcoming session. The site’s December 2 listing goes under Past based on its date.
+
+
+## December 7 — Upcoming seminar Zoom and building access
+
+Rachel asked to bold the Seminar Zoom link below Upcoming Seminars and remove the duplicate in individual upcoming cards. David Bau’s location now reads “RESI offices” with “Contact for building access” below it and only “Contact” linked to Rachel’s RESI email. Search uses the matching wording. The existing intro Zoom button and the archived seminars are preserved.

@@ -14,7 +14,7 @@ import PageShortcuts from '../components/PageShortcuts.astro';
 import { pageSections } from '../data/page-sections';
 import seminars from '../data/seminars.json';
 const upcomingSeminars: (typeof seminars.talks)[number][] = seminars.upcoming;
-import { upcomingSeminarDisclosure, pastSeminarDisclosure } from '../lib/disclosure';
+import { seminarDisclosure, pastSeminarDisclosure } from '../lib/disclosure';
 import { institute } from '../data/institute';
 import { readingGroup } from '../data/reading-group';
 import { eventsHeading, workshopsOverview } from '../data/events-intro';
@@ -87,9 +87,9 @@ const past = [
     {!upcomingWorkshops.length && <p>No upcoming workshops are currently listed.</p>}
   </Section>
   <Section id="upcoming-seminars" label="Upcoming Seminars" labelId="upcoming" divider>
-    <p class="seminar-zoom-section"><a href={institute.seminarZoom} {...external(institute.seminarZoom)}>Seminar Zoom link</a></p>
+    <p class="seminar-zoom-section"><a href={institute.seminarZoom} {...external(institute.seminarZoom)}><strong>Seminar Zoom link</strong></a></p>
     {sortedUpcomingSeminars.length ? (
-      <div class="seminar-list upcoming-seminar-cards" set:html={sortedUpcomingSeminars.map(talk => upcomingSeminarDisclosure(talk.html, institute.seminarZoom)).join('\n')} />
+      <div class="seminar-list upcoming-seminar-cards" set:html={sortedUpcomingSeminars.map(talk => seminarDisclosure(talk.html)).join('\n')} />
     ) : <p>No upcoming seminars are currently listed.</p>}
   </Section>
   <Section id="upcoming-reading-group" label="Upcoming Reading Group Sessions" divider>
