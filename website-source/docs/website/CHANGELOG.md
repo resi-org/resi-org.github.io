@@ -1956,3 +1956,5 @@ Live browser checks: exact revised description/source link/byline/date, all5 New
 ## December 6 — Events intro spacing balance
 
 Rachel asked for buttons closer to the paragraph they follow and more room before the next paragraph. The Events intro uses 15px before each action group and 21px before the next program paragraph, using the site’s existing spacing values at all screen widths.
+
+Source PR 523 merged at `cf19db3` and generated PR 522 merged at `80dc1c7`. Pages run 47719541914 succeeded. Astro check, build, publication inventory and 1280/390/320px preview checks passed. The live Events HTML and stylesheet matched the reviewed build. The live browser confirmed each text-to-button gap is 15px and each button-row-to-next-paragraph gap is 21px.
