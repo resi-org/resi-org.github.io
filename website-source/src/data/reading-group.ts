@@ -1,6 +1,6 @@
 export const readingGroup = {
   title: 'AI Safety Reading Group',
-  overviewLead: 'meets each week for open discussion of AI safety, drawing on technical and non-technical readings. No particular background is required. The group is organized by',
+  overviewLead: 'meets each week for open discussion, drawing on both technical and non-technical readings. No particular background is required. The group is organized by',
   organizers: [
     { name: 'Miranda Christ', id: 'miranda-christ' },
     { name: 'Tal Herman', id: 'tal-herman' },
