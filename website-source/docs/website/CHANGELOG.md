@@ -1,3 +1,9 @@
+## December 7: seminar access lines and reading-group button live
+
+The David Bau seminar uses the requested mailing-list and contact sentences with a line break between them. Both lines retain the muted italic style and link destinations. The upcoming-seminar location can use the available width above the disclosure control. The reading-group action is now “Upcoming group sessions” and retains its section target. Search reflects both text edits.
+
+Source PR548 merged at `07bcb48`; generated PR549 merged at `b6d2795`. Pages run47927327607 succeeded. Astro check, build and publication inventory passed. Live Events and Search HTML and Events CSS match the reviewed files. On live Chromium and WebKit both sentences fit on two lines at 1280 and 390 px. At 320 px the first sentence wraps, the second starts on its own line and the page has no horizontal overflow.
+
 ## December 7: Past events filter and shorter reading-group intro live
 
 The approved “Filter by type” disclosure accepts multiple category selections. The archive starts complete. Clear filters restores all listings and a direct link can reveal a filtered-out entry. A separate one-word edit shortens the reading-group interest-form invitation on Events and Search.
