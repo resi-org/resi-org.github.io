@@ -1,0 +1,28 @@
+---
+import DisclosureControl from './DisclosureControl.astro';
+import { fmtDay, type EventEntry } from '../lib/announcements';
+
+interface Props { event: EventEntry; href: string; }
+const { event, href } = Astro.props;
+const id = event.anchor || event.id;
+const headingId = `${id}-heading`;
+---
+
+<article id={id} aria-labelledby={headingId}>
+  <h3 id={headingId}><a href={href}>{event.title}</a></h3>
+  <div class="seminar-meta">
+    <div class="seminar-citation">
+      <p class="date">Workshop · <time datetime={event.start.toISOString().slice(0, 10)}>{fmtDay(event.start)}</time></p>
+    </div>
+    <details class="seminar-details explanatory-disclosure">
+      <summary aria-label={`Event details for ${event.title}`}><DisclosureControl /></summary>
+      <div class="seminar-details-body">
+        {event.description && <p>{event.description}</p>}
+        <div class="seminar-logistics">
+          <h4>Event details</h4>
+          <p class="location">{event.location}</p>
+        </div>
+      </div>
+    </details>
+  </div>
+</article>

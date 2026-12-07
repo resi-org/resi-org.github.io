@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { getAnnouncements } from '../lib/announcements';
 import WorkshopCallout from '../components/WorkshopCallout.astro';
+import PastWorkshop from '../components/PastWorkshop.astro';
 import { isSeriesEvent } from '../lib/event-announcement-policy';
 const events = (await getAnnouncements()).filter((entry) => entry.category === 'Events').filter((entry) => !isSeriesEvent(entry.eventType));
 import Section from '../components/Section.astro';
@@ -103,9 +104,11 @@ const past = [
         <div class="seminar-list" set:html={archiveType(pastSeminarDisclosure(entry.talk.html), 'Seminar')} />
       ) : entry.kind === 'reading-group' ? (
         <div class="seminar-list"><ReadingGroupSession session={entry.session} /></div>
+      ) : entry.event.detailsHref?.startsWith('/workshops/') ? (
+        <div class="seminar-list"><PastWorkshop event={entry.event} href={entry.event.detailsHref} /></div>
       ) : (
         <div class="event-entry" id={entry.event.anchor || entry.event.id}>
-          <WorkshopCallout event={entry.event} integrated archiveLabel={entry.event.detailsHref?.startsWith('/workshops/') ? 'Workshop' : 'Community event'} />
+          <WorkshopCallout event={entry.event} integrated archiveLabel="Community event" />
         </div>
       ))}
     </div>

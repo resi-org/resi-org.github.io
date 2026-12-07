@@ -1968,3 +1968,10 @@ Live browser checks: exact revised description/source link/byline/date, all5 New
 Rachel asked for buttons closer to the paragraph they follow and more room before the next paragraph. The Events intro uses 15px before each action group and 21px before the next program paragraph, using the site’s existing spacing values at all screen widths.
 
 Source PR 523 merged at `cf19db3` and generated PR 522 merged at `80dc1c7`. Pages run 47719541914 succeeded. Astro check, build, publication inventory and 1280/390/320px preview checks passed. The live Events HTML and stylesheet matched the reviewed build. The live browser confirmed each text-to-button gap is 15px and each button-row-to-next-paragraph gap is 21px.
+
+
+## December 7 — Events introduction wording
+
+Applied Rachel’s three supplied sentences. Workshops refers to frontier labs and the wider responsible AI community. The reading-group opening describes open discussion and both kinds of readings. The seminar introduction points to speaker biographies and research abstracts alongside planned talks. Search inherits the copy. Based on source `6ef4b54` and production `32f982a`, including the latest seminar signup shortcut and David Bau venue.
+
+Rachel also asked to align past workshops with the other archive rows. The December 4 workshop now uses the same unboxed archive typography, divider, tagged date and disclosure. Its existing title link and stable section anchor are preserved. The standalone workshop page and shared announcement treatment are unaffected.

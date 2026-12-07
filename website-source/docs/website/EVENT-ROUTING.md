@@ -20,7 +20,7 @@ New seminars retain the JSON structure, stable ID, HTML details and search text.
 
 ## Events schedule and access notes
 
-Keep dated reading-group facts in `src/data/reading-group-sessions.ts` and link each session to its public source. Verify changed dates and leaders against the group's current schedule. Cambridge dates classify workshops and reading groups at build time. Upcoming format headings identify their entries. Past events displays Workshop, Seminar or Reading Group labels. The existing Zoom redirect appears in the seminar intro, below Upcoming Seminars and automatically on every upcoming seminar card.
+Keep dated reading-group facts in `src/data/reading-group-sessions.ts` and link each session to its public source. Verify changed dates and leaders against the group's current schedule. Cambridge dates classify workshops and reading groups at build time. Upcoming format headings identify their entries. Past events displays Workshop, Seminar or Reading Group labels. In the Events archive, use the unboxed row and muted date line for workshops, linking the title to its own page. Keep the workshop’s venue in the closed Event details disclosure. The existing Zoom redirect appears in the seminar intro, below Upcoming Seminars and automatically on every upcoming seminar card.
 
 Reading-group session venues display “RESI Offices” followed by the muted italic sentence “Address is shared with participants. Fill out the visitor interest form.” Link only the form label. The general office rule below still applies to other events.
 
