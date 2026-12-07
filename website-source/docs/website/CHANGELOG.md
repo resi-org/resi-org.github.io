@@ -1,3 +1,9 @@
+## December 7: Rachel’s seminar mailing-form correction
+
+Rachel supplied https://docs.google.com/forms/d/e/1FAIpQLSc6s3Vw8bT2lt6H1iCW8_XfXrQf3QJtVO0Du56JzmdT9VfJww/viewform for People’s Join announcements + weekly talks and Events’ Join the Seminar mailing list and requested publication. Both already use the shared /seminar-signup/ shortcut. Retargeted that shortcut to the exact dedicated Announcements + Weekly Talks form, without response/prefill parameters. This supersedes the earlier same-day prefilled general-form target only; the stable alias, button/link wording and styles, general-announcements links and both Google Forms are preserved. Existing seminar access-note links inherit the same corrected destination. Updated the existing redirect regression check and current PAGES/WORKLIST guidance.
+
+Isolated /private/tmp/resi-mailing-links-dec7 from sourcebb20124/main36475f6 preserves reading-group sync PR560, unrelatedPR150 and all original dirty/previews. Browser verified the exact supplied form loads with blank response fields; no data entered or submitted. Astrocheck77files/zero diagnostics, all existing tests and build pass. Exact generated comparison proves only seminar-signup/index.html changes; all other generated HTML, including People/Events/Search, is byte-identical. Publication/live verification pending.
+
 ## December 7: shared seminar venue and Zoom rules live
 
 Events and Search now read normalized seminar listings. The RESI office name, building name and known street-address form render the approved office access note, including for archived seminars. Pasted meeting links are removed from individual seminar output and its Search entry. Upcoming Seminars links to the shared Zoom redirect. Workshop pages and event records are unaffected.
