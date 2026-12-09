@@ -111,13 +111,20 @@
     --hover-slope-end: 57px;
   }
   html[data-header-layout='desktop'] .header-nav-item > a[aria-expanded='true'] { z-index: 2; }
-  /* Put just the text box above the buffer. The empty space in a neighboring
-     link's padding stays available for the diagonal route into the open panel. */
+  /* Give the center of the label priority. Leave its edges and the link's
+     padding available for the diagonal route into the open panel. */
   html[data-header-layout='desktop'] .header-nav-label {
     display: inline-block;
     line-height: 1;
     position: relative;
     z-index: 2;
+    pointer-events: none;
+  }
+  html[data-header-layout='desktop'] .header-nav-label::after {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    pointer-events: auto;
   }
 }
 @media screen and (max-width: 285.74px) {
