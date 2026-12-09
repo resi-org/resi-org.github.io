@@ -1,3 +1,7 @@
+## December 9 — Nicola Greco in Advisors, published
+
+Rachel requested a new Advisors section directly after Research team and supplied Nicola’s bio and portrait. Review the published at http://127.0.0.1:4499/people/#advisors. The shared People menu and Search include the profile. The existing homepage portrait rule also includes Nicola. Rachel approved publication after removing the public portrait credit.
+
 ## December 7: seminar mailing-form correction
 
 Rachel supplied the dedicated Announcements + Weekly Talks form for People’s Join announcements + weekly talks and Events’ Join the Seminar mailing list and authorized publication. Both already use institute.talks → /seminar-signup/. Retarget that shared shortcut to her exact URL, preserving existing labels/design, regular announcements and both active forms. This supersedes only the earlier same-day prefilled-general-form destination below. Isolated /private/tmp/resi-mailing-links-dec7 from sourcebb20124/main36475f6 preserves reading-group sync PR560, unrelatedPR150 and all previews. Published and live verified through generated PR561/1aa3c51 and successful Pages47943196929. Both exact requested live actions were clicked and reached the supplied form; no data entered/submitted. Source PR562 carries the correction. Full evidence: CHANGELOG.
