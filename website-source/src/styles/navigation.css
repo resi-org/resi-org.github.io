@@ -23,8 +23,7 @@
     text-transform: uppercase;
   }
   .header-section-panel ul { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7.5px 16.5px; margin: 0; padding: 0; list-style: none; }
-  /* Invisible pointer tolerance below/beside the open row. Keep the top edge
-     unchanged so neighboring navigation links remain directly reachable. */
+  /* Keep a little pointer tolerance beside and below the open row. */
   .header-section-panel::after {
     content: '';
     position: absolute;
@@ -89,6 +88,44 @@
     visibility: hidden;
   }
   .site-header[data-nav-measuring] .desktop-nav { margin-left: 0; }
+}
+@media screen and (hover: hover) and (pointer: fine) {
+  /* Raise the hover area around the active tab and slope it toward the panel ends. */
+  html[data-header-layout='desktop'] .header-section-panel { z-index: 1; }
+  html[data-header-layout='desktop'] .header-section-panel::after {
+    --hover-slope-end: 53px;
+    inset: -24px -14px -14px;
+    clip-path: polygon(
+      0 9px,
+      calc(50% - var(--hover-slope-end)) 9px,
+      calc(50% - 26px) 0,
+      calc(50% + 26px) 0,
+      calc(50% + var(--hover-slope-end)) 9px,
+      100% 9px,
+      100% 100%,
+      0 100%
+    );
+  }
+  /* Research has a wider label and more room before its neighboring labels. */
+  html[data-header-layout='desktop'] .header-nav-item > a[href='/research'] + .header-section-panel::after {
+    --hover-slope-end: 57px;
+  }
+  html[data-header-layout='desktop'] .header-nav-item > a[aria-expanded='true'] { z-index: 2; }
+  /* Give the center of the label priority. Leave its edges and the link's
+     padding available for the diagonal route into the open panel. */
+  html[data-header-layout='desktop'] .header-nav-label {
+    display: inline-block;
+    line-height: 1;
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+  }
+  html[data-header-layout='desktop'] .header-nav-label::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    pointer-events: auto;
+  }
 }
 @media screen and (max-width: 285.74px) {
   html[data-header-layout='collapsed'] .mobile-support { display: none; }

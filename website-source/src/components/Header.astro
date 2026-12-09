@@ -40,7 +40,7 @@ const links = [
               aria-controls={sections.length ? panelId : undefined}
               class:list={{ 'nav-support': href === '/support' }}
             >
-              {label}
+              <span class="header-nav-label">{label}</span>
             </a>
             {sections.length > 0 && (
               <div class="header-section-panel" id={panelId} hidden>
