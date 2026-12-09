@@ -39,8 +39,8 @@ const pubs = await publicationsFor(d.publications, person.id);
       <span class="person-photo" aria-hidden="true" />
     )}
     <h3 class="person-name">
-      {d.url ? (
-        <a href={d.url} {...external(d.url)}>
+      {d.wikipedia ? (
+        <a href={d.wikipedia} {...external(d.wikipedia)}>
           <span class="given">{given}</span><br class="founder-name-break" />{surname}
         </a>
       ) : (
@@ -52,13 +52,6 @@ const pubs = await publicationsFor(d.publications, person.id);
   </div>
   <div class="person-bio">
     <Content />
-    {d.wikipedia && !d.url && (
-      <div class="person-links">
-        <a href={d.wikipedia} {...external(d.wikipedia)}>
-          Wikipedia
-        </a>
-      </div>
-    )}
   </div>
   {ledGroups.map((g) => (
     <p class="person-role founder-lead">

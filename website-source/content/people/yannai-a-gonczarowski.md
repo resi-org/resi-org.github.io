@@ -15,4 +15,4 @@ publications:
     url: "https://arxiv.org/abs/1808.02458"
 ---
 
-Harvard economist and computer scientist working at the intersection of economic theory and theoretical computer science, including mechanism design and market design. He leads RESI’s working group on Game-Theoretic Foundations of AI Safety. ACM SIGecom Doctoral Dissertation Award winner.
+Harvard economist and computer scientist working at the intersection of economic theory and theoretical computer science, including mechanism design and market design. ACM SIGecom Doctoral Dissertation Award winner.

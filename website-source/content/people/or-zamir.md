@@ -11,11 +11,11 @@ publications:
     url: "https://arxiv.org/abs/2604.04757"
   - title: "Consensus Sampling for Safer Generative AI"
     authors: "A. Kalai, Y. Tauman Kalai, and O. Zamir"
-    venue: "Preprint, 2025 (revised 2026) · Presented at IASEAI 2026"
+    venue: "arXiv · 2025 (revised 2026) · Presented at IASEAI 2026"
     url: "https://arxiv.org/abs/2511.09493"
   - title: "Distortion-Free Semantic Watermarks for Black-Box Generative Models"
     authors: "A. Yossef, O. Patashnik, and O. Zamir"
-    venue: "Preprint, November 2026"
+    venue: "arXiv 2026"
     url: "https://arxiv.org/abs/2611.23208"
 ---
 

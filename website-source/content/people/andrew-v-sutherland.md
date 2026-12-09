@@ -7,7 +7,7 @@ url: "https://math.mit.edu/~drew/"
 publications:
   - title: "Generative Modeling for Mathematical Discovery"
     authors: "J. S. Ellenberg, C. S. Fraser-Taliente, T. R. Harvey, K. Srivastava, and A. V. Sutherland"
-    venue: "Preprint, 2025"
+    venue: "Advances in Theoretical and Mathematical Physics · 29(8) (2025), 2225–2249"
     url: "https://arxiv.org/abs/2503.11061"
   - title: "Murmurations for Elliptic Curves Ordered by Height"
     authors: "W. Sawin and A. V. Sutherland"

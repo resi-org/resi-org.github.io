@@ -14,7 +14,7 @@ publications:
     url: "https://www.nature.com/articles/s41586-026-10549-w"
   - title: "Consensus Sampling for Safer Generative AI"
     authors: "A. Kalai, Y. Tauman Kalai, and O. Zamir"
-    venue: "Preprint, 2025 (revised 2026) · Presented at IASEAI 2026"
+    venue: "arXiv · 2025 (revised 2026) · Presented at IASEAI 2026"
     url: "https://arxiv.org/abs/2511.09493"
   - title: "First-Person Fairness in Chatbots"
     authors: "T. Eloundou, A. Beutel, D. Robinson, K. Gu-Lemberg, A. Brakman, P. Mishkin, M. Shah, J. Heidecke, L. Weng, and A. Kalai"
@@ -22,4 +22,4 @@ publications:
     url: "https://arxiv.org/abs/2410.19803"
 ---
 
-AI safety and ethics researcher whose work spans learning theory, game theory, and fairness. Previously a research scientist at OpenAI, he bridges frontier-AI practice with theory, with recent work on hallucinations, fairness in chatbots, and safer generation through model consensus.
+AI safety and ethics researcher whose work spans learning theory, game theory, and fairness. Previously a research scientist at OpenAI, he bridges frontier-AI practice with theory, studying hallucinations, fairness in chatbots, and safer generation through model consensus. Majulook Prize winner.

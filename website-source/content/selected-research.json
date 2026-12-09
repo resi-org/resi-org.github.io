@@ -64,7 +64,7 @@
   {
     "title": "Consensus Sampling for Safer Generative AI",
     "authors": "Adam Tauman Kalai, Yael Tauman Kalai, Or Zamir",
-    "venue": "Preprint, 2025 (revised 2026) · Presented at IASEAI 2026",
+    "venue": "arXiv · 2025 (revised 2026) · Presented at IASEAI 2026",
     "url": "https://arxiv.org/abs/2511.09493",
     "note": "Selects an output from several models, or declines to answer, with a provable limit on the risk of harmful output relative to the more reliable models. The method requires access to each model’s output probabilities. Producing useful answers also depends on sufficient overlap among the reliable models’ output distributions.",
     "placement": "control",
@@ -82,7 +82,7 @@
     "anchor": "governing-ai-agents"
   },
   {
-    "title": "On the Impossibility of Separating Intelligence from Judgment: The Computational Intractability of Filtering for AI Alignment",
+    "title": "Computational Barriers to Filtering for AI Alignment",
     "authors": "Sarah Ball, Greg Gluch, Shafi Goldwasser, Frauke Kreuter, Omer Reingold, Guy N. Rothblum",
     "venue": "Preprint, July 2025 · ICLR 2026",
     "url": "https://arxiv.org/abs/2507.07341",
@@ -111,7 +111,7 @@
   {
     "title": "A Cryptographic Perspective on Mitigation vs. Detection in Machine Learning",
     "authors": "Greg Gluch, Shafi Goldwasser",
-    "venue": "Preprint, 2025",
+    "venue": "arXiv 2025",
     "url": "https://arxiv.org/abs/2504.20310v2",
     "note": "Shows that, for certain tasks involving generated outputs, a defense can limit harmful behavior even when the harmful inputs cannot be efficiently identified.",
     "placement": "limits",
@@ -202,7 +202,7 @@
   {
     "title": "How to sketch a learning algorithm",
     "authors": "Sam Gunn",
-    "venue": "Preprint, April 2026; revised June 2026",
+    "venue": "arXiv, April 2026; revised June 2026",
     "url": "https://arxiv.org/abs/2604.07328",
     "note": "How would a model behave if some training data had been left out? A sketch of the learning algorithm predicts these counterfactual outputs, supporting data deletion queries and attribution, with error and failure guarantees under a stability assumption. The method predicts counterfactual measurements rather than outputting a retrained model. Evidence for the stability assumption comes from small-scale microgpt experiments.",
     "placement": "wg-data-attribution",
@@ -213,7 +213,7 @@
     "highlight": {
       "id": "data-attribution-paper",
       "title": "Data deletion and attribution",
-      "tag": "Data attribution · 2026 preprint",
+      "tag": "Data attribution · arXiv 2026",
       "summary": "How would a model behave if some training data had been left out? A sketch of the learning algorithm predicts these counterfactual outputs, supporting data deletion queries and attribution, with error and failure guarantees under a stability assumption.",
       "byline": "Sam Gunn",
       "caveat": "The method predicts counterfactual measurements rather than outputting a retrained model. Evidence for the stability assumption comes from small-scale microgpt experiments."

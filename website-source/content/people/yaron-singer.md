@@ -7,7 +7,7 @@ url: "https://www.linkedin.com/in/yaron-singer-76ab6317/"
 publications:
   - title: "Beyond Success Rate: Cost-Aware Evaluation of Offensive and Defensive Security Agents"
     authors: "P. Kassianik, B. Nelson, and Y. Singer"
-    venue: "Preprint, 2026"
+    venue: "arXiv 2026"
     url: "https://arxiv.org/abs/2607.15263"
   - title: "Tree of Attacks: Jailbreaking Black-Box LLMs Automatically"
     authors: "A. Mehrotra, M. Zampetakis, P. Kassianik, B. Nelson, H. S. Anderson, Y. Singer, and A. Karbasi"
