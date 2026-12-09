@@ -8,7 +8,7 @@ photo: /people/shafi-goldwasser.jpg
 url: "https://www.csail.mit.edu/person/shafi-goldwasser"
 wikipedia: "https://en.wikipedia.org/wiki/Shafi_Goldwasser"
 publications:
-  - title: "On the Impossibility of Separating Intelligence from Judgment: The Computational Intractability of Filtering for AI Alignment"
+  - title: "Computational Barriers to Filtering for AI Alignment"
     authors: "S. Ball, G. Gluch, S. Goldwasser, F. Kreuter, O. Reingold, G. Rothblum"
     venue: "ICLR 2026"
     url: "https://arxiv.org/abs/2507.07341"

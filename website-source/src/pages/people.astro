@@ -222,6 +222,41 @@ const visitorSplit = Math.ceil((visitors.length - 1) / 2);
 </Base>
 
 <style>
+  @media screen and (width > 600px) {
+    .founders-cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    @supports (grid-template-rows: subgrid) {
+      .founders-cards {
+        row-gap: 0;
+      }
+      .founders-cards > :global(.founder) {
+        display: grid;
+        grid-row: span 4;
+        grid-template-rows: subgrid;
+      }
+    }
+  }
+  @media screen and (max-width: 600px) {
+    /* In the stack, let an open publication list lengthen only its own card. */
+    .founders-cards:not(:has(details[open])) {
+      grid-auto-rows: 1fr;
+    }
+    .founders-cards > :global(.founder) {
+      grid-template-rows: 1fr auto auto;
+    }
+  }
+  @media screen and (max-width: 480px) {
+    .founders-cards > :global(.founder) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto 1fr auto auto;
+    }
+    .founders-cards :global(.founder > .expander) {
+      grid-column: 1;
+    }
+  }
+
   .people-intro-actions :global(.intro-actions) {
     justify-content: space-between;
     gap: 9px;

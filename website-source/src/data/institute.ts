@@ -56,6 +56,12 @@ export const pathway = [
 // Shared FAQ copy for About and Search.
 export const faq = [
   {
+    id: 'acronym',
+    question: 'What does RESI stand for?',
+    answer:
+      'IRS was already taken, and RESI (for REsponsible SuperIntelligence) is also the beginning of RESIlience.',
+  },
+  {
     id: 'superintelligence',
     question: 'What do you mean by superintelligence?',
     answer:
@@ -90,6 +96,12 @@ export const faq = [
     question: 'How can research shape AI systems and policy?',
     answer:
       'RESI designs with practical constraints in mind and tests promising constructions in real systems. We will share proofs of concept so that frontier AI developers can evaluate and adopt them. Success also means influencing policy and regulation in ways that support human flourishing.',
+  },
+  {
+    id: 'fast-enough',
+    question: 'Is this approach fast enough?',
+    answer:
+      'It has to be, and there is reason for optimism. Foundational fields can move quickly once the right people converge on the right questions, as happened repeatedly in modern cryptography, and RESI is built to concentrate that process and accelerate it with frontier AI tools. Nor does progress depend on one all-or-nothing breakthrough: definitions, impossibility results, and mechanisms can inform current systems along the way. Foundations take time to mature, but they are hardest to build once a crisis has arrived. The best time to begin was long ago; the second best is now.',
   },
   {
     id: 'other-disciplines',

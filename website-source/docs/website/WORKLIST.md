@@ -1,3 +1,7 @@
+## December 9 — Adam’s editorial batch
+
+The approved People, Research, About and Search changes are verified in preview and the isolated release build. The publication check passed against the current production checkout. Preserve the existing unrelated collusion draft and seminar Zoom target. See CHANGELOG for scope and release status.
+
 ## December 9 — Nicola Greco in Advisors, published
 
 Rachel requested a new Advisors section directly after Research team and supplied Nicola’s bio and portrait. Review the published at http://127.0.0.1:4499/people/#advisors. The shared People menu and Search include the profile. The existing homepage portrait rule also includes Nicola. Rachel approved publication after removing the public portrait credit.
