@@ -1,6 +1,6 @@
-## December 9 — Nicola Greco in Advisors, local preview
+## December 9 — Nicola Greco in Advisors, published
 
-Rachel requested a new Advisors section directly after Research team and supplied Nicola’s bio and portrait. Review the local preview at http://127.0.0.1:4499/people/#advisors. The shared People menu and Search include the profile. The existing homepage portrait rule also includes Nicola. Rachel approved publication after removing the public portrait credit.
+Rachel requested a new Advisors section directly after Research team and supplied Nicola’s bio and portrait. Review the published at http://127.0.0.1:4499/people/#advisors. The shared People menu and Search include the profile. The existing homepage portrait rule also includes Nicola. Rachel approved publication after removing the public portrait credit.
 
 ## December 7: seminar mailing-form correction
 

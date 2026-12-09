@@ -1,8 +1,8 @@
-## December 9 — Advisors section preview
+## December 9 — Advisors section published
 
 Added Nicola Greco under Advisors immediately after Research team using the shared Section and Person components and Rachel’s exact approved copy. Reused the byte-identical portrait already captured from her supplied URL, with the existing workshop crop position. Nicola’s name links to https://nicola.io/. Shared page navigation and metadata reflect the new section. The existing content collection feeds the homepage photo rotation and site search.
 
-Isolated from continuing source bcb58a0 and production 1aa3c51 in /private/tmp/resi-nicola-advisor-dec9. Astro check (77 files, zero diagnostics), build and diff checks pass. Local browser checks at 1280 and 390 px confirm the section follows Research team, the photo loads, body type matches the research entries and the page has no horizontal overflow. Searching Nicola Greco returns the People anchor. Rachel approved publication and requested removal of the public portrait credit. Generated output has shared navigation changes across pages, so a future approved release must review the full scope and run the publication inventory check.
+Isolated from continuing source bcb58a0 and production 1aa3c51 in /private/tmp/resi-nicola-advisor-dec9. Astro check (77 files, zero diagnostics), build and diff checks pass. Local browser checks at 1280 and 390 px confirm the section follows Research team, the photo loads, body type matches the research entries and the page has no horizontal overflow. Searching Nicola Greco returns the People anchor. Rachel approved publication and requested removal of the public portrait credit. Source PR564 and production PR563. Pages deployment 48325206185 succeeded at ab97ee3. Mandatory publication inventory passed. Live browser verified the profile directly below Research team, the loaded portrait and removal of the credit.
 
 ## December 7: Rachel’s seminar mailing-form correction
 
