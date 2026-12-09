@@ -1,3 +1,7 @@
+## December 9: RESI Cloudflare receiver deployed, webhook staged
+
+Verified Wrangler was signed in as admin@resi.org and deployed resi-reading-group-sync in that account. GitHub webhook 722872481 on resi-ai-safety/reading-group is configured for deployment status with HTTPS verification enabled and is inactive. After the new Cloudflare HTTPS address became available, a signed GitHub ping returned HTTP 204. Refreshed the draft snapshot to match the December 9 session title on the group's public page. Astro check, build and Events/Search scope comparison passed. The production inventory check stopped on an independently added unlisted HTML draft in production main. Both scoped GitHub credentials and production activation are pending.
+
 ## December 9 — Advisors section published
 
 Added Nicola Greco under Advisors immediately after Research team using the shared Section and Person components and Rachel’s exact approved copy. Reused the byte-identical portrait already captured from her supplied URL, with the existing workshop crop position. Nicola’s name links to https://nicola.io/. Shared page navigation and metadata reflect the new section. The existing content collection feeds the homepage photo rotation and site search.
@@ -10,6 +14,9 @@ Rachel supplied https://docs.google.com/forms/d/e/1FAIpQLSc6s3Vw8bT2lt6H1iCW8_Xf
 
 Isolated /private/tmp/resi-mailing-links-dec7 from sourcebb20124/main36475f6 preserves reading-group sync PR560, unrelatedPR150 and all original dirty/previews. Browser verified the exact supplied form loads with blank response fields; no data entered or submitted. Astrocheck77files/zero diagnostics, all existing tests and build pass. Exact generated comparison proves only seminar-signup/index.html changes; all other generated HTML, including People/Events/Search, is byte-identical. Mandatory check:publication passes. Generated-only PR561 merged1aa3c51dd6ed43e66220026f58dde2f8bb0fc5a8; Pages47943196929 succeeded. Live redirect, People and Events HTML match the reviewed build byte-for-byte. Native activation of each requested live link opened a new tab at Rachel’s exact supplied URL, showing RESI Announcements + Weekly Talks Mailing List with blank response fields. No form data entered or submitted. Source PR562 carries the correction and current records.
 
+## December 7: reading-group sync prepared in isolation
+
+Confirmed Rachel has repository-admin rights on the reading-group project. The isolated importer validated eight sessions from the live schedule, including the December 9 title and leader correction. The Astro build, page scope guard, publication inventory and local signed webhook tests passed. The receiver and production workflow are not yet active.
 ## December 7: shared seminar venue and Zoom rules live
 
 Events and Search now read normalized seminar listings. The RESI office name, building name and known street-address form render the approved office access note, including for archived seminars. Pasted meeting links are removed from individual seminar output and its Search entry. Upcoming Seminars links to the shared Zoom redirect. Workshop pages and event records are unaffected.

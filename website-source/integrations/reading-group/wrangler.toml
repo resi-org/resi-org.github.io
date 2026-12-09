@@ -1,0 +1,5 @@
+name = "resi-reading-group-sync"
+main = "receiver.mjs"
+compatibility_date = "2026-12-07"
+workers_dev = true
+preview_urls = false

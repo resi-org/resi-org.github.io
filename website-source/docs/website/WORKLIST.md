@@ -14,7 +14,7 @@ Rachel approved the compact “Filter by type” preview for publication. The sa
 
 Rachel’s revisions to seminar access, Zoom and the reading-group introduction are published and live verified. This release includes the previously approved bold section-level Zoom link and supersedes the interim reading-group mailing-list button. See CHANGELOG for source, production and live verification.
 
-Reading-group schedule sync was discussed as a possible future change. The organizers currently maintain dated entries in their public site's index.html. A shared machine-readable schedule owned by the organizers would let both pages render the same session facts. A scheduled RESI rebuild could refresh the listings and archive completed sessions. An optional publish trigger from the organizers' repository could shorten the delay. No automation or external repository change was made.
+Reading-group automatic sync requested. The design now uses the published group page, a signed successful GitHub Pages deployment notification and a scheduled backup on RESI. A separate organizer-edited schedule is unnecessary. The isolated implementation is in `website-source/integrations/reading-group/` with the importer in `website-source/scripts/`. The receiver is deployed under admin@resi.org, the webhook is staged inactive, and a signed GitHub ping passed. The scoped GitHub credentials and resolution of an unrelated production inventory exception are pending before activation.
 
 ## December 7: seminar signup shortcut
 
