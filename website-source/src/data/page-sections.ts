@@ -21,6 +21,7 @@ export const pageSections: Record<string, PageSection[]> = {
   '/people': [
     { label: 'Founders', href: '#founders' },
     { label: 'Research team', href: '#research' },
+    { label: 'Advisors', href: '#advisors' },
     ...(showVisitingResearchers ? [{ label: 'Visitors', href: '#visitors' }] : []),
     { label: 'Join us', href: '#get-involved' },
     { label: 'Affiliated groups', href: '#affiliated' },

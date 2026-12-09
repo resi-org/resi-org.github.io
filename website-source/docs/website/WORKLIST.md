@@ -1,3 +1,11 @@
+## December 9 — Nicola Greco in Advisors, published
+
+Rachel requested a new Advisors section directly after Research team and supplied Nicola’s bio and portrait. Review the published at http://127.0.0.1:4499/people/#advisors. The shared People menu and Search include the profile. The existing homepage portrait rule also includes Nicola. Rachel approved publication after removing the public portrait credit.
+
+## December 7: seminar mailing-form correction
+
+Rachel supplied the dedicated Announcements + Weekly Talks form for People’s Join announcements + weekly talks and Events’ Join the Seminar mailing list and authorized publication. Both already use institute.talks → /seminar-signup/. Retarget that shared shortcut to her exact URL, preserving existing labels/design, regular announcements and both active forms. This supersedes only the earlier same-day prefilled-general-form destination below. Isolated /private/tmp/resi-mailing-links-dec7 from sourcebb20124/main36475f6 preserves reading-group sync PR560, unrelatedPR150 and all previews. Published and live verified through generated PR561/1aa3c51 and successful Pages47943196929. Both exact requested live actions were clicked and reached the supplied form; no data entered/submitted. Source PR562 carries the correction. Full evidence: CHANGELOG.
+
 ## December 7: Past events multi-select filter live
 
 Rachel approved the compact “Filter by type” preview for publication. The same release removes “Please” from the reading-group interest-form sentence. Both changes are deployed and live verified through source PR546, generated PR545 and Pages run47926495278. The paragraph occupies four lines at the full 600px column in Chromium and WebKit and wraps naturally at narrower widths. See CHANGELOG.
@@ -6,7 +14,7 @@ Rachel approved the compact “Filter by type” preview for publication. The sa
 
 Rachel’s revisions to seminar access, Zoom and the reading-group introduction are published and live verified. This release includes the previously approved bold section-level Zoom link and supersedes the interim reading-group mailing-list button. See CHANGELOG for source, production and live verification.
 
-Reading-group automatic sync requested. The design now uses the published group page, a signed successful GitHub Pages deployment notification and a scheduled backup on RESI. A separate organizer-edited schedule is unnecessary. The isolated implementation is in `website-source/integrations/reading-group/` with the importer in `website-source/scripts/`. Live activation and delivery verification are pending.
+Reading-group automatic sync requested. The design now uses the published group page, a signed successful GitHub Pages deployment notification and a scheduled backup on RESI. A separate organizer-edited schedule is unnecessary. The isolated implementation is in `website-source/integrations/reading-group/` with the importer in `website-source/scripts/`. The receiver is deployed under admin@resi.org, the webhook is staged inactive, and a signed GitHub ping passed. The scoped GitHub credentials and resolution of an unrelated production inventory exception are pending before activation.
 
 ## December 7: seminar signup shortcut
 
