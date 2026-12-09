@@ -23,8 +23,7 @@
     text-transform: uppercase;
   }
   .header-section-panel ul { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7.5px 16.5px; margin: 0; padding: 0; list-style: none; }
-  /* Invisible pointer tolerance below/beside the open row. Keep the top edge
-     unchanged so neighboring navigation links remain directly reachable. */
+  /* Keep a little pointer tolerance beside and below the open row. */
   .header-section-panel::after {
     content: '';
     position: absolute;
@@ -89,6 +88,15 @@
     visibility: hidden;
   }
   .site-header[data-nav-measuring] .desktop-nav { margin-left: 0; }
+}
+@media screen and (hover: hover) and (pointer: fine) {
+  /* Bridge the lower half of the header row for diagonal paths to the outer
+     section links. The center of each navigation label stays above the strip. */
+  html[data-header-layout='desktop'] .header-section-panel { z-index: 1; }
+  html[data-header-layout='desktop'] .header-section-panel::after {
+    inset: -15px -14px -14px;
+  }
+  html[data-header-layout='desktop'] .header-nav-item > a[aria-expanded='true'] { z-index: 2; }
 }
 @media screen and (max-width: 285.74px) {
   html[data-header-layout='collapsed'] .mobile-support { display: none; }
