@@ -123,7 +123,7 @@
   html[data-header-layout='desktop'] .header-nav-label::after {
     content: '';
     position: absolute;
-    inset: 1px;
+    inset: 2px;
     pointer-events: auto;
   }
 }
