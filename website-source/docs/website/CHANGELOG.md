@@ -1,3 +1,9 @@
+## December 9 — Advisors section preview
+
+Added Nicola Greco under Advisors immediately after Research team using the shared Section and Person components and Rachel’s exact approved copy. Reused the byte-identical portrait already captured from her supplied URL, with the existing workshop crop position. Nicola’s name links to https://nicola.io/. Shared page navigation and metadata reflect the new section. The existing content collection feeds the homepage photo rotation and site search.
+
+Isolated from continuing source bcb58a0 and production 1aa3c51 in /private/tmp/resi-nicola-advisor-dec9. Astro check (77 files, zero diagnostics), build and diff checks pass. Local browser checks at 1280 and 390 px confirm the section follows Research team, the photo loads, body type matches the research entries and the page has no horizontal overflow. Searching Nicola Greco returns the People anchor. Rachel approved publication and requested removal of the public portrait credit. Generated output has shared navigation changes across pages, so a future approved release must review the full scope and run the publication inventory check.
+
 ## December 7: Rachel’s seminar mailing-form correction
 
 Rachel supplied https://docs.google.com/forms/d/e/1FAIpQLSc6s3Vw8bT2lt6H1iCW8_XfXrQf3QJtVO0Du56JzmdT9VfJww/viewform for People’s Join announcements + weekly talks and Events’ Join the Seminar mailing list and requested publication. Both already use the shared /seminar-signup/ shortcut. Retargeted that shortcut to the exact dedicated Announcements + Weekly Talks form, without response/prefill parameters. This supersedes the earlier same-day prefilled general-form target only; the stable alias, button/link wording and styles, general-announcements links and both Google Forms are preserved. Existing seminar access-note links inherit the same corrected destination. Updated the existing redirect regression check and current PAGES/WORKLIST guidance.

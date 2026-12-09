@@ -25,6 +25,7 @@ const research = people
     lastName(a.data.name).localeCompare(lastName(b.data.name), 'en', { sensitivity: 'base' })
     || a.data.name.localeCompare(b.data.name, 'en', { sensitivity: 'base' }),
   );
+const advisors = people.filter((p) => p.data.group === 'advisors').sort(byOrder);
 const operations = people.filter((p) => p.data.group === 'operations').sort(byOrder);
 const visitors = (await getCollection('visitors')).sort(byOrder);
 const affiliated = (await getCollection('affiliated')).sort(byOrder);
@@ -34,7 +35,7 @@ const visitorSplit = Math.ceil((visitors.length - 1) / 2);
 
 <Base
   title="People"
-  description={`The people at RESI: the founding scientific team, the research team, operations, ${showVisitingResearchers ? 'visiting researchers, ' : ''}how to get involved, and affiliated groups.`}
+  description={`The people at RESI: the founding scientific team, the research team, advisors, operations, ${showVisitingResearchers ? 'visiting researchers, ' : ''}how to get involved, and affiliated groups.`}
 >
   <header class="page-hero" id="intro">
     <p class="eyebrow">People</p>
@@ -70,6 +71,14 @@ const visitorSplit = Math.ceil((visitors.length - 1) / 2);
   <Section divider label="Research team" id="research">
     <ul class="people">
       {research.map((p) => (
+        <Person person={p} />
+      ))}
+    </ul>
+  </Section>
+
+  <Section divider label="Advisors" id="advisors">
+    <ul class="people">
+      {advisors.map((p) => (
         <Person person={p} />
       ))}
     </ul>

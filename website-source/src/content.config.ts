@@ -13,7 +13,7 @@ const people = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './content/people' }),
   schema: z.object({
     name: z.string(),
-    group: z.enum(['founders', 'research', 'operations']),
+    group: z.enum(['founders', 'research', 'advisors', 'operations']),
     order: z.number(),
     summary: z.string().optional(),
     photo: z.string().optional(),
