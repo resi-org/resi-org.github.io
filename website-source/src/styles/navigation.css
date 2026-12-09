@@ -90,11 +90,26 @@
   .site-header[data-nav-measuring] .desktop-nav { margin-left: 0; }
 }
 @media screen and (hover: hover) and (pointer: fine) {
-  /* Bridge the lower half of the header row for diagonal paths to the outer
-     section links. The center of each navigation label stays above the strip. */
+  /* Raise the hover area around the active tab and slope it toward the panel
+     ends. At neighboring label centers the buffer returns to its lower edge. */
   html[data-header-layout='desktop'] .header-section-panel { z-index: 1; }
   html[data-header-layout='desktop'] .header-section-panel::after {
-    inset: -15px -14px -14px;
+    --hover-slope-end: 53px;
+    inset: -24px -14px -14px;
+    clip-path: polygon(
+      0 9px,
+      calc(50% - var(--hover-slope-end)) 9px,
+      calc(50% - 26px) 0,
+      calc(50% + 26px) 0,
+      calc(50% + var(--hover-slope-end)) 9px,
+      100% 9px,
+      100% 100%,
+      0 100%
+    );
+  }
+  /* Research has a wider label and more room before its neighboring labels. */
+  html[data-header-layout='desktop'] .header-nav-item > a[href='/research'] + .header-section-panel::after {
+    --hover-slope-end: 57px;
   }
   html[data-header-layout='desktop'] .header-nav-item > a[aria-expanded='true'] { z-index: 2; }
 }
