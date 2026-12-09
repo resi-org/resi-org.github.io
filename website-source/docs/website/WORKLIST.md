@@ -1,6 +1,6 @@
 ## December 9 — Adam’s editorial batch
 
-The approved People, Research, About and Search changes are verified in preview and the isolated release build. The publication check passed against the current production checkout. Preserve the existing unrelated collusion draft and seminar Zoom target. See CHANGELOG for scope and release status.
+The approved People, Research, About and Search changes are published and live verified. Both FAQs and the responsive founder updates are included. The existing unrelated collusion draft and seminar Zoom configuration were preserved. See CHANGELOG for verification and revisions.
 
 ## December 9 — Nicola Greco in Advisors, published
 
