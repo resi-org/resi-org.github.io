@@ -1,3 +1,9 @@
+## December 10 — Jad Silbak’s approved profile
+
+Added Jad alphabetically to the Research team with his confirmed bio, the approved portrait crop, and three selected publications. The third, “On the Complexity of Two-Party Differential Privacy,” links to its [STOC 2022 proceedings record](https://doi.org/10.1145/3519935.3519982). Search and the homepage portrait roster derive from the same profile.
+
+Isolated release uses source `cad0bc8` and production `53505fb`. Astro check/build, all 24 existing tests, and Chromium/WebKit previews at 1280 and 390 px passed. A normal rebuild aged the December 9 reading group into the Events archive. The scoped publication build uses the existing production schedule snapshot as of December 9 at 5:49 p.m. Eastern to preserve Events bytes. Only People, Search, Home, and the photo differ. The required publication inventory passed. Live verification is pending.
+
 ## December 9 — Adam’s editorial batch published and live verified
 
 Prepared the People, Research, About and Search edits, first against source `a4c1c40` and production `3ce7780`, then based the release on current source `5c22814` and production `88c1a07`. Confirmed the filtering title against the ICLR PDF and preserved the Research summary, arXiv link and anchor. Restored Drew’s journal citation using his MIT list’s issue year (2025); the publisher’s Crossref deposit agrees on volume 29, issue 8 and pp. 2225–2249, but records 2026. The publisher landing page returned 403. Updated arXiv-only labels where no matching published version surfaced and kept the IASEAI presentation credit. Kept the confirmed FOCS acceptance and the forthcoming Harvard Journal of Law & Technology designation pending evidence of publication. Fixed doubled separators in the shared venue formatter.
