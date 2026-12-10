@@ -2085,3 +2085,9 @@ December 9 live release: source PR #566 merged at `566e932`. Generated productio
 ## December 10 — AI Safety Researcher disciplines
 
 Added psychology and cognitive science to the examples of relevant fields in the role description. Verified the matching public AJO description and both subject areas. Psychology was already selected. The website check passed with zero diagnostics. The generated role page differs only in the requested phrase. Publication inventory passed using the previous release’s December 9 event date to preserve the independently maintained Events page.
+
+## December 10 — Two selected publications per People profile
+
+Reviewed all 27 profiles. Seven had three papers. Removed Jad’s STOC 2022 paper as requested. Shafi and Vinod each dropped the 2022 backdoors paper. Adam retained hallucinations and consensus sampling, Noam retained superintelligence law and legal alignment, and Or retained covert agent communication and semantic watermarking. All three of Dylan’s earlier entries (2016, 2017, 2020) preceded the four-year window. Selected two papers from his MIT publication list covering the limits of black-box auditing (FAccT 2024) and learning diverse preferences (ICLR 2025). The People collection enforces the two-paper limit. Research retains its independent bibliography.
+
+Astro check, 24 tests, build, desktop and mobile publication disclosures and the release inventory passed. Kept the previously published Events snapshot for this scoped build. Only generated People HTML differs from production bb587f0.

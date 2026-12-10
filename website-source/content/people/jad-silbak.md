@@ -13,10 +13,6 @@ publications:
     authors: "George Lu, Jad Silbak, Daniel Wichs"
     venue: "CRYPTO 2026"
     url: "https://eprint.iacr.org/2026/1221"
-  - title: "On the Complexity of Two-Party Differential Privacy"
-    authors: "Iftach Haitner, Noam Mazor, Jad Silbak, Eliad Tsfadia"
-    venue: "STOC 2022"
-    url: "https://doi.org/10.1145/3519935.3519982"
 ---
 
 MIT postdoctoral fellow and incoming faculty member at the Technion, with a PhD from Tel Aviv University. Works in cryptography and complexity theory, studying the assumptions behind privacy-preserving proofs and how to leverage computational limitations to overcome information-theoretic barriers in communication and privacy.

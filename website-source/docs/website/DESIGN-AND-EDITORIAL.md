@@ -371,3 +371,7 @@ Only the current approved website may be publicly hosted. /test/ and /site/ expo
 The December4 workshop must show **Registration is closed.** wherever its current event is listed. Reuse `registrationStatus.label` from the shared event record on upcoming Home/Events cards, in the temporary Home shortcut, on the workshop page and in Search. Upcoming card status is a bold line directly beneath Learn more in the existing action column, using workshop-detail metadata type. On narrow layouts the notice stays below the button on its own line; retain shared styling and native details links. The longer approved capacity explanation stays on the detail page. Status must not be lost in an event-data adapter or a later Events layout. Preserve removed signup links, event facts and all other copy. Archived card treatment remains unchanged.
 
 December1 follow-up: Rachel explicitly removed Save the date from the workshop announcement metadata; its label is now Inaugural workshop (rendered with the Events category on Home). Retain all other copy and canonical registration-status wording.
+
+## People selected publications — December 10
+
+Each profile can feature up to two papers. When trimming a longer list, choose work from the past four years that shows visitors how the researcher contributes to RESI’s research priorities. The Research page curates its foundational papers separately.

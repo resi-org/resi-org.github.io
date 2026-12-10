@@ -16,10 +16,6 @@ publications:
     authors: "S. Goldwasser, J. Shafer, N. Vafa, and V. Vaikuntanathan"
     venue: "STOC 2025"
     url: "https://arxiv.org/abs/2411.03279"
-  - title: "Planting Undetectable Backdoors in Machine Learning Models"
-    authors: "S. Goldwasser, M. Kim, V. Vaikuntanathan, and O. Zamir"
-    venue: "FOCS 2022"
-    url: "https://arxiv.org/abs/2204.06974"
 ---
 
 MIT cryptographer and theoretical computer scientist with foundational work in lattice-based cryptography and fully homomorphic encryption, enabling computation on encrypted data. He explores links among cryptography, statistics, and machine learning. Gödel Prize winner.
