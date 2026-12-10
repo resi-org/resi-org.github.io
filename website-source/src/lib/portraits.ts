@@ -82,6 +82,11 @@ const portraitFraming: Record<string, { position?: string; scale?: number; origi
     scale: 1.10,
     origin: '50% 0%',
   },
+  'jad-silbak': {
+    position: '50% 33%',
+    scale: 1.14,
+    origin: '50% 5%',
+  },
   'nicola-greco': {
     position: '50% 0%',
   },
