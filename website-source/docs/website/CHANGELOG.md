@@ -1,8 +1,8 @@
-## December 10 — Jad Silbak’s approved profile
+## December 10 — Jad Silbak’s profile published and live verified
 
 Added Jad alphabetically to the Research team with his confirmed bio, the approved portrait crop, and three selected publications. The third, “On the Complexity of Two-Party Differential Privacy,” links to its [STOC 2022 proceedings record](https://doi.org/10.1145/3519935.3519982). Search and the homepage portrait roster derive from the same profile.
 
-Isolated release uses source `cad0bc8` and production `53505fb`. Astro check/build, all 24 existing tests, and Chromium/WebKit previews at 1280 and 390 px passed. A normal rebuild aged the December 9 reading group into the Events archive. The scoped publication build uses the existing production schedule snapshot as of December 9 at 5:49 p.m. Eastern to preserve Events bytes. Only People, Search, Home, and the photo differ. The required publication inventory passed. Live verification is pending.
+Isolated release uses source `cad0bc8` and production `53505fb`. Astro check/build, all 24 existing tests, and Chromium/WebKit previews at 1280 and 390 px passed. A normal rebuild aged the December 9 reading group into the Events archive. The scoped publication build uses the existing production schedule snapshot as of December 9 at 5:49 p.m. Eastern to preserve Events bytes. Only People, Search, Home, and the photo differ. The required publication inventory passed. [Source PR 574](https://github.com/resi-org/resi-org.github.io/pull/574) merged at `8249a18`; [publication PR 575](https://github.com/resi-org/resi-org.github.io/pull/575) merged at `bb587f0`. [Pages run 48620461932](https://github.com/resi-org/resi-org.github.io/actions/runs/48620461932) succeeded. Live Chromium and WebKit at 1280 and 390 px verified the exact bio, the three papers, the approved crop, alphabetical placement and both connected surfaces. The live generated pages and portrait match the release. Events and independent draft and Zoom files match the previous production bytes.
 
 ## December 9 — Adam’s editorial batch published and live verified
 
