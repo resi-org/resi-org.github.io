@@ -16,10 +16,6 @@ publications:
     authors: "A. Kalai, Y. Tauman Kalai, and O. Zamir"
     venue: "arXiv · 2025 (revised 2026) · Presented at IASEAI 2026"
     url: "https://arxiv.org/abs/2511.09493"
-  - title: "First-Person Fairness in Chatbots"
-    authors: "T. Eloundou, A. Beutel, D. Robinson, K. Gu-Lemberg, A. Brakman, P. Mishkin, M. Shah, J. Heidecke, L. Weng, and A. Kalai"
-    venue: "ICLR 2025"
-    url: "https://arxiv.org/abs/2410.19803"
 ---
 
 AI safety and ethics researcher whose work spans learning theory, game theory, and fairness. Previously a research scientist at OpenAI, he bridges frontier-AI practice with theory, studying hallucinations, fairness in chatbots, and safer generation through model consensus. Majulook Prize winner.

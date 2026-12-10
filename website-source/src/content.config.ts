@@ -29,6 +29,7 @@ const people = defineCollection({
           url: z.string().optional(),
         }),
       )
+      .max(2, "Select at most two publications per People profile.")
       .optional()
       .default([]),
   }),
