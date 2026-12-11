@@ -1,3 +1,9 @@
+## December 11 — blog post share card and article metadata (Adam’s request)
+
+Adam asked for better metadata on the first blog post. Shared links to the post now show a wide card with its Figure 2 (`public/blog/covert-communication-defense-share.png`, 1600 × 838, the figure on its own background) in place of the small RESI logo card. The page is also marked as an article with its publication date and seven authors (`og:type`, `article:published_time`, `author`, and a schema.org `BlogPosting` block).
+
+The Base layout gained two optional properties, `shareImage` and `article`. Pages that do not set them produce the same head as before. The visible page is unchanged.
+
 ## December 11 — blog closing sentence removed and unlisted draft retired; published and live verified (Adam’s request)
 
 Adam asked for the post’s closing sentence “Read more at resi.org” to be removed, and for the unlisted direct-link draft to be dropped. The post’s closing note now ends at “safe-by-design AI.” The draft `blog/drafts/collusion.html`, an independent file on main, now only forwards to the post and keeps any figure fragment; the two static figure images beside it are unchanged.

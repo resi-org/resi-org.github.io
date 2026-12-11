@@ -8,6 +8,24 @@ import Base from '../../layouts/Base.astro';
 <Base
   title="Cryptographic defenses against covert AI communication"
   description="RESI’s first blog post: monitoring cannot detect covert communication between AI agents, but cryptographic certificates and a connector program can eliminate one such channel."
+  shareImage={{
+    src: '/blog/covert-communication-defense-share.png',
+    width: 1600,
+    height: 838,
+    alt: 'Agent A sends a reply and a certificate to the connector. The connector verifies the proof, discards it, and forwards only the reply to Agent B.',
+  }}
+  article={{
+    published: '2026-12-11',
+    authors: [
+      { name: 'Miranda Christ', url: 'https://mirandachrist.github.io/' },
+      { name: 'Shafi Goldwasser', url: 'https://en.wikipedia.org/wiki/Shafi_Goldwasser' },
+      { name: 'Adam Tauman Kalai', url: 'https://kal.ai/adam' },
+      { name: 'Yael Tauman Kalai', url: 'https://kal.ai/yael' },
+      { name: 'Vinod Vaikuntanathan', url: 'https://people.csail.mit.edu/vinodv/' },
+      { name: 'Or Zamir', url: 'https://zamir.prof/' },
+      { name: 'Elette Boyle', url: 'https://cs.runi.ac.il/~elette/' },
+    ],
+  }}
 >
   <header class="page-hero post-hero">
     <p class="eyebrow">Blog</p>
