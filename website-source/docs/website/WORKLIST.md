@@ -1,3 +1,7 @@
+## H7 — December 11 hospitality internship, unlisted draft in progress
+
+Prepare `/officecoord/` description and `/officecoord-apply/` embedded Google Form from Emily’s supplied screenshots, removing the jobs@ application route. No incoming Join us/Search/sitemap entry until later approval. Description/12-question application design prepared; Google Form editing remains unverified after control-service failure and queued fallback. Local :4568, isolated `/private/tmp/resi-hospitality-internship-draft-dec11`. Build/diagnostics/noindex/discovery checks pass; rendered comparison, functional embed and publication remain pending. [Brief](briefs/office-coordinator-internship-2026-12-11.md).
+
 ## December 9 — Adam’s editorial batch
 
 The approved People, Research, About and Search changes are published and live verified. Both FAQs and the responsive founder updates are included. The existing unrelated collusion draft and seminar Zoom configuration were preserved. See CHANGELOG for verification and revisions.

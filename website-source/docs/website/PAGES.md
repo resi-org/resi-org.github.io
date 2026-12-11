@@ -1,3 +1,7 @@
+## December 11 — new unlisted internship routes (in preparation)
+
+`/officecoord/` is the Office Coordinator, Hospitality Operations description; `/officecoord-apply/` is its separate Google Forms application shell, following the panel-question embed pattern. Owned by src/pages/officecoord.astro and src/pages/officecoord-apply.astro with src/data/hospitality-application.json. Noindex, no incoming site links/Search/sitemap entry; neither is published yet. Form integration is unverified/pending. [Brief](briefs/office-coordinator-internship-2026-12-11.md).
+
 ## December 7: seminar signup shortcut — Rachel’s corrected destination
 
 `/seminar-signup/` is an Astro-generated redirect defined in `astro.config.mjs`. Rachel’s later December 7 instruction makes its destination the dedicated RESI Announcements + Weekly Talks form (`1FAIpQLSc6s3Vw8bT2lt6H1iCW8_XfXrQf3QJtVO0Du56JzmdT9VfJww`), without prefilled responses. This supersedes the earlier same-day general-form/checked-seminar routing. Shared `institute.talks` keeps the stable shortcut on People’s Join announcements + weekly talks, Events’ Join the Seminar mailing list, and seminar access notes. `institute.announcements` retains the separate general-announcements form; both forms remain active. Update the redirect and its existing regression check together when Rachel changes the approved destination.

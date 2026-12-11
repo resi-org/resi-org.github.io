@@ -1,3 +1,7 @@
+## December 11 — hospitality job draft design
+
+The Office Coordinator role inherits the current AI Safety Researcher job-page stylesheet, shared Base/Section type, 600px column, metadata, lists and buttons. The separate application page follows the existing panel-question Base/prose, full-width borderless 600px iframe and external fallback pattern; use shared H1 sizing, without copying panel-specific title overrides. No new body/button scale or site-wide standard. Rendered comparison at matched widths is pending; do not claim the draft visually verified. No incoming Join us link until Rachel requests it.
+
 ## December 7: Past events filter
 
 Place “Filter by type” directly below Past events using the shared plus/dots disclosure. Use labeled native checkboxes for any combination of Workshops, Seminars and Reading groups. Start with the full archive and show the number of selected types on the disclosure label once filtering is active. Clear filters restores all entries. Preserve date order, event disclosures and direct links. Keep the control scoped to Past events.
