@@ -1,3 +1,9 @@
+## December 11 — Blog added to the header menu (Adam’s request)
+
+After the blog index went live, Adam asked for Blog in the top menu. It is the sixth item, after News and before Support RESI, in both the desktop menu and the collapsed menu (`src/components/Header.astro`). The item is marked current on `/blog/`. No other header code changed.
+
+Preview checks: all 26 tests, Astro check and the build passed. In a Chromium preview at 1280 px the items keep the 16.5 px gap and 12 px type, and Blog is bold on the blog index. The menu now needs 683 px of header width, up from 643 px on the live site, so the header collapses below about 731 px of window width instead of about 691 px. At 720 px and 375 px the collapsed header shows no overflow, and the collapsed menu lists Blog after News. No console errors. The release build keeps the production schedule snapshot (December 9, 5:49 p.m. Eastern). Against production, 18 pages change by the Blog menu item only and nothing else changes.
+
 ## December 11 — blog index and RSS feed; published and live verified (Adam’s request)
 
 Adam asked for a blog page at `/blog/` and an RSS feed. `/blog/` lists posts newest first in the News entry treatment: date, title, authors and a short summary. `/blog/rss.xml` is an RSS 2.0 feed with each post’s title, link, date, authors and summary; it does not carry the full text, since the figures only work on the site. Both read one list, `src/data/blog.ts`, and the first post’s page now takes its title, description, share card and article metadata from the same record.
