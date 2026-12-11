@@ -1,6 +1,6 @@
-## December 11 — unlisted hospitality internship draft
+## December 11 — unlisted hospitality internship
 
-The unlisted Office Coordinator listing and separate Google Forms application embed are in draft PR586. Rachel’s existing Google Form was completed in the RESI Admin account. See [Internship brief](briefs/office-coordinator-internship-2026-12-11.md).
+Source PR586 and production PR602 merged for the internship listing and application status page. Direct-link review only. [Release brief](briefs/office-coordinator-internship-2026-12-11.md).
 
 ## December 6 — Master NEWS Fortune release live
 

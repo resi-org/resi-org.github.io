@@ -1,6 +1,6 @@
-## December 11 — new unlisted internship routes (in preparation)
+## December 11 — unlisted hospitality internship routes
 
-`/officecoord/` contains the internship description and links to `/officecoord-apply/`, which embeds the application through Google’s responder URL. Both pages use noindex and stay outside People, Search and the sitemap. [Internship brief](briefs/office-coordinator-internship-2026-12-11.md).
+[Hospitality Operations Graduate Internship](https://resi.org/officecoord/) links to [application details](https://resi.org/officecoord-apply/). The routes use noindex and are omitted from People, Search and the sitemap. Both the Google Form embed and its privacy notice are controlled by acceptingApplications in src/data/hospitality-application.json. [Release brief](briefs/office-coordinator-internship-2026-12-11.md).
 
 ## December 11: Blog
 
