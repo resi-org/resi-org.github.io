@@ -1,3 +1,9 @@
+## December 11 — blog closing sentence removed and unlisted draft retired; published and live verified (Adam’s request)
+
+Adam asked for the post’s closing sentence “Read more at resi.org” to be removed, and for the unlisted direct-link draft to be dropped. The post’s closing note now ends at “safe-by-design AI.” The draft `blog/drafts/collusion.html`, an independent file on main, now only forwards to the post and keeps any figure fragment; the two static figure images beside it are unchanged.
+
+[Source PR 587](https://github.com/resi-org/resi-org.github.io/pull/587) and [publication PR 588](https://github.com/resi-org/resi-org.github.io/pull/588), merged at `07c00b0`. All 24 tests, Astro check, the build and the publication inventory check passed. [Pages run 48828284169](https://github.com/resi-org/resi-org.github.io/actions/runs/48828284169) succeeded. The live post matches the release and no longer contains the sentence; the old draft address lands on the post at the requested figure; Home, News and Events match the previous production bytes.
+
 ## December 11 — first RESI blog post published and live verified (Adam’s request)
 
 Adam asked for the finished post “Cryptographic defenses against covert AI communication” to be published at `/blog/covert-communication-defense.html` in the site’s style and connected to Home. The post is a normal page, `src/pages/blog/covert-communication-defense.astro`, at `/blog/covert-communication-defense/`. The requested `.html` address is a forwarding file in `public/blog/`, in the same form as the site’s other aliases. One News record, `content/updates/2026-12-11-covert-communication-defense.md`, places it on News, Search and, through the automatic feed, Home. Search also lists the page itself and the sitemap includes it.
