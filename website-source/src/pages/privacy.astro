@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import hospitalityApplication from '../data/hospitality-application.json';
 ---
 
 <Base
@@ -33,7 +34,7 @@ import Base from '../layouts/Base.astro';
       Research links, mailing-list forms, social pages, and online giving take you to other services
       with their own privacy practices. Mailing-list signup is handled through Google Forms and
       online giving through Every.org. The workshop panel question pages embed Google Forms.
-      RESI team members can view submitted questions in a linked Google spreadsheet. The hospitality internship application also uses an embedded Google Form. RESI uses the contact details, availability and experience you submit to review your application. Email links open your email application.
+      RESI team members can view submitted questions in a linked Google spreadsheet. {hospitalityApplication.acceptingApplications && 'The hospitality internship application also uses an embedded Google Form. RESI uses the contact details, availability and experience you submit to review your application. '}Email links open your email application.
     </p>
     <h2>Contact</h2>
     <p>

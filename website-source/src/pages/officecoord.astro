@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
+import application from '../data/hospitality-application.json';
+const applicationLabel = application.acceptingApplications ? 'Application form' : 'Application details';
 ---
 
 <Base
@@ -18,7 +20,7 @@ import Section from '../components/Section.astro';
         <li class="job-level">Thursdays and Fridays, 10 a.m.–3 p.m., with additional hours by agreement</li>
       </ul>
       <div class="job-action">
-        <a class="button" href="/officecoord-apply/">Application form</a>
+        <a class="button" href="/officecoord-apply/">{applicationLabel}</a>
       </div>
     </header>
 
@@ -136,7 +138,7 @@ import Section from '../components/Section.astro';
         statement of interest, and your availability. A separate cover letter is not needed.
       </p>
       <div class="job-action closing-action">
-        <a class="button" href="/officecoord-apply/">Application form</a>
+        <a class="button" href="/officecoord-apply/">{applicationLabel}</a>
       </div>
     </Section>
   </article>

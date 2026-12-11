@@ -14,9 +14,12 @@ embedUrl.searchParams.set('embedded', 'true');
     <h1>Hospitality Operations Internship Application</h1>
   </header>
   <div class="prose">
+    {!application.acceptingApplications && <p>Applications are not open yet.</p>}
     <p><a href="/officecoord/">Read the job description</a></p>
-    <iframe src={embedUrl.href} title="RESI Hospitality Operations Internship application" height="600"></iframe>
-    <p class="form-fallback">Form not loading? <a href={application.responderUrl}>Open in Google Forms</a></p>
+    {application.acceptingApplications && <>
+      <iframe src={embedUrl.href} title="RESI Hospitality Operations Internship application" height="600"></iframe>
+      <p class="form-fallback">Form not loading? <a href={application.responderUrl}>Open in Google Forms</a></p>
+    </>}
   </div>
 </Base>
 
