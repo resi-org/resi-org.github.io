@@ -7,7 +7,7 @@ import ResearchTeamMosaic from '../components/ResearchTeamMosaic.astro';
 import Arrow from '../components/Arrow.astro';
 import { getAnnouncements, fmtDay } from '../lib/announcements';
 import { selectHomepageAnnouncements } from '../lib/event-announcement-policy';
-import { external } from '../lib/external';
+import { external, ownPagePath } from '../lib/external';
 import SectionLinks from './SectionLinks.astro';
 import WorkshopCallout from './WorkshopCallout.astro';
 import HomeWorkshopShortcut from './HomeWorkshopShortcut.astro';
@@ -141,7 +141,9 @@ const founders = people
           if (entry.category === 'Events') {
             return <li class="event-announcement"><WorkshopCallout event={entry} integrated lineup="names" /></li>;
           }
-          const href = entry.kind === 'Press' && entry.url ? entry.url : `/news#${entry.id}`;
+          // Press goes to the publisher and a RESI-hosted post to its own page; other News to its entry.
+          const href = ownPagePath(entry.url)
+            ?? (entry.kind === 'Press' && entry.url ? entry.url : `/news#${entry.id}`);
           return (
             <li class="announcement-item">
               <p class="announcement-meta">

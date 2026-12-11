@@ -1,3 +1,13 @@
+## December 11 — first RESI blog post (Adam’s request)
+
+Adam asked for the finished post “Cryptographic defenses against covert AI communication” to be published at `/blog/covert-communication-defense.html` in the site’s style and connected to Home. The post is a normal page, `src/pages/blog/covert-communication-defense.astro`, at `/blog/covert-communication-defense/`. The requested `.html` address is a forwarding file in `public/blog/`, in the same form as the site’s other aliases. One News record, `content/updates/2026-12-11-covert-communication-defense.md`, places it on News, Search and, through the automatic feed, Home. Search also lists the page itself and the sitemap includes it.
+
+One shared behavior changed: a News record whose `url` is a page of this site now links to that page in the same tab from News, and Home links straight to it rather than to the News entry (`ownPagePath` in `src/lib/external.ts`). Press and all other existing records behave as before.
+
+The page uses the shared Base layout, `page-hero`, `prose`, `entry-source` and `caption` styles. Computed type, widths and spacing were compared with Code of conduct at 1280 px and match. New local treatments are limited to the two interactive figures, the footnotes and the reference list; see DESIGN-AND-EDITORIAL and WORKLIST for Rachel’s review.
+
+Preview checks: all 24 tests, Astro check and build passed. Chromium preview at 1280 and 375 px, light and dark: no horizontal overflow, both figures work, the Figure 1 view switch and Figure 2 animation run, footnote and figure links resolve. Home shows the post first, then Fortune and Anthropic; the September 18 LessWrong item moves off Home and remains on News. A normal rebuild ages the December 9 reading group into the Events archive, so the release build keeps the existing production schedule snapshot (December 9, 5:49 p.m. Eastern) to preserve Events bytes, as in the December 10 and 11 releases. Against production the release differs only in Home, News, Search, the sitemap and the three new files.
+
 ## December 10 — Jad Silbak’s profile published and live verified
 
 Added Jad alphabetically to the Research team with his confirmed bio, the approved portrait crop, and three selected publications. The third, “On the Complexity of Two-Party Differential Privacy,” links to its [STOC 2022 proceedings record](https://doi.org/10.1145/3519935.3519982). Search and the homepage portrait roster derive from the same profile.

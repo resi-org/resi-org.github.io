@@ -6,7 +6,7 @@ Required fields: `title`, `date`, `source` (publisher/platform), `url`, `summary
 
 `summary` is RESI's factual description by default (`summaryFormat: plain`). Use `summaryFormat: quote` only for a verified verbatim excerpt: News adds quotation marks. Naming a source or supplying legacy `outlet` does not imply quotation. Preserve scientific assumptions, limitations and accurate institutional relationships. Name researchers when their role explains the item.
 
-Optional `homepageTitle`/`homepageSummary` shorten the Home listing. Without them, the validated full `title`/`summary` are used. Missing optional Home wording never warrants a promotion hold. News retains its full title, summary and source link. On Home, Press links externally; other News links to its stable `/news#update-<file-slug>` entry. Internal categories are not displayed as public labels.
+Optional `homepageTitle`/`homepageSummary` shorten the Home listing. Without them, the validated full `title`/`summary` are used. Missing optional Home wording never warrants a promotion hold. News retains its full title, summary and source link. On Home, Press links externally; other News links to its stable `/news#update-<file-slug>` entry. A record whose `url` is a page of this site (for example a RESI blog post, written as `https://resi.org/...`) links straight to that page from Home and News, in the same tab (December 11). Internal categories are not displayed as public labels.
 
 ## Automatic Home connection — applies to every contributor
 

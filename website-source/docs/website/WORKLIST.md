@@ -1,3 +1,7 @@
+## December 11 — first blog post published at Adam’s request; review items for Rachel
+
+Adam asked for the post “Cryptographic defenses against covert AI communication” to go live and be connected to Home. Open for Rachel: (1) review the page’s local figure, footnote and reference treatments recorded in DESIGN-AND-EDITORIAL; (2) confirm the new rule that a News record pointing at a RESI-hosted page links straight to it from Home and News; (3) decide whether a blog index or navigation item is wanted before a second post; (4) decide whether to retire the unlisted draft `blog/drafts/collusion.html`. See CHANGELOG for verification.
+
 ## December 9 — Adam’s editorial batch
 
 The approved People, Research, About and Search changes are published and live verified. Both FAQs and the responsive founder updates are included. The existing unrelated collusion draft and seminar Zoom configuration were preserved. See CHANGELOG for verification and revisions.
