@@ -1,6 +1,6 @@
 ---
 import { getAnnouncements, fmtDay } from '../lib/announcements';
-import { external } from '../lib/external';
+import { external, ownPagePath } from '../lib/external';
 import Base from '../layouts/Base.astro';
 import { institute } from '../data/institute';
 import Section from '../components/Section.astro';
@@ -26,7 +26,7 @@ const entries = (await getAnnouncements()).filter((entry) => entry.category === 
             </p>
             <h2>
               {e.url ? (
-                <a href={e.url} {...external(e.url)}>
+                <a href={ownPagePath(e.url) ?? e.url} {...external(ownPagePath(e.url) ?? e.url)}>
                   {e.title}
                 </a>
               ) : (

@@ -1,3 +1,7 @@
+## Blog post page — December 11, for Rachel’s review
+
+Adam requested publication of the first blog post. It reuses the shared interior-page treatment: Base layout, `page-hero` title, `prose` measure and type, `entry-source` for the author and date line, `caption` for figure captions, and the Code of conduct list spacing. Limited local treatments, scoped to that page, are new and have not been reviewed by Rachel: (1) two interactive figures whose panels keep a fixed light palette in both themes, with site fonts; (2) footnotes and the reference list at 11.25 px in the muted color; (3) a thin rule before the closing note. No shared style changed. Treat these as this page’s exception, not a standard for other pages, until Rachel confirms or revises them.
+
 ## December 7: Past events filter
 
 Place “Filter by type” directly below Past events using the shared plus/dots disclosure. Use labeled native checkboxes for any combination of Workshops, Seminars and Reading groups. Start with the full archive and show the number of selected types on the disclosure label once filtering is active. Clear filters restores all entries. Preserve date order, event disclosures and direct links. Keep the control scoped to Past events.
