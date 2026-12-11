@@ -1,3 +1,7 @@
+## December 11 — hospitality job draft design
+
+The internship listing inherits the AI Safety Researcher job layout. The application page uses the full-width, borderless 600px-high iframe and fallback link used on /ask-resilience/, with the shared page H1 and a link back to the listing. At 1280px and 390px the form and reference iframe widths matched (600px and 363px), and both listings shared the same body type, heading type, button padding and height.
+
 ## Blog post page — December 11, for Rachel’s review
 
 Adam requested publication of the first blog post. It reuses the shared interior-page treatment: Base layout, `page-hero` title, `prose` measure and type, `entry-source` for the author and date line, `caption` for figure captions, and the Code of conduct list spacing. Limited local treatments, scoped to that page, are new and have not been reviewed by Rachel: (1) two interactive figures whose panels keep a fixed light palette in both themes, with site fonts; (2) footnotes and the reference list at 11.25 px in the muted color; (3) a thin rule before the closing note. No shared style changed. Treat these as this page’s exception, not a standard for other pages, until Rachel confirms or revises them.

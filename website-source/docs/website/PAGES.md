@@ -1,3 +1,7 @@
+## December 11 — new unlisted internship routes (in preparation)
+
+`/officecoord/` contains the internship description and links to `/officecoord-apply/`, which embeds the application through Google’s responder URL. Both pages use noindex and stay outside People, Search and the sitemap. [Internship brief](briefs/office-coordinator-internship-2026-12-11.md).
+
 ## December 11: Blog
 
 `/blog/` lists RESI’s blog posts, source `src/pages/blog/index.astro`. `/blog/rss.xml` is the RSS feed, source `src/pages/blog/rss.xml.ts`; the shared Base layout points every page’s head at it. Both read `src/data/blog.ts`, which holds each post’s title, date, authors, description, summary and share image. To add a post, add its record there and create its page at `src/pages/blog/<slug>.astro`, reading its metadata with `blogPost('<slug>')`; `tests/blog.test.mjs` fails when records and pages disagree. Also add the post to `public/sitemap.xml`, give it a manual Search entry in `src/pages/search.astro`, and add a News record if it should appear on News and Home. Blog is a header menu item after News, in `src/components/Header.astro` (Adam’s request, December 11). Visitors also reach the index from a post’s “← Blog” link and from Search.

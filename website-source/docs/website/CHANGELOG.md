@@ -1,3 +1,8 @@
+## December 11, 2026 — hospitality internship review draft prepared
+
+Built the Office Coordinator listing and embedded Rachel’s Google Form on a separate unlisted route. The form was created directly in the RESI Admin browser and all twelve questions were verified in Google’s preview. The built pages passed Astro checks and matched the reference layouts at desktop and mobile widths. Google responder activation and a live release are pending. [Internship brief](briefs/office-coordinator-internship-2026-12-11.md).
+The revised opening, Qualifications heading and BU approval wording are verified in the local preview. The formal Office Coordinator title and learning progression are retained. The opening now uses the researcher listing’s facts-then-button layout. At 1280px and 390px its 24px gap and 33px button height matched the live reference. The work environment section again uses Emily’s original description of the institute, the interdisciplinary working groups in Kendall Square, the 20–50 weekly visitors and the purpose of hospitality. The duties summary was removed after comparison with her photographed description. Weekly supervision and progression are covered in the learning section. The formal coordinator title appears once in the role description.
+
 ## December 11 — Blog added to the header menu; published and live verified (Adam’s request)
 
 After the blog index went live, Adam asked for Blog in the top menu. It is the sixth item, after News and before Support RESI, in both the desktop menu and the collapsed menu (`src/components/Header.astro`). The item is marked current on `/blog/`. No other header code changed.

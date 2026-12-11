@@ -1,0 +1,197 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import application from '../data/hospitality-application.json';
+const applicationLabel = application.acceptingApplications ? 'Application form' : 'Application details';
+---
+
+<Base
+  title="Hospitality Operations Graduate Internship"
+  description="Paid graduate hospitality internship at RESI in Kendall Square, Cambridge. On-site, 10–25 hours per week, $25 per hour."
+  noindex
+>
+  <article class="job-page">
+    <header class="page-hero">
+      <p class="job-back meta"><a href="/people#work-at-resi"><span aria-hidden="true">← </span>Work at RESI</a></p>
+      <h1>Hospitality Operations Graduate Internship</h1>
+      <ul class="job-facts" aria-label="Position details">
+        <li>Kendall Square, Cambridge, MA · On-site</li>
+        <li>2–3 openings · $25 per hour · 10–25 hours per week</li>
+        <li class="job-level">Thursdays and Fridays, 10 a.m.–3 p.m., with additional hours by agreement</li>
+      </ul>
+      <div class="job-action">
+        <a class="button" href="/officecoord-apply/">{applicationLabel}</a>
+      </div>
+    </header>
+
+    <Section divider id="environment">
+      <h2>Our work environment</h2>
+      <p>
+        The Institute for Responsible Superintelligence (RESI) is a non-profit research institute
+        dedicated to the urgent task of building the scientific foundations necessary to ensure
+        that superintelligence is safe by design.
+      </p>
+      <p>
+        RESI brings together core researchers, academics, and practitioners through interdisciplinary
+        working groups focused on specific research questions. Our work is in person in Kendall
+        Square, Cambridge—a known technology and innovation hub. We regularly manage, host, and
+        support 20–50 academics, students, and guests in our offices per week. A core function of
+        our work environment is hospitality and support so that research and the pursuit of new
+        knowledge flourish.
+      </p>
+    </Section>
+
+    <Section divider id="role">
+      <h2>The internship role</h2>
+      <p>
+        The formal position title for this internship is Office Coordinator, Hospitality Operations.
+        The role is similar to a hospitality position at a private club or hotel, combining food service,
+        visitor management, runner duties, and event coordination. Interns participate in functions
+        specific to the operation of a hospitality-focused environment.
+      </p>
+      <p>
+        All work is performed on-site in Kendall Square. The schedule is 10–25 hours per week,
+        including Thursdays and Fridays, 10 a.m.–3 p.m. Additional hours are scheduled by agreement.
+        Compensation is $25 per hour.
+      </p>
+      <p>
+        This is primarily a seasonal position, with most hours available during the academic year.
+        A reduced schedule may be available during December, January, and summer, as supports your
+        academic or professional development.
+      </p>
+    </Section>
+
+    <Section divider id="responsibilities">
+      <h2>Scope of responsibilities</h2>
+      <ul class="job-list">
+        <li><strong>Daily support.</strong> Opening and closing activities, supply inventory and ordering,
+          replenishing hospitality areas, and keeping spaces ready for use.</li>
+        <li><strong>Food service.</strong> Coordinate lunch orders, dietary requirements, delivery, setup,
+          and service. Track participation, forecast upcoming needs, and follow food safety and
+          sanitation procedures.</li>
+        <li><strong>Meetings and events.</strong> Prepare seminar and conference rooms and coordinate
+          hospitality for recurring research working groups, seminars, workshops, conferences,
+          annual events, holiday events, and team gatherings.</li>
+        <li><strong>Visitor management.</strong> Welcome local and out-of-town guests, follow building
+          and office security protocols, and escort guests to the offices. Coordinate visitor
+          support and maintain practical visitor guides.</li>
+        <li><strong>Hospitality expense administration.</strong> Collect and classify receipts and spending
+          records, review reimbursement documentation, and flag discrepancies for resolution.</li>
+      </ul>
+    </Section>
+
+    <Section divider id="learning">
+      <h2>Learning and increasing responsibility</h2>
+      <p>The internship includes learning the operation and taking on increasing responsibility:</p>
+      <ul class="job-list">
+        <li><strong>Learn the operation.</strong> Understand service routines, dietary needs, visitor and
+          security protocols, event logistics, and spending records.</li>
+        <li><strong>Coordinate independently.</strong> Anticipate needs, coordinate providers, and take
+          increasing ownership of daily service, visitor hosting, and smaller events.</li>
+        <li><strong>Adapt and improve.</strong> Identify when staff growth, meeting schedules, or changing
+          hospitality needs require a new system. Compare options, recommend improvements, and help
+          implement an approved transition.</li>
+      </ul>
+      <p>
+        Progression will reflect your experience and demonstrated readiness. Supervision, regular
+        feedback, and weekly check-ins will be provided by the Ops/Admin team.
+      </p>
+    </Section>
+
+    <Section divider id="qualifications">
+      <h2>Qualifications</h2>
+      <ul class="job-list">
+        <li>Priority is given to candidates currently enrolled in a graduate program in hospitality
+          or a related field.</li>
+        <li>Priority is given to candidates with previous professional experience in a restaurant or hotel.</li>
+        <li>Strong organization, communication, practical judgment, and dependable follow-through.</li>
+        <li>Comfort using spreadsheets and shared planning tools.</li>
+        <li>Discretion in handling visitor, dietary, and financial information.</li>
+        <li>Current food safety certification or willingness to obtain certification may be required.</li>
+        <li>Familiarity with and interest in AI safety are helpful, but not required.</li>
+      </ul>
+    </Section>
+
+    <Section divider id="perks">
+      <h2>Perks</h2>
+      <p>
+        Lunch is provided on all working days. Enjoy business casual attire and a working environment
+        more academic than corporate, access to a bike room, and a 20th-floor office in Kendall Square.
+        This part-time position does not include employer-sponsored benefits. Legally required leave
+        and protections still apply.
+      </p>
+    </Section>
+
+    <Section divider id="academic-coordination">
+      <h2>Academic coordination</h2>
+      <p>
+        This internship was designed with the graduate work-experience requirement at Boston
+        University’s School of Hospitality Administration in mind. BU students who plan to count
+        the internship toward that requirement must obtain approval from the school before starting.
+      </p>
+    </Section>
+
+    <Section divider id="apply">
+      <h2>How to apply</h2>
+      <p>
+        Complete the online application, including a résumé or relevant work history, a brief
+        statement of interest, and your availability. A separate cover letter is not needed.
+      </p>
+      <div class="job-action closing-action">
+        <a class="button" href="/officecoord-apply/">{applicationLabel}</a>
+      </div>
+    </Section>
+  </article>
+</Base>
+
+<style>
+  @media screen {
+    .job-page {
+      max-width: var(--content-width);
+      margin-inline: auto;
+    }
+  }
+  .job-back {
+    margin-bottom: 18px;
+  }
+  .job-facts {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 24px;
+    color: var(--muted);
+  }
+  .job-facts li + li {
+    margin-top: 3px;
+  }
+  .job-facts li + li.job-level {
+    margin-top: 12px;
+  }
+  .job-action {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+  }
+  .job-action .review-note {
+    margin: 0;
+  }
+  .job-list {
+    padding-left: 1.25em;
+    margin-bottom: 0;
+  }
+  .closing-action {
+    margin-top: 24px;
+  }
+  .job-contact {
+    margin-top: 28px;
+  }
+  .job-contact a {
+    color: inherit;
+  }
+  @media (max-width: 600px) {
+    .job-action {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+</style>

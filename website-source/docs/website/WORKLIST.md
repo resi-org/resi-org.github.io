@@ -1,3 +1,7 @@
+## H7 — December 11 hospitality internship, unlisted draft in progress
+
+The listing and application are prepared for direct-link review. All twelve questions were verified in Google Forms. The RESI embed is configured. Google responder activation awaits approval. Rachel will check with Emily about graduate enrollment and work experience preferences, food safety certification timing, and the expected internship term and seasonal hours. No People, Search or sitemap listing. [Internship brief](briefs/office-coordinator-internship-2026-12-11.md).
+
 ## December 11 — first blog post published at Adam’s request; review items for Rachel
 
 Adam asked for the post “Cryptographic defenses against covert AI communication” to go live and be connected to Home. Open for Rachel: (1) review the page’s local figure, footnote and reference treatments recorded in DESIGN-AND-EDITORIAL; (2) confirm the new rule that a News record pointing at a RESI-hosted page links straight to it from Home and News; (3) Adam has since requested a blog index and RSS feed, live at `/blog/` and `/blog/rss.xml`; Adam then asked for Blog in the header menu, also live; still open for Rachel is the index’s intro sentence (see DESIGN-AND-EDITORIAL); Adam has since retired the unlisted draft `blog/drafts/collusion.html`; it forwards to the post. See CHANGELOG for verification.

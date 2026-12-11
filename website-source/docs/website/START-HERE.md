@@ -1,3 +1,7 @@
+## December 11 — unlisted hospitality internship draft
+
+The unlisted Office Coordinator listing and separate Google Forms application embed are in draft PR586. Rachel’s existing Google Form was completed in the RESI Admin account. See [Internship brief](briefs/office-coordinator-internship-2026-12-11.md).
+
 ## December 6 — Master NEWS Fortune release live
 
 The approved Fortune commentary is live on [News](https://resi.org/news/#update-2026-12-04-fortune-cryptography) and [Home Announcements](https://resi.org/#announcements), including Rachel’s revised closing sentence about protecting sensitive data during computation. SourcePR518/`0552ef3`; generated publicationPR520/`f1f0533`; Pages47719212944 succeeded. Live Home/News/Search/Events matched the reviewed build; desktop/390px, feed order, archive and Search navigation verified. Only Home/News/SearchHTML changed; concurrent Events release preserved. Detailed evidence in CHANGELOG/WORKLIST. Earlier preview-only status is superseded for this approved scope; the original dirty checkout/other previews remain untouched.

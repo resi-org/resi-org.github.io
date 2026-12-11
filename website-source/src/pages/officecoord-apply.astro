@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import application from '../data/hospitality-application.json';
+const embedUrl = new URL(application.responderUrl);
+embedUrl.searchParams.set('embedded', 'true');
+---
+
+<Base
+  title="Hospitality Operations Internship Application"
+  description="Application for the Office Coordinator, Hospitality Operations graduate internship at RESI."
+  noindex
+>
+  <header class="page-hero">
+    <h1>Hospitality Operations Internship Application</h1>
+  </header>
+  <div class="prose">
+    {!application.acceptingApplications && <p>Applications are not open yet.</p>}
+    <p><a href="/officecoord/">Read the job description</a></p>
+    {application.acceptingApplications && <>
+      <iframe src={embedUrl.href} title="RESI Hospitality Operations Internship application" height="600"></iframe>
+      <p class="form-fallback">Form not loading? <a href={application.responderUrl}>Open in Google Forms</a></p>
+    </>}
+  </div>
+</Base>
+
+<style>
+  iframe { display: block; width: 100%; border: 0; }
+  .form-fallback { text-align: center; }
+</style>
