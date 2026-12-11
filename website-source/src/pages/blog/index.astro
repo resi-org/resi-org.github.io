@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import Section from '../../components/Section.astro';
+import { fmtDay } from '../../lib/announcements';
+import {
+  blogDescription,
+  blogFeedPath,
+  blogPostDate,
+  blogPostPath,
+  sortedBlogPosts,
+} from '../../data/blog';
+
+// Blog index. Posts use the News entry treatment: date, title, authors, summary.
+const posts = sortedBlogPosts();
+---
+
+<Base title="Blog" description={blogDescription}>
+  <header class="page-hero">
+    <h1>Blog</h1>
+    <p class="intro">
+      {blogDescription} <a href={blogFeedPath}>RSS feed</a>
+    </p>
+  </header>
+
+  <Section id="posts">
+    <ul class="announcement-list">
+      {posts.map((post) => (
+        <li class="announcement-item" id={post.slug}>
+          <p class="announcement-meta">
+            <time datetime={post.date}>{fmtDay(blogPostDate(post))}</time>
+          </p>
+          <h2>
+            <a href={blogPostPath(post)}>{post.title}</a>
+          </h2>
+          <p class="entry-source">By {post.byline}</p>
+          <p class="announcement-summary">{post.summary}</p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+</Base>
