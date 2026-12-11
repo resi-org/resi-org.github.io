@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>RESI Blog</title>
+    <link>https://resi.org/blog/</link>
+    <description>Posts by RESI researchers and collaborators on the scientific foundations of safe by design AI.</description>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 11 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <atom:link href="https://resi.org/blog/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Cryptographic defenses against covert AI communication</title>
+      <link>https://resi.org/blog/covert-communication-defense/</link>
+      <guid isPermaLink="true">https://resi.org/blog/covert-communication-defense/</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+      <dc:creator>Miranda Christ, Shafi Goldwasser, Adam Tauman Kalai, Yael Tauman Kalai, Vinod Vaikuntanathan, Or Zamir, Elette Boyle</dc:creator>
+      <description>Three results on covert communication between AI agents. Monitoring alone cannot detect it, but routing messages through a connector that checks cryptographic certificates prevents providers from adding hidden channels. Collusion trained into the models themselves remains open.</description>
+    </item>
+  </channel>
+</rss>
