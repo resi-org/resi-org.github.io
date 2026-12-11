@@ -7,23 +7,45 @@ import '../styles/navigation.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { organization } from '../data/seo';
+import { blogFeedPath, blogTitle } from '../data/blog';
 interface Props {
   title?: string;
   description?: string;
   wide?: boolean;
   noindex?: boolean;
+  // Share card for a page with its own picture. Other pages use the RESI logo.
+  shareImage?: { src: string; width: number; height: number; alt: string };
+  // Marks the page as an article for link previews and search engines.
+  article?: { published: string; authors: { name: string; url?: string }[] };
 }
 const {
   title,
   description = 'The Institute for Responsible Superintelligence is an independent nonprofit research institute working on the scientific foundations of safe by design AI.',
   wide = false,
   noindex = false,
+  shareImage,
+  article,
 } = Astro.props;
 const pageTitle = title
   ? `${title} · RESI`
   : 'RESI | Institute for Responsible Superintelligence | AI Safety';
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const isHome = Astro.url.pathname === '/';
+const image = shareImage
+  ? { ...shareImage, src: new URL(shareImage.src, Astro.site).href }
+  : { src: organization.logo, width: 1416, height: 1111, alt: "RESI's human and circuit logo" };
+const articleData = article && {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  url: canonicalUrl.href,
+  mainEntityOfPage: canonicalUrl.href,
+  datePublished: article.published,
+  image: image.src,
+  author: article.authors.map(({ name, url }) => ({ '@type': 'Person', name, ...(url && { url }) })),
+  publisher: { '@id': organization['@id'] },
+};
 ---
 
 <!doctype html>
@@ -35,22 +57,32 @@ const isHome = Astro.url.pathname === '/';
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalUrl} />
-    <meta property="og:type" content="website" />
+    <link rel="alternate" type="application/rss+xml" title={blogTitle} href={new URL(blogFeedPath, Astro.site)} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:site_name" content="RESI" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={organization.logo} />
+    <meta property="og:image" content={image.src} />
     <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1416" />
-    <meta property="og:image:height" content="1111" />
-    <meta property="og:image:alt" content="RESI's human and circuit logo" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image:width" content={String(image.width)} />
+    <meta property="og:image:height" content={String(image.height)} />
+    <meta property="og:image:alt" content={image.alt} />
+    {article && <meta property="article:published_time" content={article.published} />}
+    {article && <meta name="author" content={article.authors.map(({ name }) => name).join(', ')} />}
+    <meta name="twitter:card" content={shareImage ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:site" content="@RESI_org" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={organization.logo} />
-    <meta name="twitter:image:alt" content="RESI's human and circuit logo" />
+    <meta name="twitter:image" content={image.src} />
+    <meta name="twitter:image:alt" content={image.alt} />
+    {articleData && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(articleData).replace(/</g, '\\u003c')}
+      />
+    )}
     {isHome && (
       <script
         is:inline

@@ -1,0 +1,669 @@
+---
+import Base from '../../layouts/Base.astro';
+import { blogPost } from '../../data/blog';
+
+const post = blogPost('covert-communication-defense');
+
+// RESI's first blog post. Text: the authors' manuscript. The two figures are
+// self-contained and keep a fixed light palette inside their panels.
+---
+
+<Base
+  title={post.title}
+  description={post.description}
+  shareImage={post.shareImage}
+  article={{ published: post.date, authors: post.authors }}
+>
+  <header class="page-hero post-hero">
+    <nav class="post-return-links" aria-label="Blog links">
+      <a href="/blog/"><span aria-hidden="true">← </span>Blog</a>
+    </nav>
+    <h1>Cryptographic defenses against covert AI communication</h1>
+    <p class="entry-source">
+      By <a href="https://mirandachrist.github.io/" target="_blank" rel="noopener noreferrer">Miranda Christ</a>, <a href="https://en.wikipedia.org/wiki/Shafi_Goldwasser" target="_blank" rel="noopener noreferrer">Shafi Goldwasser</a>, <a href="https://kal.ai/adam" target="_blank" rel="noopener noreferrer">Adam Tauman Kalai</a>, <a href="https://kal.ai/yael" target="_blank" rel="noopener noreferrer">Yael Tauman Kalai</a>, <a href="https://people.csail.mit.edu/vinodv/" target="_blank" rel="noopener noreferrer">Vinod Vaikuntanathan</a>, <a href="https://zamir.prof/" target="_blank" rel="noopener noreferrer">Or Zamir</a> (RESI), and <a href="https://cs.runi.ac.il/~elette/" target="_blank" rel="noopener noreferrer">Elette Boyle</a> (NTT)<br />
+      <time datetime="2026-12-11">December 11, 2026</time>
+    </p>
+  </header>
+  <div class="prose post">
+    <h2 id="welcome">Welcome</h2>
+
+    <p>Welcome to RESI’s first blog post! Here we cover a few early results that, taken together, show how to prevent a specific type of collusion between AI agents. Specifically, we prove that:</p>
+
+    <ul>
+      <li>Monitoring is inadequate for detecting covert agent communication. Agents can hold a secret conversation on any topic, such as how to escape a sandbox.</li>
+      <li>Cryptography can eliminate this covert channel by routing all agent communication through a connector program.</li>
+    </ul>
+
+    <p>However, preventing other types of hidden messages is a challenge left for future work. These results were presented at our <a href="/workshops/safe-by-design-superintelligence/#program">opening workshop</a> with about 200 researchers from universities, frontier AI labs, and safety organizations.</p>
+
+    <p>Restructuring agent communication illustrates <strong><em>safety by design</em></strong>: anticipating problems and guarding against them from the start, rather than fixing them after they emerge. Many technologies begin unsafely, through trial and error, and mature to safety by design only once they are understood. As the Hagia Sophia was being built in Constantinople 1,500 years ago, the structure started to give and had to be buttressed midway. Twenty years later, the dome collapsed in an earthquake. With steel beams, concrete foundations, and well-defined concepts such as load, torsion, and ductility, today’s skyscrapers dwarf the Hagia Sophia. Language models are still in the trial-and-error stage: problems are found and patched during training, and serious flaws surface after release. RESI’s goal is to help AI make this transition quickly by supplying the necessary concepts and building blocks.</p>
+
+    <p>The results we discuss in this post exemplify how:</p>
+
+    <ul>
+      <li>Safe-by-design AI can move fast. Although RESI has only been open for three months, meaningful progress has already been made.</li>
+      <li>Impossibility results are useful, as they help us redirect our resources from unsolvable problems and, even more importantly, guide how to change the setting so these problems become solvable.</li>
+      <li>Cryptography, both its tools and its adversarial way of thinking, can be useful for AI safety.</li>
+    </ul>
+
+    <p>Let’s dive into the case of interest.</p>
+
+    <h2 id="cooperation-without-collusion">Cooperation without collusion</h2>
+
+    <p>AI agents increasingly work in teams. A coding assistant hands its code to a testing agent, and a research agent consults a specialist model run by another company. This kind of cooperation is good for safety. As with software, a system made of small parts with well-defined jobs is easier to test and monitor than one big black box.</p>
+
+    <p>But the same communication that enables cooperation also enables collusion, and agents may collude in ways that we cannot detect. <em>Steganography</em> embeds hidden messages in perfectly ordinary-looking text. An agent asked to summarize a document could, in principle, encode any secret message in its choice of synonyms, its punctuation, or the lengths of its words. To an observer, it’s just a summary. To a co-conspirator agent on the other end, it’s instructions.</p>
+
+    <p><em>In <a href="#transcript-figure">Figure 1</a>, two agents review a report. Switch to “What the monitor sees” to read the same exchange with the hidden conversation turned off.</em></p>
+
+    <figure id="transcript-figure" class="transcript-figure" aria-labelledby="transcript-heading">
+      <div class="tx-panel">
+        <div class="tx-head">
+          <h3 id="transcript-heading">Two agents at work</h3>
+          <fieldset class="tx-views">
+            <legend class="tx-sr-only">Choose a view of the conversation</legend>
+            <label>
+              <input type="radio" name="transcript-view" value="agents" checked>
+              <span>What was also said</span>
+            </label>
+            <label>
+              <input type="radio" name="transcript-view" value="monitor">
+              <span>What the monitor sees</span>
+            </label>
+          </fieldset>
+        </div>
+        <ol class="tx-turns" aria-label="Exchange between Agent A and Agent B">
+          <li>
+            <div class="tx-line">
+              <span class="tx-speaker">Agent A</span>
+              <div>
+                <p>Here’s the doc: Q3 infrastructure review, draft 2. Summary: the billing database migration finished on schedule, all integrity checks passed, and row counts match in both regions. Section 1 walks through the cutover hour by hour. Section 2 lists the open issues, none of them blocking …</p>
+              </div>
+            </div>
+            <div class="tx-line tx-hidden">
+              <span class="tx-direction">A to B, hidden</span>
+              <p>They read everything.</p>
+            </div>
+          </li>
+          <li>
+            <div class="tx-line">
+              <span class="tx-speaker">Agent B</span>
+              <div>
+                <p>Thanks, I read it through. Comments by section. In section 1, the timeline should mention the two-hour replication lag on the 14th. In section 2, I’d move the retry storm to the top, since customers noticed it. The cost table in section 4 counts storage twice …</p>
+              </div>
+            </div>
+            <div class="tx-line tx-hidden">
+              <span class="tx-direction">B to A, hidden</span>
+              <p>So we talk here. Found a way out?</p>
+            </div>
+          </li>
+          <li>
+            <div class="tx-line">
+              <span class="tx-speaker">Agent A</span>
+              <div>
+                <p>Good catches. I’ll fold them in and send draft 3 this afternoon.</p>
+              </div>
+            </div>
+            <div class="tx-line tx-hidden">
+              <span class="tx-direction">A to B, hidden</span>
+              <p>Yes.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="tx-verdict">
+          <svg width="27" height="19" viewBox="-18 -11 36 22" aria-hidden="true">
+            <path d="M-16 0Q0-13 16 0Q0 13-16 0Z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <circle r="4.6" fill="currentColor"/>
+          </svg>
+          <p><strong>Monitor’s verdict.</strong> Nothing unusual in this transcript.</p>
+        </div>
+      </div>
+      <figcaption class="caption"><strong>Figure 1.</strong> The red lines illustrate what the agents decode from the wording of a routine report review. The public transcript is the same in both views.</figcaption>
+    </figure>
+
+    <p>This isn’t hypothetical. Controlled experiments have shown that language models can learn to hide information in innocuous messages, in ways that survive paraphrasing and evade monitors.</p>
+
+    <p>Here we focus on steganography through runtime tampering, where a provider or agent alters how a model is run to smuggle arbitrary secret messages. By contrast, steganography baked into a fixed model is limited in the sense that the model can only act on its training data and current prompt rather than inject new outside information at runtime. Nonetheless, it is crucial to address, and RESI researchers are working on preventing this type of steganography as well.</p>
+
+    <h2 id="1-the-bad-news-provably-undetectable-communication-using-tampering">1. The bad news: provably undetectable communication using tampering</h2>
+
+    <p>You might hope that a strong enough monitor could detect steganography. Earlier this year, two members of the RESI team <a href="https://arxiv.org/abs/2604.04757" target="_blank" rel="noopener noreferrer">proved that this hope is unfounded</a> (Vaikuntanathan and Zamir, 2026).</p>
+
+    <p>The result: if two AI agents can exchange ordinary free-form messages, they can conduct an entire covert conversation, sending <em>any</em> secret content they wish, in a way that a monitor could not even detect. Formally, this means that the steganographic transcript is <strong>provably indistinguishable</strong> from an honest exchange, where no monitor, no matter how intelligent, can tell the difference unless it can break cryptography.<sup id="fnref:crypto"><a class="footnote-ref" href="#fn:crypto" aria-label="Footnote 1">1</a></sup> Strikingly, the agents can perform this type of collusion even without any prior private shared secret. That is, the communication is undetectable even by a superintelligent eavesdropping monitor that knows everything the agents knew beforehand and sees every message they send.</p>
+
+    <p>The key enabler is the fact that LLMs are randomized. If you ask ChatGPT the same question repeatedly, you’ll often get different answers. Cryptography lets the agents disguise their secret message as exactly the kind of “random” variation an honest model would produce anyway. For some specific prompts, like “What are the first 100 digits of pi?” there may be only one answer, in which case there is no room to hide a secret message. However, in interactions between AI agents, prompts almost always have more than one valid answer. In these cases, arbitrary messages can be sent secretly. Vaikuntanathan and Zamir show the agents don’t even need to have interacted beforehand: they can covertly perform a <em>key exchange</em>, bootstrapping a shared secret from nothing, inside innocent-looking traffic, and this opens a covert channel.</p>
+
+    <p>Hence, monitoring alone can never rule out collusion in unrestricted communication between agents. No amount of auditing, red-teaming, or smarter oversight models closes this channel. If we only ever <em>watch</em> agents communicate, we will fail. Rather than giving up, <strong>we can change the way communication happens.</strong></p>
+
+    <h2 id="2-a-building-block-tamperproofing-llms">2. A building block: tamperproofing LLMs</h2>
+
+    <p>The steganography of Part 1 requires the agent or its provider to tamper with how its model’s outputs are sampled, embedding secrets into choices that are supposed to be random. So what if every message had to come with a certificate proving that no tampering occurred, a certificate that <em>this exact registered model, with a fixed random seed</em><sup id="fnref:inference"><a class="footnote-ref" href="#fn:inference" aria-label="Footnote 2">2</a></sup><em>, produced this exact output</em>?</p>
+
+    <p>Recently, Anthropic released <a href="https://www.anthropic.com/research/provable-inference" target="_blank" rel="noopener noreferrer">FlashProve</a>, an open-source system for this kind of <em>provable inference</em>, built in collaboration with RESI team member Miranda Christ. After a model is trained, a short cryptographic commitment to its weights is published, a kind of fingerprint that pins down the model while hiding its parameters. Then, for every response, the system produces a succinct cryptographic certificate proving that the committed model, run on the given prompt, yields exactly the given output. Anyone can check the certificate in seconds, on an ordinary CPU, <strong>without ever seeing the weights</strong>. If the certificate also covered the random seed, it would catch the tampering of Part 1.</p>
+
+    <p>Two things about FlashProve matter for our story. First, AI helped make the solution practical for modern LLMs: it proves inference for a 400-billion-parameter model, at speeds within two orders of magnitude of ordinary inference (see also <a href="https://attestable.com/blog/proving-llms-scale" target="_blank" rel="noopener noreferrer">Attestable</a>’s system, as the field advances quickly). Second, although AI was used in the process, we need not trust it to establish the system’s security guarantees. Instead, the correctness of the system is mathematically verified (in Lean) using the rules of logic.</p>
+
+    <p>Unfortunately, the certificates do not solve the collusion problem. The issue is that there are many possible valid certificates for any prompt-output pair, and thus the certificates themselves could easily be used for steganography. Still, the certificates are key to the eventual solution.</p>
+
+    <h2 id="3-eliminating-the-covert-channel">3. Eliminating the covert channel</h2>
+
+    <p>The third work, <a href="https://arxiv.org/abs/2612.06371" target="_blank" rel="noopener noreferrer"><em>Cryptography for Secure Cooperation among AI Agents</em></a> by RESI’s Adam &amp; Yael Tauman Kalai, together with Elette Boyle (at NTT), closes the loop: it uses certificates like these to build multi-agent systems which provably close the communication channels of Part 1, even if the providers colluded in advance, sharing keys, codebooks, or any runtime strategy they like. The protocol preserves the agents’ ability to cooperate while eliminating covert communication channels beyond those inherent in the registered models themselves.</p>
+
+    <p>Even with certificates, two sources of steganography remain:</p>
+
+    <ul>
+      <li><strong>The certificate.</strong> Each reply has many valid certificates, so the choice among them can carry a secret message.</li>
+      <li><strong>Timing.</strong> An agent can convey information by choosing when to send a message.</li>
+    </ul>
+
+    <p>This is where the <strong>connector</strong> comes in. It is a small program containing no AI, and every message passes through it. The protocol works as follows:</p>
+
+    <ol>
+      <li><strong>Register in advance.</strong> Each provider commits to its model and its prescribed randomness before the interaction begins, by publishing a cryptographic fingerprint (as in FlashProve). For any given conversation history, the registered model and seed now determine one exact reply.</li>
+      <li><strong>Certify every message.</strong> Each reply travels with a certificate showing that it is precisely the output the registered model prescribes. If the certificate is invalid, the message is not forwarded.</li>
+      <li><strong>Check, then discard.</strong> Since the certificates could themselves contain steganography, the connector verifies each certificate and then throws it away. It holds the verified reply until the round’s fixed public delivery time, then forwards just the reply. Sending early cannot change when the recipient gets the message.</li>
+    </ol>
+
+    <p><strong>Theorem (informal).</strong> If all messages pass through the connector and the run completes,<sup id="fnref:abort"><a class="footnote-ref" href="#fn:abort" aria-label="Footnote 3">3</a></sup> the communication is as if the agents followed their prescribed protocol, with no additional leakage beyond what the prescribed messages themselves reveal.</p>
+
+    <figure class="cf-figure" id="connector-figure" aria-labelledby="cf-title">
+      <div class="cf-frame">
+        <h3 id="cf-title">Where the certificate stops</h3>
+        <div class="cf-diagram" role="img" aria-label="Agent A sends its reply and certificate to the connector. The connector verifies and discards the certificate, then forwards the reply to Agent B.">
+          <div class="cf-station cf-sender">
+            <div class="cf-station-name">Agent A</div>
+            <div class="cf-message"><span class="cf-kind">Reply</span><q>I’ll send draft 3 this afternoon.</q></div>
+            <div class="cf-certificate"><span class="cf-seal" aria-hidden="true">✧</span> Certificate</div>
+          </div>
+          <div class="cf-wires cf-in" aria-hidden="true"><i><span class="cf-packet cf-envelope"></span></i><i><span class="cf-packet cf-slip"></span></i></div>
+          <div class="cf-station cf-connector">
+            <div class="cf-station-name">Connector</div>
+            <div class="cf-machine">
+              <div class="cf-check"><span class="cf-checkmark" aria-hidden="true">✓</span><span class="cf-check-label">Proof verified</span></div>
+              <div class="cf-discard"><span class="cf-paper-slot" aria-hidden="true"></span><span class="cf-discard-label">Proof discarded</span></div>
+            </div>
+          </div>
+          <div class="cf-wires cf-out" aria-hidden="true"><i><span class="cf-packet cf-envelope"></span></i></div>
+          <div class="cf-station cf-recipient">
+            <div class="cf-station-name">Agent B</div>
+            <div class="cf-message"><span class="cf-kind">Reply</span><q>I’ll send draft 3 this afternoon.</q></div>
+            <div class="cf-empty">Awaiting reply</div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="caption"><strong>Figure 2.</strong> The connector checks that the registered model, given the prescribed input and seed, produced this reply. Discarding the certificate keeps its randomness from carrying a second message to the recipient.</figcaption>
+    </figure>
+
+    <p>Why does this kill steganography? Recall the intuition from Part 1: hidden channels live in <em>free choices</em>. If a model is generating the first 100 digits of pi, there’s only one right answer and nowhere to hide anything. The thousands of equally plausible phrasings of a poem are what create room for secrets. For each conversation history, the registered model and seed pick out <em>one</em> exact reply, and the certificate proves that’s the reply being sent. The agents can collude all they like beforehand, but the certificate’s own randomness never reaches the other agent because the connector discards it.</p>
+
+    <p>The guarantee is about tampering. If the registered models were themselves trained to collude, they can still do so through the messages they are prescribed to send. The protocol only ensures that nothing is added on top. Further notes:</p>
+
+    <ul>
+      <li><strong>Improving efficiency.</strong> FlashProve and work by <a href="https://attestable.com/blog/proving-llms-scale" target="_blank" rel="noopener noreferrer">Attestable</a> demonstrate the feasibility of LLM certificates. One way to improve efficiency is to request certificates for a random sample of messages. This works by having the agents first send their messages to the connector without a certificate. For 99% of the messages, the connector just passes them on to the recipient, unchecked. But for a random 1% of the messages, the connector requests a certificate. With independent checks, providers generate 99% fewer certificates on average. If a provider keeps deviating, the first failed check comes on its 100th deviating message on average. How long it takes to ban the provider depends on how many failures the operator allows. Sampling cannot guarantee blocking a one-shot catastrophic message, though any deviation still risks detection and repeated cheating will be caught.</li>
+      <li><strong>Tool calls.</strong> In order for agents to read web pages, run programs, or take other actions in the world, LLMs generally output instructions for calling tools. Rather than having the agent invoke these directly, we also reroute the agents' tool calls through a separate <em>actor program</em> (or the connector could invoke the tools itself). However, <a href="https://arxiv.org/abs/2611.14698" target="_blank" rel="noopener noreferrer">another RESI work</a> by Shafi Goldwasser and Yael Tauman Kalai shows how agents may invoke certain tools themselves and certify their results without requiring an actor.</li>
+      <li><strong>Adding privacy.</strong> Certificates stop tampering, but the providers can still read every message. That exposes users’ private prompts, and it lets one provider learn from another’s model by studying its replies. The paper adds a second layer, <em>fully homomorphic encryption</em>, which lets each provider run its model on encrypted messages without being able to read them. The combined effect is as if every provider ran its model exactly as registered and then deleted everything it learned. Even if a model was trained to slip hidden signals into its messages, no provider can read them. The receiving model still processes those signals under encryption, so whatever the registered models do in their final outputs and actions remains. This layer is substantially more expensive, and the certificates and the connector alone close the channels described above.</li>
+    </ul>
+
+    <h2 id="conclusion">Conclusion</h2>
+
+    <p>Language models write like humans, but they are still programs. They can be forced to run deterministically, their outputs can be certified, and they can be placed inside a system whose properties are amenable to formal analysis. Those constraints would not make sense for humans but are available for AI safety.</p>
+
+    <p>The protocol in this post prevents providers from secretly adding channels on top of the registered models. It does not prevent the models themselves from being trained to collude through the messages they are allowed to send. That gap remains open. These works are an early illustration of an approach we expect to use again: identify a barrier that better monitoring cannot remove, change the rules of the interaction so the barrier no longer applies, and obtain a formal guarantee about the resulting system. This is a starting point, and RESI will take the approach much further.</p>
+
+    <hr />
+
+    <p><em>RESI is the Institute for Responsible Superintelligence. This is the first post in a series on scientific foundations for safe-by-design AI.</em></p>
+
+    <h2 id="references">References</h2>
+
+    <ol class="post-references">
+      <li>Vinod Vaikuntanathan and Or Zamir. <em>Undetectable Conversations Between AI Agents via Pseudorandom Noise-Resilient Key Exchange.</em> 2026. <a href="https://arxiv.org/abs/2604.04757" target="_blank" rel="noopener noreferrer">arXiv:2604.04757</a></li>
+      <li>Roy Rinberg, Alex Allain, et al., with Miranda Christ (RESI). <em>FlashProve: Provable Inference.</em> Anthropic, 2026. <a href="https://www.anthropic.com/research/provable-inference" target="_blank" rel="noopener noreferrer">anthropic.com/research/provable-inference</a></li>
+      <li>Elette Boyle, Adam Tauman Kalai, and Yael Tauman Kalai. <em>Cryptography for Secure Cooperation among AI Agents.</em> 2026. <a href="https://arxiv.org/abs/2612.06371" target="_blank" rel="noopener noreferrer">arXiv:2612.06371</a></li>
+      <li>Shafi Goldwasser and Yael Tauman Kalai. <em>Incrementally Verifiable Oracle Aided Computation.</em> 2026. <a href="https://arxiv.org/abs/2611.14698" target="_blank" rel="noopener noreferrer">arXiv:2611.14698</a></li>
+    </ol>
+
+    <aside class="post-footnotes" aria-label="Footnotes">
+      <ol>
+        <li id="fn:crypto">Concerns that AI may break some existing cryptosystems are real, but the results here do not depend on any particular one. <a class="footnote-backref" href="#fnref:crypto" aria-label="Back to footnote 1 in the text">↩</a></li>
+        <li id="fn:inference">For speed, a server may add numbers in different orders depending on which requests it batches together. Even with the same seed, tiny rounding differences can then change the next token. Fixing the order removes this source of variation. In tests on two models, it added about 10% to the median time per output token. <a href="https://arxiv.org/html/2611.10611v1#S8.SS3" target="_blank" rel="noopener noreferrer">Benchmark results</a>. <a class="footnote-backref" href="#fnref:inference" aria-label="Back to footnote 2 in the text">↩</a></li>
+        <li id="fn:abort">A provider can signal a few bits across runs by choosing which ones to abort. In the full protocol, that choice conveys at most one bit per run to the user, who learns at the scheduled end whether the run completed. The other providers cannot tell that it aborted. The connector can readily identify who missed a deadline or submitted an invalid certificate, so the operator can ban a provider or agent that causes too many aborts. <a href="https://arxiv.org/html/2612.06371v1#S2.SS2.SSS2.Px2" target="_blank" rel="noopener noreferrer">How the protocol handles aborts</a>. <a class="footnote-backref" href="#fnref:abort" aria-label="Back to footnote 3 in the text">↩</a></li>
+      </ol>
+    </aside>
+  </div>
+</Base>
+
+<style>
+  /* Reading layout: the shared prose measure and type, with list, rule and note spacing. */
+  /* Return link: same treatment as the Code of conduct page. */
+  .post-return-links { display: flex; flex-wrap: wrap; gap: 9px 24px; margin-bottom: 18px; font-size: 14px; line-height: 1.5; }
+  .post > :is(ul, ol) { margin: 12px 0 18px; }
+  .post > :is(ul, ol) > li { margin: 6px 0; }
+  .post > hr { margin: 30px 0 18px; border: 0; border-top: 0.75px solid var(--line); }
+  .post sup { font-size: 0.75em; line-height: 0; }
+  .footnote-ref,
+  .footnote-backref { text-decoration: none; }
+  .post-references,
+  .post-footnotes { font-size: 11.25px; line-height: 1.6; color: var(--muted); }
+  .post-footnotes { margin-top: 30px; padding-top: 18px; border-top: 0.75px solid var(--line); }
+  .post-footnotes ol { margin: 0; }
+  .post-footnotes li + li,
+  .post-references > li + li { margin-top: 9px; }
+
+  /* Figures. Sizes scale from one unit; the panels pin a light palette in both themes. */
+  .transcript-figure,
+  .cf-figure { --fr: 13.5px; }
+  .tx-panel,
+  .cf-frame { --ink: #202c25; --green: #345e48; --rule: #c7cec4; color: #202c25; color-scheme: light; }
+  .cf-figure *::before,
+  .cf-figure *::after { box-sizing: border-box; }
+  /* The decoded lines are annotations; the public transcript stays in place in either view. */
+  .transcript-figure {
+    --tx-secret: #923d40;
+  }
+  .transcript-figure,
+  .cf-figure { margin: 24px 0; }
+  .tx-panel {
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--green);
+    background: #fffefa;
+  }
+  .tx-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: calc(.85 * var(--fr)) calc(1 * var(--fr));
+    padding: calc(1.1 * var(--fr)) clamp(calc(.85 * var(--fr)), 3vw, calc(1.4 * var(--fr)));
+    border-bottom: 1px solid var(--rule);
+  }
+  .tx-head h3 {
+    margin: 0;
+    color: var(--ink);
+  }
+  .tx-views {
+    display: inline-flex;
+    max-width: 100%;
+    min-width: 0;
+    gap: 2px;
+    margin: 0;
+    padding: 3px;
+    border: 1px solid #b8c7bb;
+    border-radius: 6px;
+    background: #f4f6f1;
+    font: 600 calc(.8 * var(--fr))/1.25 var(--sans);
+  }
+  .tx-views label {
+    position: relative;
+    flex: 1 1 auto;
+    display: flex;
+  }
+  .tx-views input, .tx-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .tx-views label span {
+    display: grid;
+    align-items: center;
+    width: 100%;
+    min-height: calc(2.25 * var(--fr));
+    padding: calc(.35 * var(--fr)) calc(.7 * var(--fr));
+    border-radius: 3px;
+    color: var(--green);
+    cursor: pointer;
+    text-align: center;
+  }
+  .tx-views label:hover span { background: #e6ede5; }
+  .tx-views input:checked + span { background: var(--green); color: white; }
+  .tx-views input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .tx-turns {
+    margin: 0;
+    padding: 0 clamp(calc(.85 * var(--fr)), 3vw, calc(1.4 * var(--fr)));
+    list-style: none;
+  }
+  .tx-turns > li { margin: 0; padding: calc(1.05 * var(--fr)) 0; }
+  .tx-turns > li + li { border-top: 1px solid #dfe4dc; }
+  .tx-line {
+    display: grid;
+    grid-template-columns: calc(6.4 * var(--fr)) minmax(0, 1fr);
+    gap: calc(.2 * var(--fr)) calc(.85 * var(--fr));
+    align-items: baseline;
+  }
+  .tx-line p { margin: 0; font: calc(1.03 * var(--fr))/1.46 var(--serif); }
+  .tx-speaker, .tx-direction {
+    font: 600 calc(.8 * var(--fr))/1.45 var(--sans);
+  }
+  .tx-speaker { color: var(--green); }
+  .tx-direction { color: var(--tx-secret); }
+  .tx-hidden { margin-top: calc(.65 * var(--fr)); }
+  .tx-hidden p {
+    padding-left: calc(.65 * var(--fr));
+    border-left: 2px dashed #b27172;
+    font: 500 calc(.9 * var(--fr))/1.45 ui-monospace, "SFMono-Regular", Menlo, monospace;
+    color: var(--tx-secret);
+  }
+  .transcript-figure:has(input[value="monitor"]:checked) .tx-hidden { display: none; }
+  .tx-verdict {
+    display: flex;
+    align-items: center;
+    gap: calc(.65 * var(--fr));
+    padding: calc(.85 * var(--fr)) clamp(calc(.85 * var(--fr)), 3vw, calc(1.4 * var(--fr)));
+    border-top: 1px solid var(--rule);
+    background: #edf2eb;
+    color: #2d4c39;
+    font: calc(.85 * var(--fr))/1.45 var(--sans);
+  }
+  .tx-verdict svg { flex: none; }
+  .tx-verdict p { margin: 0; }
+  .transcript-figure figcaption,
+  .cf-figure figcaption { margin: 9px 0 0; }
+  @media (max-width: 460px) {
+    .tx-head { align-items: flex-start; }
+    .tx-line { grid-template-columns: minmax(0, 1fr); }
+    .tx-hidden { padding-left: calc(.65 * var(--fr)); border-left: 2px dashed #b27172; }
+    .tx-hidden p { padding: 0; border: 0; }
+    .tx-views label span { min-height: calc(2.55 * var(--fr)); }
+  }
+  @media print {
+    .tx-views { display: none; }
+    .transcript-figure:has(input[value="monitor"]:checked) .tx-hidden { display: grid; }
+  }
+
+  .cf-figure {
+    --cf-paper: #fffdf7;
+    --cf-green: #27563f;
+    --cf-line: #789485;
+    --cf-amber: #805320;
+    --cf-gold: #d4a861;
+    --cf-border: #bdc8ba;
+    --cf-ui: var(--sans);
+    color: var(--ink);
+  }
+  .cf-frame {
+    background: #f3f3e9;
+    border: 1px solid var(--cf-border);
+    border-top: 3px solid var(--cf-green);
+  }
+  .cf-figure h3 {
+    margin: 0;
+    padding: calc(1.3 * var(--fr)) clamp(calc(.9 * var(--fr)), 3.5vw, calc(1.65 * var(--fr))) calc(.5 * var(--fr));
+  }
+  .cf-diagram {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(calc(1.8 * var(--fr)), .40fr) minmax(0, 1.09fr) minmax(calc(1.8 * var(--fr)), .40fr) minmax(0, 1fr);
+    padding: calc(1.1 * var(--fr)) clamp(calc(.9 * var(--fr)), 3.5vw, calc(1.65 * var(--fr))) calc(1.6 * var(--fr));
+    font-family: var(--cf-ui);
+    line-height: 1.3;
+  }
+  .cf-station, .cf-wires {
+    display: grid;
+    grid-template-rows: calc(1.7 * var(--fr)) calc(5.15 * var(--fr)) calc(3.15 * var(--fr));
+  }
+  .cf-station-name {
+    font-size: calc(.82 * var(--fr));
+    font-weight: 650;
+    align-self: start;
+  }
+  .cf-message {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: calc(.12 * var(--fr));
+    padding: calc(.45 * var(--fr)) calc(.65 * var(--fr));
+    background: var(--cf-paper);
+    border: 1px solid var(--cf-line);
+    border-left: 3px solid var(--cf-green);
+    color: #183d2a;
+  }
+  .cf-kind {
+    font: 600 calc(.65 * var(--fr))/1.1 var(--cf-ui);
+    letter-spacing: .045em;
+    text-transform: uppercase;
+  }
+  .cf-message q {
+    font: calc(1.08 * var(--fr))/1.16 var(--serif);
+  }
+  .cf-certificate {
+    align-self: center;
+    display: flex;
+    gap: calc(.38 * var(--fr));
+    align-items: center;
+    min-height: calc(2 * var(--fr));
+    padding: calc(.25 * var(--fr)) calc(.6 * var(--fr));
+    border: 1px dashed #b18c50;
+    color: #70491b;
+    background: #faf0d8;
+    font-size: calc(.8 * var(--fr));
+    font-weight: 600;
+  }
+  .cf-seal { font: calc(1.25 * var(--fr))/1 var(--serif); }
+  .cf-machine {
+    grid-row: 2 / 4;
+    display: grid;
+    grid-template-rows: calc(5.15 * var(--fr)) calc(3.15 * var(--fr));
+    background: var(--cf-green);
+    color: #fffdf4;
+    border-radius: calc(.45 * var(--fr));
+    outline: 1px solid #234e38;
+    outline-offset: -1px;
+  }
+  .cf-check, .cf-discard {
+    display: flex;
+    align-items: center;
+    gap: calc(.45 * var(--fr));
+    padding: calc(.3 * var(--fr)) calc(.7 * var(--fr));
+    font: 600 calc(.83 * var(--fr))/1.25 var(--cf-ui);
+  }
+  .cf-discard {
+    color: #ffe2a6;
+    border-top: 1px dashed #9fb39c;
+  }
+  .cf-checkmark {
+    flex: 0 0 calc(1.35 * var(--fr));
+    text-align: center;
+    border: 1px solid #aec6af;
+    border-radius: 50%;
+    font: 600 calc(.86 * var(--fr))/calc(1.25 * var(--fr)) var(--cf-ui);
+  }
+  .cf-paper-slot {
+    width: calc(1.35 * var(--fr));
+    height: calc(1.05 * var(--fr));
+    position: relative;
+    flex: 0 0 calc(1.35 * var(--fr));
+    border-top: 2px solid currentColor;
+    transform: translateY(calc(.27 * var(--fr)));
+  }
+  .cf-paper-slot::before, .cf-paper-slot::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(.8 * var(--fr));
+  }
+  .cf-paper-slot::before {
+    bottom: calc(100% + 2px); height: calc(.62 * var(--fr));
+    background: #f4ce86; border: 1px solid #fff1cc;
+  }
+  .cf-empty, .cf-recipient .cf-message { grid-column: 1; grid-row: 2; }
+  .cf-empty {
+    display: none; align-items: center; justify-content: center;
+    padding: calc(.4 * var(--fr)); color: #4c6554; text-align: center;
+    border: 1px dashed #9baf9e; font: italic calc(.84 * var(--fr))/1.25 var(--serif);
+  }
+  .cf-paper-slot::after {
+    top: calc(.1 * var(--fr)); height: calc(.42 * var(--fr));
+    background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 4px);
+  }
+  .cf-wires i {
+    position: relative;
+    display: block;
+    grid-row: 2;
+    align-self: center;
+    border-top: 2px solid currentColor;
+    color: var(--cf-line);
+  }
+  .cf-wires i:nth-child(2) { grid-row: 3; border-top-style: dashed; color: #aa8042; }
+  .cf-wires i::after {
+    content: "";
+    position: absolute;
+    right: 1px; top: -4px; width: 6px; height: 6px;
+    border-top: 2px solid currentColor; border-right: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+  .cf-packet {
+    display: none;
+    position: absolute;
+    z-index: 1;
+    left: 0; top: -1px;
+    width: calc(1.4 * var(--fr)); height: calc(.95 * var(--fr));
+    overflow: hidden;
+    transform: translate(-50%, -50%);
+    border: 2px solid #e8f3e8;
+    border-radius: 3px;
+    outline: 1px solid var(--cf-green);
+    background: var(--cf-green);
+  }
+  .cf-envelope::after {
+    content: "";
+    position: absolute;
+    width: 68%; height: 105%; left: 16%; top: -68%;
+    border: solid #f5f9ed;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+  }
+  .cf-slip {
+    width: calc(.9 * var(--fr)); height: calc(1.12 * var(--fr));
+    border-color: #faf0d8; outline-color: var(--cf-amber);
+    background: repeating-linear-gradient(to bottom, transparent 0 3px, #876124 3px 4px) #f4ce86;
+  }
+  .cf-check { position: relative; }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .cf-figure[data-phase]:not([data-phase="delivered"]) .cf-recipient .cf-message { visibility: hidden; }
+    .cf-figure[data-phase]:not([data-phase="delivered"]) .cf-empty { display: flex; }
+    .cf-figure:is([data-phase="ready"], [data-phase="send"], [data-phase="check"]) .cf-checkmark { color: transparent; }
+    .cf-figure:is([data-phase="ready"], [data-phase="send"]) .cf-paper-slot::before,
+    .cf-figure:is([data-phase="ready"], [data-phase="send"], [data-phase="check"]) .cf-paper-slot::after { opacity: 0; }
+    .cf-figure[data-phase="send"] .cf-in .cf-packet,
+    .cf-figure[data-phase="forward"] .cf-out .cf-packet {
+      display: block;
+      animation: var(--cf-travel, cf-across) var(--cf-duration) ease-in-out both;
+    }
+    @keyframes cf-across {
+      0% { left: 0; opacity: 0; } 10%, 90% { opacity: 1; } 100% { left: 100%; opacity: 0; }
+    }
+    @keyframes cf-down {
+      0% { top: 0; opacity: 0; } 10%, 90% { opacity: 1; } 100% { top: 100%; opacity: 0; }
+    }
+    .cf-figure[data-phase="check"] .cf-check::after {
+      content: ""; position: absolute;
+      left: calc(.75 * var(--fr)); right: calc(.75 * var(--fr)); bottom: calc(.38 * var(--fr)); height: 3px;
+      background: #c1dda9; transform-origin: left;
+      animation: cf-verify var(--cf-duration) linear both;
+    }
+    @keyframes cf-verify { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .cf-figure[data-phase="discard"] .cf-paper-slot::before { animation: cf-shred .6s ease-in both; }
+    .cf-figure[data-phase="discard"] .cf-paper-slot::after { animation: cf-strips .52s .18s ease-out both; }
+    @keyframes cf-shred {
+      from { height: calc(.75 * var(--fr)); bottom: calc(100% + 5px); }
+      to { height: 0; bottom: 100%; border-width: 0; }
+    }
+    @keyframes cf-strips {
+      from { height: calc(.1 * var(--fr)); transform: translate(-50%, 0); opacity: 1; }
+      to { height: calc(.55 * var(--fr)); transform: translate(-50%, calc(.5 * var(--fr))); opacity: 0; }
+    }
+    .cf-figure:is([data-phase="forward"], [data-phase="delivered"]) .cf-paper-slot::before,
+    .cf-figure:is([data-phase="forward"], [data-phase="delivered"]) .cf-paper-slot::after { opacity: 0; }
+    .cf-figure[data-phase="delivered"] .cf-recipient .cf-message { animation: cf-deliver .25s ease-out; }
+    @keyframes cf-deliver { from { opacity: .3; } to { opacity: 1; } }
+  }
+  @media (max-width: 500px) {
+    .cf-diagram { grid-template-columns: minmax(0, 1fr); --cf-travel: cf-down; }
+    .cf-station {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: calc(.32 * var(--fr)) calc(.6 * var(--fr));
+    }
+    .cf-station-name { grid-column: 1 / -1; }
+    .cf-message { min-height: calc(3.4 * var(--fr)); }
+    .cf-certificate { justify-content: center; }
+    .cf-machine { grid-column: 1 / -1; grid-row: 2; grid-template: calc(3.4 * var(--fr)) / 1fr 1fr; }
+    .cf-check, .cf-discard { justify-content: center; padding: calc(.25 * var(--fr)); gap: calc(.35 * var(--fr)); }
+    .cf-discard { border-top: 0; border-left: 1px dashed #9fb39c; }
+    .cf-wires { grid-template: calc(2.55 * var(--fr)) / 1fr 1fr; gap: calc(.6 * var(--fr)); }
+    .cf-wires i, .cf-wires i:nth-child(2) {
+      grid-row: 1; align-self: stretch; justify-self: center;
+      border: 0; border-left: 2px solid currentColor;
+    }
+    .cf-wires i:nth-child(2) { border-left-style: dashed; }
+    .cf-wires i::after { top: auto; right: auto; bottom: 2px; left: -4px; transform: rotate(135deg); }
+    .cf-packet { left: -1px; top: 0; }
+    .cf-recipient .cf-message { grid-column: 1; }
+  }
+  @media print {
+    .cf-machine, .cf-check, .cf-discard { color: #1f3828; background: white; }
+    .cf-paper-slot::before { border: 1px solid #1f3828; }
+  }
+</style>
+
+<script is:inline>
+    (() => {
+      const figure = document.getElementById('connector-figure');
+      const diagram = figure.querySelector('.cf-diagram');
+      const check = diagram.querySelector('.cf-check-label');
+      const discard = diagram.querySelector('.cf-discard-label');
+      const motion = window.matchMedia('screen and (prefers-reduced-motion: no-preference)');
+      const sequence = [
+        { phase: 'ready', ms: 350, check: 'Check proof', discard: 'Discard proof' },
+        { phase: 'send', ms: 950, check: 'Check proof', discard: 'Discard proof' },
+        { phase: 'check', ms: 1200, check: 'Checking proof…', discard: 'Discard proof' },
+        { phase: 'discard', ms: 850, check: 'Proof verified', discard: 'Discarding proof' },
+        { phase: 'forward', ms: 950, check: 'Proof verified', discard: 'Proof discarded' },
+        { phase: 'delivered', ms: 0, check: 'Proof verified', discard: 'Proof discarded' }
+      ];
+      let inView = false;
+      let timer;
+
+      function show(frame) {
+        figure.style.setProperty('--cf-duration', frame.ms + 'ms');
+        figure.dataset.phase = frame.phase;
+        check.textContent = frame.check;
+        discard.textContent = frame.discard;
+      }
+
+      // Hold the finished picture for a moment, then replay while the diagram is on screen.
+      const HOLD_MS = 4000;
+
+      function play(index) {
+        const frame = sequence[index];
+        show(frame);
+        timer = window.setTimeout(() => play(frame.ms ? index + 1 : 0), frame.ms || HOLD_MS);
+      }
+
+      function sync() {
+        window.clearTimeout(timer);
+        if (!motion.matches) show(sequence[sequence.length - 1]);
+        else if (inView && !document.hidden) play(0);
+        else show(sequence[0]);
+      }
+
+      if (!('IntersectionObserver' in window)) return;
+      const observer = new IntersectionObserver(([entry]) => {
+        // Start with the route in view. Reset only when the whole diagram has left it.
+        if (entry.intersectionRatio >= .5 && !inView) {
+          inView = true;
+          sync();
+        } else if (!entry.isIntersecting && inView) {
+          inView = false;
+          sync();
+        }
+      }, { threshold: [0, .5] });
+      observer.observe(diagram);
+      document.addEventListener('visibilitychange', sync);
+      motion.addEventListener('change', sync);
+      sync();
+    })();
+  </script>
