@@ -87,6 +87,11 @@ const portraitFraming: Record<string, { position?: string; scale?: number; origi
     scale: 1.14,
     origin: '50% 5%',
   },
+  'ziyi-guan': {
+    position: '50% 0%',
+    scale: 2.00,
+    origin: '45% 4%',
+  },
   'nicola-greco': {
     position: '50% 0%',
   },

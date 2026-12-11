@@ -29,9 +29,11 @@ const people = defineCollection({
           url: z.string().optional(),
         }),
       )
-      .max(2, "Select at most two publications per People profile.")
       .optional()
       .default([]),
+  }).refine((person) => person.group === 'founders' || person.publications.length <= 2, {
+    path: ['publications'],
+    message: 'Select at most two publications for a non-founder profile.',
   }),
 });
 

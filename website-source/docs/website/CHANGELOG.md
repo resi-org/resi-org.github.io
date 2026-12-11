@@ -2093,3 +2093,9 @@ Reviewed all 27 profiles. Seven had three papers. Removed Jad’s STOC 2022 pape
 Astro check, 24 tests, build, desktop and mobile publication disclosures and the release inventory passed. Kept the previously published Events snapshot for this scoped build. Only generated People HTML differs from production bb587f0.
 
 Published and live verified December 10. Source PR 577 merged at 7ac2320. Production PR 578 merged at 9ad5bca and Pages run 48634180061 succeeded. Ordinary live People HTML matched the reviewed build. Browser checks opened the lists and verified every selected link across all 27 profiles at 1280 and 390 pixels.
+
+## December 11 — Founder citations and Ziyi Guan
+
+Restored the original third citations for Shafi Goldwasser and Vinod Vaikuntanathan (Planting Undetectable Backdoors in Machine Learning Models) and Adam Tauman Kalai (First-Person Fairness in Chatbots). Founders are exempt from the two-paper limit. All other profiles retain it.
+
+Rachel confirmed Ziyi’s prepared profile and website. Added the approved bio, two papers, and closely cropped, sharpened portrait from the preview, with the shared framing used by People and Home. Search inherits the profile. Astro diagnostics, tests, build, publication inventory and desktop/mobile checks passed, including publication links, Ziyi’s website, portrait, Home and Search. The reviewed build uses the existing live Events snapshot.

@@ -16,6 +16,10 @@ publications:
     authors: "N. Amit, S. Goldwasser, O. Paradise, G. Rothblum"
     venue: "NeurIPS 2025"
     url: "https://proceedings.neurips.cc/paper_files/paper/2025/hash/d7a2222b8d41014e060cfeb0995501d0-Abstract-Conference.html"
+  - title: "Planting Undetectable Backdoors in Machine Learning Models"
+    authors: "S. Goldwasser, M. Kim, V. Vaikuntanathan, and O. Zamir"
+    venue: "FOCS 2022"
+    url: "https://arxiv.org/abs/2204.06974"
 ---
 
 MIT cryptographer and theoretical computer scientist, co-inventor of zero-knowledge proofs, and Turing Award winner. Her [current research](https://math.mit.edu/~shafi/) builds on these foundations by developing models that prove answers correct and finding methods for removing the effects of undetectable backdoors.

@@ -372,6 +372,6 @@ The December4 workshop must show **Registration is closed.** wherever its curren
 
 December1 follow-up: Rachel explicitly removed Save the date from the workshop announcement metadata; its label is now Inaugural workshop (rendered with the Events category on Home). Retain all other copy and canonical registration-status wording.
 
-## People selected publications — December 10
+## People selected publications — December 11
 
-Each profile can feature up to two papers. When trimming a longer list, choose work from the past four years that shows visitors how the researcher contributes to RESI’s research priorities. The Research page curates its foundational papers separately.
+Founders may feature more than two selected papers, including earlier foundational work. Other team members can feature up to two. When trimming a research team list, choose work from the past four years that shows visitors how the researcher contributes to RESI’s research priorities. The Research page curates its foundational papers separately.
