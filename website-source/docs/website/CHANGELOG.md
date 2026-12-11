@@ -1,6 +1,7 @@
 ## December 11, 2026 — hospitality internship review draft prepared
 
 Built the Office Coordinator listing and embedded Rachel’s Google Form on a separate unlisted route. The form was created directly in the RESI Admin browser and all twelve questions were verified in Google’s preview. The built pages passed Astro checks and matched the reference layouts at desktop and mobile widths. Google responder activation and a live release are pending. [Internship brief](briefs/office-coordinator-internship-2026-12-11.md).
+The revised opening, Qualifications heading and BU approval wording are verified in the local preview. The formal Office Coordinator title and learning progression are retained.
 
 ## December 11 — Blog added to the header menu; published and live verified (Adam’s request)
 

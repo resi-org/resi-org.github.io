@@ -1,6 +1,6 @@
 ## H7 — December 11 hospitality internship, unlisted draft in progress
 
-The listing and application are prepared for direct-link review. All twelve questions were verified in Google Forms. The RESI embed is configured. Google responder activation awaits approval. No People, Search or sitemap listing. [Internship brief](briefs/office-coordinator-internship-2026-12-11.md).
+The listing and application are prepared for direct-link review. All twelve questions were verified in Google Forms. The RESI embed is configured. Google responder activation awaits approval. Rachel will check with Emily about graduate enrollment and work experience preferences, food safety certification timing, and the expected internship term and seasonal hours. No People, Search or sitemap listing. [Internship brief](briefs/office-coordinator-internship-2026-12-11.md).
 
 ## December 11 — first blog post published at Adam’s request; review items for Rachel
 
