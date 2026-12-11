@@ -448,7 +448,7 @@
 
       <p>Welcome to RESI’s first blog post! Here we’ll cover a few early RESI results that, taken together, show how to prevent a specific type of collusion between AI agents. These were presented on December 4, 2026, at our opening workshop, where about 200 researchers from universities, frontier AI labs, and safety organizations gathered for <a href="https://resi.org/workshops/safe-by-design-superintelligence/#program">19 thoughtful talks and 2 exciting panels</a>. (We apologize to the many people who were on the waitlist. The event far exceeded our expectations in terms of interest and quality!)</p>
 
-      <p><strong><em>Safety by design</em></strong> means anticipating problems and guarding against them from the start, rather than fixing them after they emerge. Many technologies begin unsafely, through trial and error, and mature to safety by design only once they are understood. As the Hagia Sophia was being built in Constantinople 1,500 years ago, the structure started to give and had to be buttressed midway. Twenty years later, the dome collapsed in an earthquake. With steel beams, concrete foundations, and well-defined concepts such as load, torsion, and ductility, today’s skyscrapers dwarf the Hagia Sophia, and we don’t build past their safety limits. Language models are still in the trial-and-error stage: problems are found and patched during training, and serious flaws surface after release. RESI’s goal is to help AI make this transition quickly by supplying the necessary concepts and building blocks.</p>
+      <p><strong><em>Safety by design</em></strong> means anticipating problems and guarding against them from the start, rather than fixing them after they emerge. Many technologies begin unsafely, through trial and error, and mature to safety by design only once they are understood. As the Hagia Sophia was being built in Constantinople 1,500 years ago, the structure started to give and had to be buttressed midway. Twenty years later, the dome collapsed in an earthquake. With steel beams, concrete foundations, and well-defined concepts such as load, torsion, and ductility, today’s skyscrapers dwarf the Hagia Sophia. Language models are still in the trial-and-error stage: problems are found and patched during training, and serious flaws surface after release. RESI’s goal is to help AI make this transition quickly by supplying the necessary concepts and building blocks.</p>
 
       <p>The trio of results we discuss in this post illustrates a few key points:</p>
 
@@ -624,7 +624,7 @@
 
       <p>Language models write like humans, but they are still programs. They can be forced to run deterministically, their outputs can be certified, and they can be placed inside a system whose properties are amenable to formal analysis. These constraints would not make sense for humans. These properties can be useful for safety, as these works illustrate.</p>
 
-      <p>The protocol in this post prevents providers from secretly adding channels on top of the registered models. It does not prevent the models themselves from being trained to collude through the messages they are allowed to send. That gap remains open. The work is an early illustration of an approach we expect to use again: identify a barrier that better monitoring cannot remove, change the rules of the interaction so the barrier no longer applies, and obtain a formal guarantee about the resulting system. This is a starting point, and we intend to take the approach much further.</p>
+      <p>The protocol in this post prevents providers from secretly adding channels on top of the registered models. It does not prevent the models themselves from being trained to collude through the messages they are allowed to send. That gap remains open. The work is an early illustration of an approach we expect to use again: identify a barrier that better monitoring cannot remove, change the rules of the interaction so the barrier no longer applies, and obtain a formal guarantee about the resulting system. This is a starting point, and RESI will take the approach much further.</p>
 
       <hr/>
 
@@ -679,10 +679,13 @@
         discard.textContent = frame.discard;
       }
 
+      // Hold the finished picture for a moment, then replay while the diagram is on screen.
+      const HOLD_MS = 4000;
+
       function play(index) {
         const frame = sequence[index];
         show(frame);
-        if (frame.ms) timer = window.setTimeout(() => play(index + 1), frame.ms);
+        timer = window.setTimeout(() => play(frame.ms ? index + 1 : 0), frame.ms || HOLD_MS);
       }
 
       function sync() {
