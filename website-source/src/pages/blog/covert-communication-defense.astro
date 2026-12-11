@@ -1,34 +1,23 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { blogPost } from '../../data/blog';
+
+const post = blogPost('covert-communication-defense');
 
 // RESI's first blog post. Text: the authors' manuscript. The two figures are
 // self-contained and keep a fixed light palette inside their panels.
 ---
 
 <Base
-  title="Cryptographic defenses against covert AI communication"
-  description="RESI’s first blog post: monitoring cannot detect covert communication between AI agents, but cryptographic certificates and a connector program can eliminate one such channel."
-  shareImage={{
-    src: '/blog/covert-communication-defense-share.png',
-    width: 1600,
-    height: 838,
-    alt: 'Agent A sends a reply and a certificate to the connector. The connector verifies the proof, discards it, and forwards only the reply to Agent B.',
-  }}
-  article={{
-    published: '2026-12-11',
-    authors: [
-      { name: 'Miranda Christ', url: 'https://mirandachrist.github.io/' },
-      { name: 'Shafi Goldwasser', url: 'https://en.wikipedia.org/wiki/Shafi_Goldwasser' },
-      { name: 'Adam Tauman Kalai', url: 'https://kal.ai/adam' },
-      { name: 'Yael Tauman Kalai', url: 'https://kal.ai/yael' },
-      { name: 'Vinod Vaikuntanathan', url: 'https://people.csail.mit.edu/vinodv/' },
-      { name: 'Or Zamir', url: 'https://zamir.prof/' },
-      { name: 'Elette Boyle', url: 'https://cs.runi.ac.il/~elette/' },
-    ],
-  }}
+  title={post.title}
+  description={post.description}
+  shareImage={post.shareImage}
+  article={{ published: post.date, authors: post.authors }}
 >
   <header class="page-hero post-hero">
-    <p class="eyebrow">Blog</p>
+    <nav class="post-return-links" aria-label="Blog links">
+      <a href="/blog/"><span aria-hidden="true">← </span>Blog</a>
+    </nav>
     <h1>Cryptographic defenses against covert AI communication</h1>
     <p class="entry-source">
       By <a href="https://mirandachrist.github.io/" target="_blank" rel="noopener noreferrer">Miranda Christ</a>, <a href="https://en.wikipedia.org/wiki/Shafi_Goldwasser" target="_blank" rel="noopener noreferrer">Shafi Goldwasser</a>, <a href="https://kal.ai/adam" target="_blank" rel="noopener noreferrer">Adam Tauman Kalai</a>, <a href="https://kal.ai/yael" target="_blank" rel="noopener noreferrer">Yael Tauman Kalai</a>, <a href="https://people.csail.mit.edu/vinodv/" target="_blank" rel="noopener noreferrer">Vinod Vaikuntanathan</a>, <a href="https://zamir.prof/" target="_blank" rel="noopener noreferrer">Or Zamir</a> (RESI), and <a href="https://cs.runi.ac.il/~elette/" target="_blank" rel="noopener noreferrer">Elette Boyle</a> (NTT)<br />
@@ -246,6 +235,8 @@ import Base from '../../layouts/Base.astro';
 
 <style>
   /* Reading layout: the shared prose measure and type, with list, rule and note spacing. */
+  /* Return link: same treatment as the Code of conduct page. */
+  .post-return-links { display: flex; flex-wrap: wrap; gap: 9px 24px; margin-bottom: 18px; font-size: 14px; line-height: 1.5; }
   .post > :is(ul, ol) { margin: 12px 0 18px; }
   .post > :is(ul, ol) > li { margin: 6px 0; }
   .post > hr { margin: 30px 0 18px; border: 0; border-top: 0.75px solid var(--line); }
