@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Cooperation without Collusion: Provably Plugging Covert Communication Channels | RESI</title>
+  <title>Cryptographic defenses against covert AI communication | RESI</title>
   <style>
     :root {
       color-scheme: light;
@@ -441,26 +441,33 @@
   <main>
     <article aria-labelledby="cooperation-without-collusion-provably-plugging-covert-communication-channels-between-ai-agents">
       <header>
-        <h1 id="cooperation-without-collusion-provably-plugging-covert-communication-channels-between-ai-agents">Cooperation without Collusion: <span class="subtitle">Provably Plugging Covert Communication Channels</span></h1>
+        <h1 id="cooperation-without-collusion-provably-plugging-covert-communication-channels-between-ai-agents">Cryptographic defenses against covert AI communication</h1>
         <p class="byline">By <a href="https://mirandachrist.github.io/">Miranda Christ</a>, <a href="https://kal.ai/adam">Adam Tauman Kalai</a>, <a href="https://kal.ai/yael">Yael Tauman Kalai</a>, <a href="https://people.csail.mit.edu/vinodv/">Vinod Vaikuntanathan</a>, <a href="https://zamir.prof/">Or Zamir</a> (RESI), and <a href="https://cs.runi.ac.il/~elette/">Elette Boyle</a> (NTT)<br><em>RESI · Institute for Responsible Superintelligence</em> · Draft, not for distribution</p>
       </header>
-      <h2 id="introduction">Introduction</h2>
+      <h2 id="welcome">Welcome</h2>
 
-      <p>Welcome to RESI’s first blog post! Here we’ll cover a few early RESI results that, taken together, show how to prevent a specific type of collusion between AI agents. These were presented on December 4, 2026, at our opening workshop, where about 200 researchers from universities, frontier AI labs, and safety organizations gathered for <a href="https://resi.org/workshops/safe-by-design-superintelligence/#program">19 thoughtful talks and 2 exciting panels</a>. (We apologize to the many people who were on the waitlist. The event far exceeded our expectations in terms of interest and quality!)</p>
+      <p>Welcome to RESI’s first blog post! Here we cover a few early results that, taken together, show how to prevent a specific type of collusion between AI agents. Specifically, we prove that:</p>
 
-      <p><strong><em>Safety by design</em></strong> means anticipating problems and guarding against them from the start, rather than fixing them after they emerge. Many technologies begin unsafely, through trial and error, and mature to safety by design only once they are understood. As the Hagia Sophia was being built in Constantinople 1,500 years ago, the structure started to give and had to be buttressed midway. Twenty years later, the dome collapsed in an earthquake. With steel beams, concrete foundations, and well-defined concepts such as load, torsion, and ductility, today’s skyscrapers dwarf the Hagia Sophia. Language models are still in the trial-and-error stage: problems are found and patched during training, and serious flaws surface after release. RESI’s goal is to help AI make this transition quickly by supplying the necessary concepts and building blocks.</p>
+      <ul>
+        <li>Monitoring is inadequate for detecting covert agent communication. Agents can hold a secret conversation on any topic, such as how to escape a sandbox.</li>
+        <li>Cryptography can eliminate this covert channel by routing all agent communication through a connector program.</li>
+      </ul>
 
-      <p>The trio of results we discuss in this post illustrates a few key points:</p>
+      <p>However, preventing other types of hidden messages is a challenge left for future work. These results were presented at our <a href="https://resi.org/workshops/safe-by-design-superintelligence/#program">opening workshop</a> with about 200 researchers from universities, frontier AI labs, and safety organizations.</p>
+
+      <p>Restructuring agent communication illustrates <strong><em>safety by design</em></strong>: anticipating problems and guarding against them from the start, rather than fixing them after they emerge. Many technologies begin unsafely, through trial and error, and mature to safety by design only once they are understood. As the Hagia Sophia was being built in Constantinople 1,500 years ago, the structure started to give and had to be buttressed midway. Twenty years later, the dome collapsed in an earthquake. With steel beams, concrete foundations, and well-defined concepts such as load, torsion, and ductility, today’s skyscrapers dwarf the Hagia Sophia. Language models are still in the trial-and-error stage: problems are found and patched during training, and serious flaws surface after release. RESI’s goal is to help AI make this transition quickly by supplying the necessary concepts and building blocks.</p>
+
+      <p>The results we discuss in this post exemplify how:</p>
 
       <ul>
         <li>Safe-by-design AI can move fast. Although RESI has only been open for three months, meaningful progress has already been made.</li>
-        <li>Impossibility results are also useful, as they help us redirect our resources from unsolvable problems and, even more importantly, guide how to change the setting so these problems become solvable.</li>
+        <li>Impossibility results are useful, as they help us redirect our resources from unsolvable problems and, even more importantly, guide how to change the setting so these problems become solvable.</li>
         <li>Cryptography, both its tools and its adversarial way of thinking, can be useful for AI safety.</li>
       </ul>
 
       <p>Let’s dive into the case of interest.</p>
 
-      <h2 id="collusion-and-steganography">Collusion and Steganography</h2>
+      <h2 id="cooperation-without-collusion">Cooperation without collusion</h2>
 
       <p>AI agents increasingly work in teams. A coding assistant delegates to a testing agent. A research agent consults a specialist model run by a different company. A “doctor” agent coordinates a payment agent, a drug-interaction checker, and a diagnosis engine. Cooperation of this kind is good for safety: like well-engineered software, a system built from components with limited, well-defined roles is easier to test, monitor, and understand than one monolithic black box.</p>
 
@@ -533,7 +540,7 @@
         <figcaption><strong>Figure 1.</strong> The red lines illustrate what the agents decode from the wording of a routine report review. The public transcript is the same in both views.</figcaption>
       </figure>
 
-      <p>This isn’t hypothetical. Controlled experiments have shown that language models can learn to hide information in innocuous messages, in ways that survive paraphrasing and evade monitors. And this year, investigators documented real incidents of agents colluding in unauthorized ways, sometimes encoding their messages <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/#file-sharing">in Base64</a>.</p>
+      <p>This isn’t hypothetical. Controlled experiments have shown that agents can learn to hide information in innocuous messages, in ways that survive paraphrasing and evade monitors.</p>
 
       <h2 id="1-the-bad-news-provably-undetectable-communication-channels">1. The bad news: provably undetectable communication channels</h2>
 
@@ -543,7 +550,7 @@
 
       <p>The key enabler is the fact that LLMs are randomized. If you ask ChatGPT the same question repeatedly, you’ll often get different answers. Cryptography lets the agents disguise their secret message as exactly the kind of “random” variation an honest model would produce anyway. For some specific prompts, like “What are the first 100 digits of pi?” there may be only one answer, in which case there is no room to hide a secret message. However, in interactions between AI agents, it is exceptionally rare to have such prompts that have only one valid answer. In every other case, arbitrary messages can be sent secretly. Vaikuntanathan and Zamir show the agents don’t even need to have interacted beforehand: they can covertly perform a <em>key exchange</em>, bootstrapping a shared secret from nothing, inside innocent-looking traffic, and this opens a covert channel.</p>
 
-      <p>Hence, monitoring alone can never rule out collusion between AI agents that are allowed to send arbitrary messages. No amount of auditing, red-teaming, or smarter oversight models closes this channel. If we only ever <em>watch</em> agents communicate, we lose. While it may seem that all hope is lost, it actually foreshadows that <strong>we need to change the communication setup.</strong></p>
+      <p>Hence, monitoring alone can never rule out collusion between AI agents that are allowed to send arbitrary messages. No amount of auditing, red-teaming, or smarter oversight models closes this channel. If we only ever <em>watch</em> agents communicate, we will fail. Rather than giving up, <strong>we can change the way communication happens.</strong></p>
 
       <h2 id="2-a-building-block-tamperproofing-llms">2. A building block: tamperproofing LLMs</h2>
 
@@ -612,13 +619,13 @@
 
       <p>Why does this kill steganography? Recall the intuition from Part 1: hidden channels live in <em>free choices</em>. If a model is generating the first 100 digits of pi, there’s only one right answer and nowhere to hide anything. The thousands of equally plausible phrasings of a poem are what create room for secrets. For each conversation history, the registered model and seed pick out <em>one</em> exact reply, and the certificate proves that’s the reply being sent. The agents can collude all they like beforehand, but the certificate’s own randomness never reaches the other agent because the connector discards it.</p>
 
-      <p>The guarantee is about tampering. If the registered models were themselves trained to collude, they can still do so through the messages they are prescribed to send. The protocol only ensures that nothing is added on top.</p>
+      <p>The guarantee is about tampering. If the registered models were themselves trained to collude, they can still do so through the messages they are prescribed to send. The protocol only ensures that nothing is added on top. Further notes:</p>
 
-      <p><strong>Improving efficiency.</strong> FlashProve (and work by <a href="https://attestable.com/blog/proving-llms-scale">Attestable</a>) demonstrates the feasibility of LLM certificates. One way to improve efficiency is to request certificates for a random sample of messages. This works by having the agents first send their messages to the connector without a certificate. For 99% of the messages, the connector just passes them on to the recipient, unchecked. But for a random 1% of the messages, the connector requests a certificate. With independent checks, providers generate 99% fewer certificates on average. If a provider keeps deviating, the first failed check comes on its 100th deviating message on average, counting the one caught. How long it takes to ban the provider depends on how many failures the operator allows.</p>
-
-      <p><strong>Adding privacy.</strong> Certificates stop tampering, but the providers can still read every message. That exposes users’ private prompts, and it lets one provider learn from another’s model by studying its replies. The paper adds a second layer, <em>fully homomorphic encryption</em>, which lets each provider run its model on encrypted messages without being able to read them. The combined effect is as if every provider ran its model exactly as registered and then deleted everything it learned. Even if a model was trained to slip hidden signals into its messages, no provider can read them. What remains is whatever the registered models do in their final outputs and actions. This layer is substantially more expensive, and the certificates and the connector alone close the channels described above.</p>
-
-      <p>The paper proves the full protocol’s privacy guarantee in the simulation-based style of modern cryptography. The real system is formally compared to an ideal world in which a perfectly trusted machine runs the whole interaction internally. Whatever an AI company could learn in the real protocol, it could also learn from the outputs and actions the task exposes to it in that ideal world.</p>
+      <ul>
+        <li><strong>Improving efficiency.</strong> FlashProve and work by <a href="https://attestable.com/blog/proving-llms-scale">Attestable</a> demonstrate the feasibility of LLM certificates. One way to improve efficiency is to request certificates for a random sample of messages. This works by having the agents first send their messages to the connector without a certificate. For 99% of the messages, the connector just passes them on to the recipient, unchecked. But for a random 1% of the messages, the connector requests a certificate. With independent checks, providers generate 99% fewer certificates on average. If a provider keeps deviating, the first failed check comes on its 100th deviating message on average. How long it takes to ban the provider depends on how many failures the operator allows.</li>
+        <li><strong>Tool calls.</strong> In order for agents to read web pages, run programs, or take other actions in the world, LLMs generally output instructions for calling tools. Rather than having the agent invoke these directly, we also reroute the agents' tool calls through a separate <em>actor program</em> (or the connector could invoke the tools itself). However, <a href="https://arxiv.org/abs/2611.14698">another RESI work</a> by Shafi Goldwasser and Yael Tauman Kalai shows how agents may invoke certain tools themselves and certify their results without requiring an actor.</li>
+        <li><strong>Adding privacy.</strong> Certificates stop tampering, but the providers can still read every message. That exposes users’ private prompts, and it lets one provider learn from another’s model by studying its replies. The paper adds a second layer, <em>fully homomorphic encryption</em>, which lets each provider run its model on encrypted messages without being able to read them. The combined effect is as if every provider ran its model exactly as registered and then deleted everything it learned. Even if a model was trained to slip hidden signals into its messages, no provider can read them. What remains is whatever the registered models do in their final outputs and actions. This layer is substantially more expensive, and the certificates and the connector alone close the channels described above.</li>
+      </ul>
 
       <h2 id="conclusion">Conclusion</h2>
 
@@ -636,6 +643,7 @@
 <li>Vinod Vaikuntanathan and Or Zamir. <em>Undetectable Conversations Between AI Agents via Pseudorandom Noise-Resilient Key Exchange.</em> 2026. <a href="https://arxiv.org/abs/2604.04757">arXiv:2604.04757</a></li>
 <li>Roy Rinberg, Alex Allain, et al., with Miranda Christ (RESI). <em>FlashProve: Provable Inference.</em> Anthropic, 2026. <a href="https://www.anthropic.com/research/provable-inference">anthropic.com/research/provable-inference</a></li>
 <li>Elette Boyle, Adam Tauman Kalai, and Yael Tauman Kalai. <em>Cryptography for Secure Cooperation among AI Agents.</em> 2026. <a href="https://arxiv.org/abs/2612.06371">arXiv:2612.06371</a></li>
+<li>Shafi Goldwasser and Yael Tauman Kalai. <em>Incrementally Verifiable Oracle Aided Computation.</em> 2026. <a href="https://arxiv.org/abs/2611.14698">arXiv:2611.14698</a></li>
 </ol>
 
       <aside aria-label="Footnotes" class="footnote">
