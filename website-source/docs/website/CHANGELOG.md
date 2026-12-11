@@ -1,6 +1,8 @@
-## December 11 — share card on the blog post’s `.html` address (Adam’s request)
+## December 11 — share card on the blog post’s `.html` address; published and live verified (Adam’s request)
 
 Adam did not see a share card. Links to `/blog/covert-communication-defense.html`, the address he originally asked for, reach a forwarding file that carried no preview tags, and preview services do not follow that kind of forward. The forwarding file now carries the same title, description and Figure 2 card as the post. It still forwards to the post and stays out of search results.
+
+[Source PR 593](https://github.com/resi-org/resi-org.github.io/pull/593) and [publication PR 594](https://github.com/resi-org/resi-org.github.io/pull/594), merged at `adb9fc2`. All 24 tests, Astro check, the build and the publication inventory check passed. The forwarding file is the only production file that changed. [Pages run 48846646018](https://github.com/resi-org/resi-org.github.io/actions/runs/48846646018) succeeded. The live forwarding file matches the release and the post is unchanged. How X and LinkedIn draw the card was not checked.
 
 ## December 11 — blog post share card and article metadata; published and live verified (Adam’s request)
 
