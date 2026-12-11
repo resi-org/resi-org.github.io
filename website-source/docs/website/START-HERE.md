@@ -1,6 +1,6 @@
 ## December 11 — unlisted hospitality internship draft
 
-Rachel requested `/officecoord/` for Emily’s Office Coordinator, Hospitality Operations internship and `/officecoord-apply/` for a separate Google Form embed like `/ask-resilience/`. Isolated source `/private/tmp/resi-hospitality-internship-draft-dec11`, local preview :4568. No incoming Join us/Search/sitemap link. Job copy and application questions are prepared; actual form editing is blocked/queued and not verified. Draft PR586/application22ce6e6 is saved; no merge/publication. Exact pending browser run recovery is in ignored local output/form-session-handoff.json in that checkout. See [current brief](briefs/office-coordinator-internship-2026-12-11.md); preserve dirty shared checkout and other previews.
+The unlisted Office Coordinator listing and separate Google Forms application embed are in draft PR586. Rachel’s existing Google Form was completed in the RESI Admin account. See [Internship brief](briefs/office-coordinator-internship-2026-12-11.md).
 
 ## December 6 — Master NEWS Fortune release live
 

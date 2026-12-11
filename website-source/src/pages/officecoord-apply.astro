@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import application from '../data/hospitality-application.json';
-const embedUrl = application.embedUrl;
+const embedUrl = new URL(application.responderUrl);
+embedUrl.searchParams.set('embedded', 'true');
 ---
 
 <Base
@@ -14,14 +15,8 @@ const embedUrl = application.embedUrl;
   </header>
   <div class="prose">
     <p><a href="/officecoord/">Read the job description</a></p>
-    {embedUrl ? (
-      <>
-        <iframe src={embedUrl} title="RESI Hospitality Operations Internship application" height="600"></iframe>
-        <p class="form-fallback">Form not loading? <a href={application.responderUrl}>Open in Google Forms</a></p>
-      </>
-    ) : (
-      <p>The application form is being prepared.</p>
-    )}
+    <iframe src={embedUrl.href} title="RESI Hospitality Operations Internship application" height="600"></iframe>
+    <p class="form-fallback">Form not loading? <a href={application.responderUrl}>Open in Google Forms</a></p>
   </div>
 </Base>
 

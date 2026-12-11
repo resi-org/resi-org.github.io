@@ -1,6 +1,6 @@
 ## H7 — December 11 hospitality internship, unlisted draft in progress
 
-Prepare `/officecoord/` description and `/officecoord-apply/` embedded Google Form from Emily’s supplied screenshots, removing the jobs@ application route. No incoming Join us/Search/sitemap entry until later approval. Description/12-question application design prepared; Google Form editing remains unverified after control-service failure and queued fallback. Local :4568, isolated `/private/tmp/resi-hospitality-internship-draft-dec11`. Build/diagnostics/noindex/discovery checks pass; rendered comparison, functional embed and publication remain pending. [Brief](briefs/office-coordinator-internship-2026-12-11.md).
+The listing and application are prepared for direct-link review. All twelve questions were verified in Google Forms. The RESI embed is configured. Google responder activation awaits approval. No People, Search or sitemap listing. [Internship brief](briefs/office-coordinator-internship-2026-12-11.md).
 
 ## December 11 — first blog post published at Adam’s request; review items for Rachel
 

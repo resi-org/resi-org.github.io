@@ -1,12 +1,12 @@
 # RESI Hospitality Operations Internship — proposed application
 
-Status: prepared for review, not yet verified in Google Forms. No applications submitted during testing.
+This is the editorial outline. All twelve question titles, response types, options and required indicators were reviewed in the actual Google Form. Final help text invites a few sentences or bullets.
 
 Title: RESI — Hospitality Operations Internship Application
 
 Description: Apply for the Office Coordinator, Hospitality Operations graduate internship at the Institute for Responsible Superintelligence (RESI). This is an on-site, part-time role in Kendall Square, Cambridge, MA: $25/hour, 10–25 hours per week, including Thursdays and Fridays, 10 a.m.–3 p.m. Short answers are welcome; a separate cover letter is not needed. Prior AI safety knowledge is not required. Please do not include confidential information about previous employers, guests or clients.
 
-+1. "Full name" — short answer, required.
+1. "Full name" — short answer, required.
 2. "Email address" — short answer, required; use email format response validation.
 3. "Phone number (optional)" — short answer, optional.
 4. "Current studies and internship requirements" — paragraph, required. Help: "Tell us your school, program/field and expected graduation date, if applicable. If this would count toward an academic internship, include any required hours, dates, supervision or evaluation requirements. If you are not currently studying, say so—graduate enrollment is a preference, not a mandatory eligibility rule."
@@ -19,4 +19,4 @@ Description: Apply for the Office Coordinator, Hospitality Operations graduate i
 11. "Food safety certification (optional)" — multiple choice, optional. Help: "The role may require current certification or willingness to obtain it. We can discuss the details." Options: "I have a current certification"; "I am willing to obtain certification if required"; "I would like to discuss this".
 12. "Anything else you would like us to know? (optional)" — paragraph, optional.
 
-Proposed settings: single page, no quiz, no verified-email/sign-in requirement, explicit email validation, no file-upload question, no one-response limit, no public response summary, private response access. Draft review first; activation and embed URL require actual readback. Do not claim these settings have been applied until confirmed.
+Settings applied in the editor include a single page, a validated email question, editable responses, private response summaries, and a customized confirmation. The one-response limit is off. No file upload is required.

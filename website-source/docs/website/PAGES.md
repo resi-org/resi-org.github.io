@@ -1,6 +1,6 @@
 ## December 11 — new unlisted internship routes (in preparation)
 
-`/officecoord/` is the Office Coordinator, Hospitality Operations description; `/officecoord-apply/` is its separate Google Forms application shell, following the panel-question embed pattern. Owned by src/pages/officecoord.astro and src/pages/officecoord-apply.astro with src/data/hospitality-application.json. Noindex, no incoming site links/Search/sitemap entry; neither is published yet. Form integration is unverified/pending. [Brief](briefs/office-coordinator-internship-2026-12-11.md).
+`/officecoord/` contains the internship description and links to `/officecoord-apply/`, which embeds the application through Google’s responder URL. Both pages use noindex and stay outside People, Search and the sitemap. [Internship brief](briefs/office-coordinator-internship-2026-12-11.md).
 
 ## December 11: Blog
 

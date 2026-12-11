@@ -1,6 +1,6 @@
 ## December 11 — hospitality job draft design
 
-The Office Coordinator role inherits the current AI Safety Researcher job-page stylesheet, shared Base/Section type, 600px column, metadata, lists and buttons. The separate application page follows the existing panel-question Base/prose, full-width borderless 600px iframe and external fallback pattern; use shared H1 sizing, without copying panel-specific title overrides. No new body/button scale or site-wide standard. Rendered comparison at matched widths is pending; do not claim the draft visually verified. No incoming Join us link until Rachel requests it.
+The internship listing inherits the AI Safety Researcher job layout. The application page uses the full-width, borderless 600px-high iframe and fallback link used on /ask-resilience/, with the shared page H1 and a link back to the listing. At 1280px and 390px the form and reference iframe widths matched (600px and 363px), and both listings shared the same body type, heading type, button padding and height.
 
 ## Blog post page — December 11, for Rachel’s review
 

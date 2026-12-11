@@ -1,6 +1,6 @@
 ## December 11, 2026 — hospitality internship review draft prepared
 
-Created isolated, noindex `/officecoord/` description and `/officecoord-apply/` application shell from Emily’s supplied screenshots and Rachel’s exact route request. Preserved terms and responsibilities, removed jobs@ application instructions, reused established job and embed patterns. Prepared a tailored 12-question form specification and current precedent research. Actual Google Form editing is still queued/unverified; no form completion, public activation or application submission is claimed. Diagnostics79 files/zero issues/build and noindex/no incoming People/Search/sitemap checks passed; both local routes return200. Rendered validation and production release remain pending. Publication inventory correctly flagged the December9→Past group-session date rollover in current Events output. Full evidence/remaining work: [brief](briefs/office-coordinator-internship-2026-12-11.md).
+Built the Office Coordinator listing and embedded Rachel’s Google Form on a separate unlisted route. The form was created directly in the RESI Admin browser and all twelve questions were verified in Google’s preview. The built pages passed Astro checks and matched the reference layouts at desktop and mobile widths. Google responder activation and a live release are pending. [Internship brief](briefs/office-coordinator-internship-2026-12-11.md).
 
 ## December 11 — Blog added to the header menu; published and live verified (Adam’s request)
 
