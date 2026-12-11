@@ -1,3 +1,7 @@
+## December 11 — share card on the blog post’s `.html` address (Adam’s request)
+
+Adam did not see a share card. Links to `/blog/covert-communication-defense.html`, the address he originally asked for, reach a forwarding file that carried no preview tags, and preview services do not follow that kind of forward. The forwarding file now carries the same title, description and Figure 2 card as the post. It still forwards to the post and stays out of search results.
+
 ## December 11 — blog post share card and article metadata; published and live verified (Adam’s request)
 
 Adam asked for better metadata on the first blog post. Shared links to the post now show a wide card with its Figure 2 (`public/blog/covert-communication-defense-share.png`, 1600 × 838, the figure on its own background) in place of the small RESI logo card. The page is also marked as an article with its publication date and seven authors (`og:type`, `article:published_time`, `author`, and a schema.org `BlogPosting` block).
