@@ -1,10 +1,12 @@
-## December 11 — blog index and RSS feed (Adam’s request)
+## December 11 — blog index and RSS feed; published and live verified (Adam’s request)
 
 Adam asked for a blog page at `/blog/` and an RSS feed. `/blog/` lists posts newest first in the News entry treatment: date, title, authors and a short summary. `/blog/rss.xml` is an RSS 2.0 feed with each post’s title, link, date, authors and summary; it does not carry the full text, since the figures only work on the site. Both read one list, `src/data/blog.ts`, and the first post’s page now takes its title, description, share card and article metadata from the same record.
 
 Connected changes: the shared Base layout adds one feed-discovery line (`<link rel="alternate" type="application/rss+xml">`) to every page’s head, so feed readers find the feed from any RESI address. The post replaces its hidden “Blog” eyebrow with a visible “← Blog” return link in the Code of conduct treatment. Search gains a Blog entry and the sitemap lists `/blog/`. No header or footer item was added. See PAGES, DESIGN-AND-EDITORIAL and WORKLIST.
 
 Preview checks: all 26 tests (two new ones tie blog records to blog pages), Astro check and the build passed, and the feed is well-formed XML. In a Chromium preview at 1280 px the index entry’s computed type, colors and spacing match a News entry with a byline, and the post’s return link matches Code of conduct (14 px/21 px, 18 px below). At 375 px, light theme, neither page overflows. The return link, the RSS link and the Search entry resolve; no console errors. The release build keeps the production schedule snapshot (December 9, 5:49 p.m. Eastern). Against production it adds the index, the feed and one stylesheet, changes the post, Search and the sitemap as described, and changes 15 other pages by the feed-discovery line only.
+
+[Source PR 596](https://github.com/resi-org/resi-org.github.io/pull/596), merged at `fc05ed7`, and [publication PR 597](https://github.com/resi-org/resi-org.github.io/pull/597), merged at `0ce413d`. The publication inventory check passed. [Pages run 48849505102](https://github.com/resi-org/resi-org.github.io/actions/runs/48849505102) succeeded. All 21 released files match the live site byte for byte. Live in a browser: `/blog/` lists the post and links to the feed, the post’s return link reaches the index, both figures are present, and there are no console errors. The live feed is well-formed and GitHub Pages serves it as `application/xml`. The feed was not tested in a feed reader.
 
 ## December 11 — share card on the blog post’s `.html` address; published and live verified (Adam’s request)
 
