@@ -1,8 +1,10 @@
-## December 11 — blog post share card and article metadata (Adam’s request)
+## December 11 — blog post share card and article metadata; published and live verified (Adam’s request)
 
 Adam asked for better metadata on the first blog post. Shared links to the post now show a wide card with its Figure 2 (`public/blog/covert-communication-defense-share.png`, 1600 × 838, the figure on its own background) in place of the small RESI logo card. The page is also marked as an article with its publication date and seven authors (`og:type`, `article:published_time`, `author`, and a schema.org `BlogPosting` block).
 
 The Base layout gained two optional properties, `shareImage` and `article`. Pages that do not set them produce the same head as before. The visible page is unchanged.
+
+[Source PR 590](https://github.com/resi-org/resi-org.github.io/pull/590) and [publication PR 591](https://github.com/resi-org/resi-org.github.io/pull/591), merged at `4070dfe`. All 24 tests, Astro check, the build and the publication inventory check passed. The release was built with the previous release’s build clock, so the post’s HTML and the new image are the only production files that changed. [Pages run 48845812795](https://github.com/resi-org/resi-org.github.io/actions/runs/48845812795) succeeded. The live post and image match the release byte for byte.
 
 ## December 11 — blog closing sentence removed and unlisted draft retired; published and live verified (Adam’s request)
 
