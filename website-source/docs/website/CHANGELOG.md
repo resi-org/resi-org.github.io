@@ -1,3 +1,7 @@
+## December 12 — coordinator listing floor correction
+
+Corrected the office floor in Perks to the 12th floor in the original role description. Verified the two-digit change, desktop and mobile layout, both Apply links, the publication inventory and the live unlisted page. [Source PR 626](https://github.com/resi-org/resi-org.github.io/pull/626) merged at 2e69dc2. [Publication PR 625](https://github.com/resi-org/resi-org.github.io/pull/625) merged at 4af23e4. [Pages deployment](https://github.com/resi-org/resi-org.github.io/actions/runs/48988567211) succeeded. The listing, People, Search and sitemap matched the reviewed build.
+
 ## December 12 — Events schedule, navigation and people links published and verified
 
 Removed the workshop introduction and standalone upcoming section. “Upcoming seminars and talks” includes future workshops. The first intro now uses the general RESI mailing list. Existing workshop bookmarks, the shared Zoom link and seminar access notes remain available. Archived David Bau’s talk with its original details. Updated the December 9 reading-group title and leader from the [published schedule](https://resi-ai-safety.github.io/reading-group/#session-2026-12-09), with all eight dates, leaders, titles and session links checked. The archive contains 10 seminars, 8 reading-group sessions and 1 workshop.
