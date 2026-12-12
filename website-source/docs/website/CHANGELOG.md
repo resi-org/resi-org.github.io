@@ -1,3 +1,7 @@
+## December 12 — coordinator application aligned with the listing
+
+The two unlisted pages share the job heading and details. The form begins at the opening Apply button’s position. Back to listing sits to the left of Work at RESI, moving into the content column on narrow screens. Checked against the prior listing at 14 widths and followed both Apply buttons and return links live at 390px and 1280px. [Source PR 619](https://github.com/resi-org/resi-org.github.io/pull/619) merged at 78ed138. [Production PR 620](https://github.com/resi-org/resi-org.github.io/pull/620) merged at 599d791. [Pages deployment](https://github.com/resi-org/resi-org.github.io/actions/runs/48985534101) succeeded. Both coordinator pages, the two panel forms, People, Search and the sitemap matched the reviewed build. The panel pages differed from the previous release by one generated CSS line break each.
+
 ## December 12 — December 4 workshop archive published
 
 Seven anonymous participant excerpts now precede the program. The date and hours share a line. The intro omits breakfast and ID details, the venue section is retired, and the three game notes use plain text. The conduct page returns to the workshop root. [Source PR 616](https://github.com/resi-org/resi-org.github.io/pull/616) merged at b9218be. [Production PR 617](https://github.com/resi-org/resi-org.github.io/pull/617) merged at 37bb48a. [Pages deployment](https://github.com/resi-org/resi-org.github.io/actions/runs/48984054306) succeeded.
