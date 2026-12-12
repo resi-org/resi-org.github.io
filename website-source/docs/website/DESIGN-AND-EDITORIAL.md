@@ -1,3 +1,7 @@
+## December 12 — workshop feedback cards
+
+For the December 4 workshop archive, Rachel approved seven anonymous quotes with no role labels. Four cards on the left and three on the right share 15px gaps and aligned bottom edges. The cards use the shared surface, line and quotation styles and stack at 520px and below. This treatment is specific to the workshop.
+
 ## December 11 — hospitality job draft design
 
 The internship listing inherits the AI Safety Researcher job layout. The application page uses the full-width, borderless 600px-high iframe and fallback link used on /ask-resilience/, with the shared page H1 and a link back to the listing. At 1280px and 390px the form and reference iframe widths matched (600px and 363px), and both listings shared the same body type, heading type, button padding and height.
