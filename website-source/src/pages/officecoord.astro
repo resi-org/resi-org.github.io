@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
 import application from '../data/hospitality-application.json';
-const applicationLabel = application.acceptingApplications ? 'Application form' : 'Application details';
+const applicationLabel = application.acceptingApplications ? 'Apply' : 'Application details';
 ---
 
 <Base
@@ -125,9 +125,9 @@ const applicationLabel = application.acceptingApplications ? 'Application form' 
     <Section divider id="academic-coordination">
       <h2>Academic coordination</h2>
       <p>
-        This internship was designed with the graduate work-experience requirement at Boston
-        University’s School of Hospitality Administration in mind. BU students who plan to count
-        the internship toward that requirement must obtain approval from the school before starting.
+        This internship was designed with the non-credit graduate work-experience requirement at
+        Boston University’s School of Hospitality Administration in mind. If you’re a BU student
+        and want this internship to count toward that requirement, get the school’s approval before you start.
       </p>
     </Section>
 
@@ -178,6 +178,9 @@ const applicationLabel = application.acceptingApplications ? 'Application form' 
   .job-list {
     padding-left: 1.25em;
     margin-bottom: 0;
+  }
+  .job-list + p {
+    margin-top: 1em;
   }
   .closing-action {
     margin-top: 24px;
