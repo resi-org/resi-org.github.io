@@ -1,0 +1,58 @@
+---
+import application from '../data/hospitality-application.json';
+
+interface Props {
+  showBackToListing?: boolean;
+}
+
+const { showBackToListing = false } = Astro.props;
+---
+
+<header class="page-hero">
+  <p class="job-back meta">
+    {showBackToListing && (
+      <a class="back-to-listing" href="/officecoord/"><span aria-hidden="true">← </span>Back to listing</a>
+    )}
+    <a href="/people#work-at-resi"><span aria-hidden="true">← </span>Work at RESI</a>
+  </p>
+  <h1>{application.positionTitle}</h1>
+  <ul class="job-facts" aria-label="Position details">
+    <li>Paid graduate internship</li>
+    <li>Kendall Square, Cambridge, MA · On-site</li>
+    <li>2–3 openings · $25 per hour · 10–25 hours per week</li>
+    <li class="job-level">Thursdays and Fridays, 10 a.m.–3 p.m., with additional hours by agreement</li>
+  </ul>
+</header>
+
+<style>
+  .page-hero {
+    padding-bottom: 24px;
+  }
+  .job-back {
+    position: relative;
+    margin-bottom: 18px;
+  }
+  .back-to-listing {
+    margin-right: 18px;
+    white-space: nowrap;
+  }
+  /* Use the left margin when it can hold the link without shifting the heading row. */
+  @media screen and (min-width: 860px) {
+    .back-to-listing {
+      position: absolute;
+      right: 100%;
+    }
+  }
+  .job-facts {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    color: var(--muted);
+  }
+  .job-facts li + li {
+    margin-top: 3px;
+  }
+  .job-facts li + li.job-level {
+    margin-top: 12px;
+  }
+</style>

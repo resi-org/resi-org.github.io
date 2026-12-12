@@ -1,30 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
+import CoordinatorHeader from '../components/CoordinatorHeader.astro';
 import Section from '../components/Section.astro';
 import application from '../data/hospitality-application.json';
-const positionTitle = 'Office Coordinator, Hospitality Operations';
 const applicationLabel = application.acceptingApplications ? 'Apply' : 'Application details';
 ---
 
 <Base
-  title={positionTitle}
+  title={application.positionTitle}
   description="Paid graduate hospitality internship at RESI in Kendall Square, Cambridge. On-site, 10–25 hours per week, $25 per hour."
   noindex
 >
   <article class="job-page">
-    <header class="page-hero">
-      <p class="job-back meta"><a href="/people#work-at-resi"><span aria-hidden="true">← </span>Work at RESI</a></p>
-      <h1>{positionTitle}</h1>
-      <ul class="job-facts" aria-label="Position details">
-        <li>Paid graduate internship</li>
-        <li>Kendall Square, Cambridge, MA · On-site</li>
-        <li>2–3 openings · $25 per hour · 10–25 hours per week</li>
-        <li class="job-level">Thursdays and Fridays, 10 a.m.–3 p.m., with additional hours by agreement</li>
-      </ul>
-      <div class="job-action">
-        <a class="button" href="/officecoord-apply/">{applicationLabel}</a>
-      </div>
-    </header>
+    <CoordinatorHeader />
+    <div class="job-action opening-action">
+      <a class="button" href="/officecoord-apply/">{applicationLabel}</a>
+    </div>
 
     <Section divider id="environment">
       <h2>Our work environment</h2>
@@ -153,20 +144,8 @@ const applicationLabel = application.acceptingApplications ? 'Apply' : 'Applicat
       margin-inline: auto;
     }
   }
-  .job-back {
-    margin-bottom: 18px;
-  }
-  .job-facts {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 24px;
-    color: var(--muted);
-  }
-  .job-facts li + li {
-    margin-top: 3px;
-  }
-  .job-facts li + li.job-level {
-    margin-top: 12px;
+  .opening-action {
+    padding-bottom: var(--section-space-before);
   }
   .job-action {
     display: flex;

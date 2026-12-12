@@ -2,9 +2,9 @@
 
 For the December 4 workshop archive, Rachel approved seven anonymous quotes with no role labels. Four cards on the left and three on the right share 15px gaps and aligned bottom edges. The cards use the shared surface, line and quotation styles and stack at 520px and below. This treatment is specific to the workshop.
 
-## December 11 — hospitality job draft design
+## December 12 — coordinator listing and application
 
-The internship listing inherits the AI Safety Researcher job layout. The application page uses the full-width, borderless 600px-high iframe and fallback link used on /ask-resilience/, with the shared page H1 and a link back to the listing. At 1280px and 390px the form and reference iframe widths matched (600px and 363px), and both listings shared the same body type, heading type, button padding and height.
+The coordinator listing and application use the same role title, facts and spacing. The top edge of the visible Google Form aligns with the top of Apply. The application adds “← Back to listing” to the left of “← Work at RESI,” using the left margin on wide screens and a shared row on narrow screens. The form accounts for Google’s internal gutters and grows taller on phones to accommodate wrapped text. This treatment is specific to the coordinator application.
 
 ## Blog post page — December 11, for Rachel’s review
 
