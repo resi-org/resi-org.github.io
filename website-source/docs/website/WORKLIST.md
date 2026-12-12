@@ -1,6 +1,6 @@
-## H7 — internship posted for direct-link review
+## H7 — internship accepting applications by direct link
 
-Source PR586 and publication PR602 merged. Application intake is closed. Before opening, confirm authorization for respondent access, verify the live Google Form, and enable acceptingApplications in the site. Join us linking remains a separate decision. Rachel is checking the eligibility preferences, food safety certification and term with Emily. [Release brief](briefs/office-coordinator-internship-2026-12-11.md).
+The Google Form is published and the website embed is deployed. People/Join us, search and sitemap inclusion remain outside this release. [Release brief](briefs/office-coordinator-internship-2026-12-11.md).
 
 ## December 11 — first blog post published at Adam’s request; review items for Rachel
 

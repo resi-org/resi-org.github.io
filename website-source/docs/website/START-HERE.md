@@ -1,6 +1,6 @@
-## December 11 — unlisted hospitality internship
+## December 11 — unlisted internship applications open
 
-Source PR586 and production PR602 merged for the internship listing and application status page. Direct-link review only. [Release brief](briefs/office-coordinator-internship-2026-12-11.md).
+The listing and application are available by direct link. The RESI Google Form is published and its embed was deployed in PR604. [Release brief](briefs/office-coordinator-internship-2026-12-11.md).
 
 ## December 6 — Master NEWS Fortune release live
 
