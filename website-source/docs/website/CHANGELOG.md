@@ -1,3 +1,7 @@
+## December 11 — coordinator title and single-term availability
+
+The unlisted role now leads with “Office Coordinator, Hospitality Operations” and “Paid graduate internship.” The schedule welcomes applicants for a single academic term. Verified title placement, typography, application buttons and spacing at 1280px and 390px. Source [PR 611](https://github.com/resi-org/resi-org.github.io/pull/611) merged at ecfadce. Production [PR 610](https://github.com/resi-org/resi-org.github.io/pull/610) merged at ba6e1b8. The [Pages deployment](https://github.com/resi-org/resi-org.github.io/actions/runs/48922021561) succeeded. The live listing, application, People, Search and sitemap matched the reviewed build; both application routes remain unlisted.
+
 ## December 11 — unlisted coordinator listing copy and spacing
 
 Both application buttons now say “Apply.” The BU note limits school preapproval to students seeking recognition toward the non-credit graduate work-experience requirement. The paragraph after the learning list now uses the same 1em gap as body paragraphs on the researcher listing. Checked the gap and application destination at 1280px and 390px. Source [PR 607](https://github.com/resi-org/resi-org.github.io/pull/607) merged at c675037. Production [PR 608](https://github.com/resi-org/resi-org.github.io/pull/608) merged at f417ffc. The [Pages deployment](https://github.com/resi-org/resi-org.github.io/actions/runs/48921418386) succeeded. Both unlisted live pages matched the reviewed build.
