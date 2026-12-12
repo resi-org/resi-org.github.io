@@ -2,19 +2,21 @@
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
 import application from '../data/hospitality-application.json';
+const positionTitle = 'Office Coordinator, Hospitality Operations';
 const applicationLabel = application.acceptingApplications ? 'Apply' : 'Application details';
 ---
 
 <Base
-  title="Hospitality Operations Graduate Internship"
+  title={positionTitle}
   description="Paid graduate hospitality internship at RESI in Kendall Square, Cambridge. On-site, 10–25 hours per week, $25 per hour."
   noindex
 >
   <article class="job-page">
     <header class="page-hero">
       <p class="job-back meta"><a href="/people#work-at-resi"><span aria-hidden="true">← </span>Work at RESI</a></p>
-      <h1>Hospitality Operations Graduate Internship</h1>
+      <h1>{positionTitle}</h1>
       <ul class="job-facts" aria-label="Position details">
+        <li>Paid graduate internship</li>
         <li>Kendall Square, Cambridge, MA · On-site</li>
         <li>2–3 openings · $25 per hour · 10–25 hours per week</li>
         <li class="job-level">Thursdays and Fridays, 10 a.m.–3 p.m., with additional hours by agreement</li>
@@ -44,7 +46,6 @@ const applicationLabel = application.acceptingApplications ? 'Apply' : 'Applicat
     <Section divider id="role">
       <h2>The internship role</h2>
       <p>
-        The formal position title for this internship is Office Coordinator, Hospitality Operations.
         The role is similar to a hospitality position at a private club or hotel, combining food service,
         visitor management, runner duties, and event coordination. Interns participate in functions
         specific to the operation of a hospitality-focused environment.
@@ -55,6 +56,7 @@ const applicationLabel = application.acceptingApplications ? 'Apply' : 'Applicat
         Compensation is $25 per hour.
       </p>
       <p>
+        You’re welcome to apply for a single academic term.
         This is primarily a seasonal position, with most hours available during the academic year.
         A reduced schedule may be available during December, January, and summer, as supports your
         academic or professional development.

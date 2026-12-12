@@ -1,6 +1,6 @@
 ## December 11 — unlisted hospitality internship routes
 
-[Hospitality Operations Graduate Internship](https://resi.org/officecoord/) links to [the open, embedded Google application](https://resi.org/officecoord-apply/). The routes use noindex and are omitted from People, Search and the sitemap. Both the Google Form embed and its privacy notice are controlled by acceptingApplications in src/data/hospitality-application.json. [Release brief](briefs/office-coordinator-internship-2026-12-11.md).
+[Office Coordinator, Hospitality Operations](https://resi.org/officecoord/) links to [the open, embedded Google application](https://resi.org/officecoord-apply/). The routes use noindex and are omitted from People, Search and the sitemap. Both the Google Form embed and its privacy notice are controlled by acceptingApplications in src/data/hospitality-application.json. [Release brief](briefs/office-coordinator-internship-2026-12-11.md).
 
 ## December 11: Blog
 
