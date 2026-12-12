@@ -1,4 +1,4 @@
-// Public session facts imported from the reading-group schedule and checked December 7, 2026.
+// Public session facts imported from the reading-group schedule and checked December 12, 2026.
 // Add confirmed sessions here; do not invent omitted weeks, leaders or end times.
 // These canonical Events records do not enter Home Announcements.
 import { eventTiming } from '../lib/event-announcement-policy';
@@ -13,18 +13,18 @@ export interface ReadingGroupSession {
 
 export const readingGroupSessions: ReadingGroupSession[] = [
   {
+    "id": "reading-group-2026-12-09",
+    "date": "2026-12-09",
+    "title": "Subliminal Learning and Internal Representations of Concepts in LLMs",
+    "discussionLeaders": ["Ben Church"],
+    "sourceHref": "https://resi-ai-safety.github.io/reading-group/#session-2026-12-09"
+  },
+  {
     "id": "reading-group-2026-12-02",
     "date": "2026-12-02",
     "title": "Subliminal Learning",
     "discussionLeaders": ["Miranda Christ"],
     "sourceHref": "https://resi-ai-safety.github.io/reading-group/#session-2026-12-02"
-  },
-  {
-    "id": "reading-group-2026-12-09",
-    "date": "2026-12-09",
-    "title": "Tasks that are Provably Hard for AI",
-    "discussionLeaders": [],
-    "sourceHref": "https://resi-ai-safety.github.io/reading-group/#session-2026-12-09"
   },
   {
     "id": "reading-group-2026-11-18",

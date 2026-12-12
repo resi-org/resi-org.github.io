@@ -1,2 +1,2 @@
 export const eventsHeading = 'Workshops, seminars and discussions about the foundations of superintelligence safety';
-export const workshopsOverview = 'bring together experts from academia, frontier labs, industry, and the wider responsible AI community to share research and interrogate both emerging and established concepts at the root of AI safety. They give academic researchers and practitioners a forum to exchange ideas, learn from one another, and build collaborations across the field.';
+export const upcomingTalksLabel = 'Upcoming seminars and talks';

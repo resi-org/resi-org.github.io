@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import { linkEventNames } from '../lib/event-name-links';
+
+// Resolve visible names in both Astro listings and imported seminar HTML
+// before publishing. No client-side script or extra layout wrapper.
+const content = await Astro.slots.render('default');
+const people = await getCollection('people');
+---
+<Fragment set:html={linkEventNames(content, people)} />

@@ -4,7 +4,7 @@ import { showVisitingResearchers } from '../data/visibility';
 import seminars from '../data/seminars';
 import { readingGroup } from '../data/reading-group';
 import { readingGroupSessions } from '../data/reading-group-sessions';
-import { eventsHeading, workshopsOverview } from '../data/events-intro';
+import { eventsHeading, upcomingTalksLabel } from '../data/events-intro';
 import { getCollection } from 'astro:content';
 import { areas, faq } from '../data/institute';
 import { groups } from '../data/groups';
@@ -57,7 +57,7 @@ const sections = [
     title: 'Events',
     url: '/events',
     category: 'Events',
-    text: `${eventsHeading}. Workshops ${workshopsOverview} ${seminars.intro.replace(/<[^>]+>/g, '')} Seminar Zoom link. Join the Seminar mailing list. Join the RESI mailing list. Upcoming Workshops. Upcoming Seminars. Upcoming Reading Group Sessions. Past events.`,
+    text: `${eventsHeading}. ${seminars.intro.replace(/<[^>]+>/g, '')} Seminar Zoom link. Join the RESI mailing list. ${upcomingTalksLabel}. Upcoming Reading Group Sessions. Past events.`,
   },
   {
     title: 'Making superintelligence safe by design',

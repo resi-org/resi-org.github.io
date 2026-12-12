@@ -1,3 +1,9 @@
+## December 12 — Events update ready for review
+
+The [local Events preview](http://127.0.0.1:4514/events/) is on `codex/events-program-and-bios-dec12`, based on `ff711df`. It combines upcoming workshops and seminars, updates the two December 9 records and adds the Events name-link rule. Local publication inventory passed against `599d791` in a separate checkout. Publication pending Rachel’s confirmation of the shared navigation and listing changes. No change to the separate reading-group automation draft.
+
+Keep Ben Church and Anastasiia Struss unlinked unless a personal homepage can be confirmed. The December 9 discussion remains in Past events by its Cambridge date even while the [group schedule](https://resi-ai-safety.github.io/reading-group/#session-2026-12-09) labels it “Up Next”. All eight sessions were compared with that schedule.
+
 ## H7 — internship accepting applications by direct link
 
 The Google Form is published and the website embed is deployed. People/Join us, search and sitemap inclusion remain outside this release. [Release brief](briefs/office-coordinator-internship-2026-12-11.md).
