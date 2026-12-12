@@ -1,6 +1,6 @@
-## December 12 — Events update ready for review
+## December 12 — Events update published and verified
 
-The [local Events preview](http://127.0.0.1:4514/events/) is on `codex/events-program-and-bios-dec12`, based on `ff711df`. It combines upcoming workshops and seminars, updates the two December 9 records and adds the Events name-link rule. Local publication inventory passed against `599d791` in a separate checkout. Publication pending Rachel’s confirmation of the shared navigation and listing changes. No change to the separate reading-group automation draft.
+Rachel approved the [Events](https://resi.org/events/) preview and shared menu. Source [PR 622](https://github.com/resi-org/resi-org.github.io/pull/622) and production [PR 623](https://github.com/resi-org/resi-org.github.io/pull/623) merged. [Pages run 48987026481](https://github.com/resi-org/resi-org.github.io/actions/runs/48987026481) succeeded and the live checks passed. The combined upcoming section, general mailing-list button, archive updates and name-link rule are live. The separate reading-group automation draft remains unchanged.
 
 Keep Ben Church and Anastasiia Struss unlinked unless a personal homepage can be confirmed. The December 9 discussion remains in Past events by its Cambridge date even while the [group schedule](https://resi-ai-safety.github.io/reading-group/#session-2026-12-09) labels it “Up Next”. All eight sessions were compared with that schedule.
 
