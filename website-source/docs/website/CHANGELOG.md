@@ -1,3 +1,9 @@
+## December 12 — December 4 workshop archive published
+
+Seven anonymous participant excerpts now precede the program. The date and hours share a line. The intro omits breakfast and ID details, the venue section is retired, and the three game notes use plain text. The conduct page returns to the workshop root. [Source PR 616](https://github.com/resi-org/resi-org.github.io/pull/616) merged at b9218be. [Production PR 617](https://github.com/resi-org/resi-org.github.io/pull/617) merged at 37bb48a. [Pages deployment](https://github.com/resi-org/resi-org.github.io/actions/runs/48984054306) succeeded.
+
+Astro check, build and the publication inventory passed. Verified the seven quotes against the approved preview and the schedule against the previous live program with the game links removed. The live workshop, stylesheet and conduct page matched the reviewed files. Verified date wrapping, card alignment, section navigation and overflow on the live site at 1280, 620, 521, 520, 390 and 320 pixels and followed the conduct return link.
+
 ## December 12 — unlisted application form layout
 
 The coordinator application uses the Ask Academia heading and subtitle treatment. The full-length application sits directly below the role name. Its responsive embed is taller than the workshop embeds. The Google Forms and job description links follow it. Checked the rendered heading, form width, and spacing at five widths from 320px to 1280px and inspected the final fields on mobile. Source [PR 614](https://github.com/resi-org/resi-org.github.io/pull/614) merged at 6f8e582. Production [PR 613](https://github.com/resi-org/resi-org.github.io/pull/613) merged at a8a25fc. [Pages deployment](https://github.com/resi-org/resi-org.github.io/actions/runs/48936210460) succeeded. Verified the unlisted application, listing, panel form pages, People, Search and sitemap against the reviewed build. This website release leaves the Google-hosted form theme in place.
