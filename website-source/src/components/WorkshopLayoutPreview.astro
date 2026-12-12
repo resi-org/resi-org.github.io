@@ -22,6 +22,19 @@ const entry = await getEntry('events', '2026-12-04-inaugural-workshop');
 if (!entry) throw new Error('The inaugural workshop record is missing.');
 const event = entry.data;
 const isPast = eventTiming(event) === 'past';
+const feedbackColumns = [
+  [
+    'I came away with new technical problems I am keen to work on, and more interest in AI safety generally.',
+    'I noticed that the RESI workshop overall seemed to occupy a missing quadrant of this attitudinal space: very concerned about the present risks, but also optimistic that we will figure them out.',
+    "Thanks to the speakers and panelists from the RESI workshop for sharing their perspectives, which made me rethink the connection between cryptography and AI.",
+    'A great forum for discussing AI safety, from the main stage to the hallway chats.',
+  ],
+  [
+    'In the past I’ve been bearish on the technical side of AI safety research since it all seemed super vibes-based, but I think this workshop convinced me there are promising and creative technical ideas here that could make real progress.',
+    'As a newcomer to the safety area, the workshop was very helpful to me. I enjoyed the wide range of perspectives present, especially in the concluding panel which was extremely enlightening.',
+    'The workshop brought a remarkable diversity of perspectives to AI resilience and security. The interactive game was a highlight — creative problem-solving at its best, and I’d love to see more of it.',
+  ],
+];
 const titleExtension = "RESI's inaugural workshop on developing scientific foundations for safer advanced AI";
 const pageTitle = `${event.title}: ${titleExtension}`;
 const subtitle = "RESI's inaugural workshop on developing scientific foundations for safer advanced AI, bringing together researchers from frontier labs, safety organizations, and academia.";
@@ -104,10 +117,8 @@ const programEntries = workshopProgram.map((session) => {
         <h1><span class="title-phrase">{event.title.split(' ')[0]}</span>{' '}{event.title.split(' ').slice(1).join(' ')}</h1>
         <p class="workshop-subtitle">{subtitle}</p>
         <div class="workshop-facts" aria-label="Date, time, location and attendance">
-          <span><time datetime={event.start.toISOString().slice(0, 10)}>{date}</time></span>
-          <span class="workshop-location">{event.location}{event.attendanceLabel && <> · {event.attendanceLabel}</>}</span>
-          <span class="workshop-hours">9am–5pm · Breakfast from 8:30am</span>
-          <span>{isPast ? 'Government-issued ID was required for check-in' : 'Government-issued ID required for check-in'}</span>
+          <span><time datetime={event.start.toISOString().slice(0, 10)}>{date}</time> · 9am–5pm</span>
+          <span class="workshop-location" id={isPast ? 'directions' : undefined}>{event.location}{event.attendanceLabel && <> · {event.attendanceLabel}</>}</span>
         </div>
       </div>
       {isPast && <div class="workshop-registration-status">
@@ -130,8 +141,9 @@ const programEntries = workshopProgram.map((session) => {
           <a href="#program">Panelists</a>
           <a href="#spotlights">RESI research spotlights</a>
         </>}
+        {isPast && <a href="#attendee-feedback">Feedback from participants</a>}
         <a href="#schedule">Program</a>
-        <a href="#directions">{isPast ? 'Venue and directions' : 'Getting here'}</a>
+        {!isPast && <a href="#directions">Getting here</a>}
       </nav>
     </header>
 
@@ -181,6 +193,16 @@ const programEntries = workshopProgram.map((session) => {
     </Section>}
 
     </>}
+
+    {isPast && <Section id="attendee-feedback" label="Feedback from participants" divider>
+      <div class="attendee-feedback">
+        {feedbackColumns.map((quotes) => <div class="feedback-column">
+          {quotes.map((quote) => <figure>
+            <blockquote><p>“{quote}”</p></blockquote>
+          </figure>)}
+        </div>)}
+      </div>
+    </Section>}
 
     <Section id="schedule" label="Program" divider>
       {!isPast && <p class="schedule-note"><em>Session times are subject to change.</em></p>}
@@ -235,7 +257,7 @@ const programEntries = workshopProgram.map((session) => {
                 ? <>{session.title.slice(0, session.title.indexOf(' ('))}{' '}<br />{session.title.slice(session.title.indexOf(' (') + 1)}</>
                 : session.title}</h3>
               {'gameTime' in session && session.gameTime && <p class="session-byline">
-                At <time datetime={`2026-12-04T${session.gameTime}:00-05:00`}>{workshopTimeLabel(session.gameTime)}</time>, play <a href="/stego-game/">An AI Steganography Game</a>. Meet fellow players at the back of floor 19.
+                At <time datetime={`2026-12-04T${session.gameTime}:00-05:00`}>{workshopTimeLabel(session.gameTime)}</time>, play An AI Steganography Game. Meet fellow players at the back of floor 19.
               </p>}
               {panel && <>
                 <ul class="participant-list" style={`--participant-count: ${panel.participants.length};`}>
@@ -288,13 +310,13 @@ const programEntries = workshopProgram.map((session) => {
 
     </>}
 
-    <Section id="directions" label={isPast ? 'Venue and directions' : 'Getting here'} divider>
+    {!isPast && <Section id="directions" label="Getting here" divider>
       <div class="arrival-copy">
         <p>Akamai building, 145 Broadway, Cambridge, MA. <a href="https://www.google.com/maps/search/?api=1&query=145+Broadway%2C+Cambridge%2C+MA+02142" target="_blank" rel="noopener noreferrer">Google Maps</a></p>
         <p>To reach the Akamai building entrance, head first to <a href="https://www.google.com/maps/search/?api=1&query=sweetgreen%2C+201+Galileo+Galilei+Way%2C+Cambridge%2C+MA" target="_blank" rel="noopener noreferrer">sweetgreen</a> (201 Galileo Galilei Way), then walk toward the construction.</p>
         <p>Public transport is recommended: take the Red Line to Kendall/MIT, approximately a <a href="https://www.google.com/maps/dir/?api=1&origin=Kendall%2FMIT+station%2C+Cambridge%2C+MA&destination=145+Broadway%2C+Cambridge%2C+MA+02142&travelmode=walking" target="_blank" rel="noopener noreferrer">6-minute walk</a> away. Nearby paid public parking options include the <a href="https://www.google.com/maps/search/?api=1&query=Kendall+Center+Green+Garage%2C+90+Broadway%2C+Cambridge%2C+MA" target="_blank" rel="noopener noreferrer">Green Garage</a> on Broadway and the <a href="https://www.google.com/maps/search/?api=1&query=Kendall+Center+Yellow+Garage%2C+Cambridge%2C+MA" target="_blank" rel="noopener noreferrer">Yellow Garage</a> with an entrance on Ames Place.</p>
       </div>
-    </Section>
+    </Section>}
 
     <div class="workshop-closing-invitation" id="join-us">
       {!isPast && event.interestUrl && <div class="workshop-invitation">
@@ -489,8 +511,23 @@ const programEntries = workshopProgram.map((session) => {
   .program-panels { list-style: none; padding: 0; margin: 0; display: grid; gap: 30px; }
   .program-panels li { margin: 0; }
   .program-panels h3 { margin: 0; font: 700 var(--talk-title-size)/1.25 var(--serif); letter-spacing: -0.005em; }
-  .workshop-page :global(#speakers > .section-label), .workshop-page :global(#program > .section-label), .workshop-page :global(#spotlights > .section-label), .workshop-page :global(#schedule > .section-label), .workshop-page :global(#directions > .section-label) {
+  .workshop-page :global(#speakers > .section-label), .workshop-page :global(#program > .section-label), .workshop-page :global(#spotlights > .section-label), .workshop-page :global(#schedule > .section-label), .workshop-page :global(#attendee-feedback > .section-label), .workshop-page :global(#directions > .section-label) {
     font: 700 var(--workshop-section-size)/1.25 var(--serif); letter-spacing: -0.005em; text-transform: none;
+  }
+  .attendee-feedback { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+  .feedback-column { display: flex; flex-direction: column; gap: 15px; }
+  .attendee-feedback figure {
+    flex: 1 0 auto;
+    display: grid;
+    align-content: center;
+    margin: 0;
+    padding: 16.5px;
+    border: 0.75px solid var(--line);
+    border-radius: 1.5px;
+    background: var(--surface);
+  }
+  @media (max-width: 520px) {
+    .attendee-feedback { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 480px) {
     .workshop-page { --talk-title-size: 17.25px; --workshop-section-size: 21px; }

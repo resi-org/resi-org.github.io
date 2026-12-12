@@ -1,3 +1,7 @@
+## December 12 — December 4 workshop archive
+
+The archived workshop shows the date and hours together, followed by the city and attendance format. Seven anonymous excerpts under Feedback from participants precede the compact program. The program retains its breakfast entry and three game notes as plain text. The former directions anchor resolves to the city in the introduction. The Code of conduct page links back to the workshop root.
+
 ## December 11 — unlisted hospitality internship routes
 
 [Office Coordinator, Hospitality Operations](https://resi.org/officecoord/) links to [the open, embedded Google application](https://resi.org/officecoord-apply/). The routes use noindex and are omitted from People, Search and the sitemap. Both the Google Form embed and its privacy notice are controlled by acceptingApplications in src/data/hospitality-application.json. [Release brief](briefs/office-coordinator-internship-2026-12-11.md).
