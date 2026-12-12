@@ -1,21 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
-import FormPageHeading from '../components/FormPageHeading.astro';
+import CoordinatorHeader from '../components/CoordinatorHeader.astro';
 import application from '../data/hospitality-application.json';
 const embedUrl = new URL(application.responderUrl);
 embedUrl.searchParams.set('embedded', 'true');
 ---
 
 <Base
-  title="Internship application · Office Coordinator, Hospitality Operations"
+  title={`Internship application · ${application.positionTitle}`}
   description="Application for the Office Coordinator, Hospitality Operations graduate internship at RESI."
   noindex
 >
-  <FormPageHeading heading="Internship application" subtitle="Office Coordinator, Hospitality Operations" />
+  <CoordinatorHeader showBackToListing />
   <div class="prose">
     {!application.acceptingApplications && <p>Applications are not open yet.</p>}
     {application.acceptingApplications && <>
-      <iframe src={embedUrl.href} title="Office Coordinator, Hospitality Operations application" height="3000"></iframe>
+      <div class="application-form">
+        <iframe src={embedUrl.href} title={`${application.positionTitle} application`} height="3000"></iframe>
+      </div>
       <p class="form-fallback">Form not loading? <a href={application.responderUrl}>Open in Google Forms</a></p>
     </>}
     <p class="form-fallback"><a href="/officecoord/">Read the job description</a></p>
@@ -23,13 +25,27 @@ embedUrl.searchParams.set('embedded', 'true');
 </Base>
 
 <style>
-  iframe { display: block; width: 100%; border: 0; }
-  /* The long application wraps onto more lines on phones. */
-  @media (max-width: 650px) {
-    iframe { height: clamp(3000px, calc(5050px - 340vw), 4250px); }
+  /* Google adds a 12px top inset and uses 90% of the embed for its cards. */
+  .application-form {
+    margin-top: -12px;
+  }
+  iframe {
+    display: block;
+    width: calc(100% / 0.9);
+    margin-inline: calc(-5% / 0.9);
+    border: 0;
+  }
+  /* Preserve the help control in Google's gutter and clip only the offscreen edges. */
+  @media (max-width: 700px) {
+    .application-form {
+      margin-inline: -13.5px;
+      padding-inline: 13.5px;
+      overflow-x: clip;
+    }
+    iframe { height: max(3000px, calc(4750px - 300vw)); }
   }
   @media (max-width: 360px) {
-    iframe { height: 4200px; }
+    iframe { height: 4000px; }
   }
   .form-fallback { text-align: center; }
 </style>
