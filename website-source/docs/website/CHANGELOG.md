@@ -1,3 +1,11 @@
+## December 13 — Blog heading and RSS subscriptions
+
+The [blog](https://resi.org/blog/) has one heading, “Research updates by RESI researchers and collaborators”, with the small RSS feed link below it. The navigation and browser title keep “Blog”. The heading and Search excerpt shipped in [source PR 628](https://github.com/resi-org/resi-org.github.io/pull/628) at `cef7897` and [publication PR 629](https://github.com/resi-org/resi-org.github.io/pull/629) at `0162c58`.
+
+The direct XML link looked blank in a browser. Blog and Search now link to [Subscribe via RSS](https://resi.org/blog/rss/), also the address to share in email. The page shows the feed URL and a copy button. The [XML feed](https://resi.org/blog/rss.xml), automatic discovery and article are unchanged. [Source PR 632](https://github.com/resi-org/resi-org.github.io/pull/632) merged at `ecdc36e` and [publication PR 633](https://github.com/resi-org/resi-org.github.io/pull/633) at `cae42fc`. [Pages run 49156474945](https://github.com/resi-org/resi-org.github.io/actions/runs/49156474945) succeeded.
+
+Astro check, build, 29 tests, publication inventory, XML parsing and whitespace checks passed. Checked the generated copy action with clipboard permission denied and unavailable. Live checks covered direct access, the Blog link and return, Search for RSS, the exact copied address and no horizontal overflow at 1280, 390 and 320 px. The title and button matched Events at 1280 and 390 px. No email was sent or feed reader account changed.
+
 ## December 13 — Search heading
 
 Updated the Search heading to “What are you looking for?” above the “Search the website” label. Source PR 630 merged at f1c1447 and publication PR 631 merged at 1990d4a. Pages run 49155715804 succeeded. Astro diagnostics, build and publication inventory passed. Only the heading changed in the generated site. Live Search matched the reviewed page at 1280, 390 and 320 pixels, including filtering, empty results, Enter and Escape.
