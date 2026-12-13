@@ -5,7 +5,7 @@ import seminars from '../data/seminars';
 import { readingGroup } from '../data/reading-group';
 import { readingGroupSessions } from '../data/reading-group-sessions';
 import { eventsHeading, upcomingTalksLabel } from '../data/events-intro';
-import { blogHeading } from '../data/blog';
+import { blogHeading, blogSubscribePath } from '../data/blog';
 import { getCollection } from 'astro:content';
 import { areas, faq } from '../data/institute';
 import { groups } from '../data/groups';
@@ -34,7 +34,13 @@ const sections = [
     title: 'Blog',
     url: '/blog/',
     category: 'Blog',
-    text: `${blogHeading}. RSS feed.`,
+    text: `${blogHeading}.`,
+  },
+  {
+    title: 'Subscribe via RSS',
+    url: blogSubscribePath,
+    category: 'Blog',
+    text: 'Copy the RESI blog feed address to follow new posts in your RSS reader.',
   },
   {
     title: 'Cryptographic defenses against covert AI communication',

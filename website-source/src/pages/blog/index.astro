@@ -4,66 +4,22 @@ import Section from '../../components/Section.astro';
 import { fmtDay } from '../../lib/announcements';
 import {
   blogDescription,
-  blogFeedPath,
   blogHeading,
   blogPostDate,
   blogPostPath,
+  blogSubscribePath,
   sortedBlogPosts,
 } from '../../data/blog';
 
 // Blog index. Posts use the News entry treatment: date, title, authors, summary.
 const posts = sortedBlogPosts();
-const feedUrl = new URL(blogFeedPath, Astro.site).href;
 ---
 
 <Base title="Blog" description={blogDescription}>
   <header class="page-hero">
     <h1>{blogHeading}</h1>
-    <p class="intro"><a id="rss-link" href={feedUrl} type="application/rss+xml">RSS feed</a></p>
-    <p id="rss-subscribe" hidden>
-      Paste this address into your RSS reader to follow new posts.<br />
-      {feedUrl}
-      <span class="actions">
-        <button class="button" type="button">Copy feed address</button>
-        <span role="status"></span>
-      </span>
-    </p>
+    <p class="intro"><a href={blogSubscribePath}>RSS feed</a></p>
   </header>
-
-  <script>
-    const link = document.querySelector<HTMLAnchorElement>('#rss-link')!;
-    const help = document.querySelector<HTMLElement>('#rss-subscribe')!;
-    const copy = help.querySelector('button')!;
-    const status = help.querySelector<HTMLElement>('[role="status"]')!;
-
-    // Keep the real feed URL for link copying, new tabs and non-scripted visits.
-    const setOpen = (open: boolean) => {
-      help.hidden = !open;
-      link.setAttribute('aria-expanded', String(open));
-      status.textContent = '';
-    };
-    link.setAttribute('aria-controls', help.id);
-    setOpen(false);
-    link.addEventListener('click', (event) => {
-      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      setOpen(Boolean(help.hidden));
-    });
-    link.closest('header')!.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !help.hidden) {
-        setOpen(false);
-        link.focus();
-      }
-    });
-    copy.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(link.href);
-        status.textContent = 'Address copied.';
-      } catch {
-        status.textContent = 'Select and copy the address above.';
-      }
-    });
-  </script>
 
   <Section id="posts">
     <ul class="announcement-list">

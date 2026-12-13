@@ -1,0 +1,33 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { blogFeedPath } from '../../../data/blog';
+
+const feedUrl = new URL(blogFeedPath, Astro.site).href;
+---
+
+<Base title="Subscribe via RSS" description="Follow new posts from the RESI blog in your RSS reader.">
+  <header class="page-hero">
+    <h1>Subscribe via RSS</h1>
+    <p class="intro">
+      To follow the <a href="/blog/">RESI blog</a>, copy the address below and add it as a new feed in your RSS reader.
+    </p>
+    <p class="intro" id="feed-address">{feedUrl}</p>
+    <div class="actions js-only">
+      <button class="button" type="button" id="copy-feed">Copy feed address</button>
+      <span id="copy-status" role="status"></span>
+    </div>
+  </header>
+
+  <script>
+    const address = document.getElementById('feed-address')!;
+    const status = document.getElementById('copy-status')!;
+    document.getElementById('copy-feed')!.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(address.textContent.trim());
+        status.textContent = 'Address copied.';
+      } catch {
+        status.textContent = 'Select and copy the address above.';
+      }
+    });
+  </script>
+</Base>
