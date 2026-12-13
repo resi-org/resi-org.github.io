@@ -10,7 +10,7 @@ The Google Form is published and the website embed is deployed. People/Join us, 
 
 ## December 11 — first blog post published at Adam’s request; review items for Rachel
 
-Adam asked for the post “Cryptographic defenses against covert AI communication” to go live and be connected to Home. Open for Rachel: (1) review the page’s local figure, footnote and reference treatments recorded in DESIGN-AND-EDITORIAL; (2) confirm the new rule that a News record pointing at a RESI-hosted page links straight to it from Home and News; (3) Adam has since requested a blog index and RSS feed, live at `/blog/` and `/blog/rss.xml`; Adam then asked for Blog in the header menu, also live; still open for Rachel is the index’s intro sentence (see DESIGN-AND-EDITORIAL); Adam has since retired the unlisted draft `blog/drafts/collusion.html`; it forwards to the post. See CHANGELOG for verification.
+Adam asked for the post “Cryptographic defenses against covert AI communication” to go live and be connected to Home. Open for Rachel: (1) review the page’s local figure, footnote and reference treatments recorded in DESIGN-AND-EDITORIAL; (2) confirm the new rule that a News record pointing at a RESI-hosted page links straight to it from Home and News. The blog index, RSS feed and Blog menu link are live. On December 13 Rachel resolved the index wording by choosing a descriptive heading and a separate RSS link below it. The retired draft `blog/drafts/collusion.html` forwards to the post. See CHANGELOG for verification.
 
 ## December 9 — Adam’s editorial batch
 

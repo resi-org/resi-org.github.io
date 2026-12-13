@@ -65,6 +65,7 @@ export const blogPostPath = (post: BlogPost) => `/blog/${post.slug}/`;
 
 export const blogFeedPath = '/blog/rss.xml';
 export const blogTitle = 'RESI Blog';
+export const blogHeading = 'Research updates by RESI researchers and collaborators';
 export const blogDescription =
   'Posts by RESI researchers and collaborators on the scientific foundations of safe by design AI.';
 
