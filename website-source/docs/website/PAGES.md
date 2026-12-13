@@ -6,7 +6,9 @@ The archived workshop shows the date and hours together, followed by the city an
 
 [Office Coordinator, Hospitality Operations](https://resi.org/officecoord/) links to [the open, embedded Google application](https://resi.org/officecoord-apply/). Both pages use `src/components/CoordinatorHeader.astro` for the role details and back links. The routes use noindex and are omitted from People, Search and the sitemap. Both the Google Form embed and its privacy notice are controlled by acceptingApplications in src/data/hospitality-application.json. [Release brief](briefs/office-coordinator-internship-2026-12-11.md).
 
-## December 11: Blog
+## December 13 — Blog
+
+Use [Subscribe via RSS](https://resi.org/blog/rss/) for email links, Search and the small “RSS feed” link below the blog heading. The page in `src/pages/blog/rss/index.astro` shows the feed address even without JavaScript. Its copy button copies that address. Keep `/blog/rss.xml` as the feed for readers and automatic discovery. Both paths live in `src/data/blog.ts`.
 
 `/blog/` lists RESI’s blog posts, source `src/pages/blog/index.astro`. `/blog/rss.xml` is the RSS feed, source `src/pages/blog/rss.xml.ts`; the shared Base layout points every page’s head at it. Both read `src/data/blog.ts`, which holds each post’s title, date, authors, description, summary and share image. To add a post, add its record there and create its page at `src/pages/blog/<slug>.astro`, reading its metadata with `blogPost('<slug>')`; `tests/blog.test.mjs` fails when records and pages disagree. Also add the post to `public/sitemap.xml`, give it a manual Search entry in `src/pages/search.astro`, and add a News record if it should appear on News and Home. Blog is a header menu item after News, in `src/components/Header.astro` (Adam’s request, December 11). Visitors also reach the index from a post’s “← Blog” link and from Search.
 

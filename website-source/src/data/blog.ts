@@ -64,6 +64,7 @@ export function blogPost(slug: string): BlogPost {
 export const blogPostPath = (post: BlogPost) => `/blog/${post.slug}/`;
 
 export const blogFeedPath = '/blog/rss.xml';
+export const blogSubscribePath = '/blog/rss/';
 export const blogTitle = 'RESI Blog';
 export const blogHeading = 'Research updates by RESI researchers and collaborators';
 export const blogDescription =
