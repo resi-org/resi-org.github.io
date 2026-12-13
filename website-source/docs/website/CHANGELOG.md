@@ -1,3 +1,7 @@
+## December 13 — Search heading
+
+Updated the Search heading to “What are you looking for?” above the “Search the website” label. Source PR 630 merged at f1c1447 and publication PR 631 merged at 1990d4a. Pages run 49155715804 succeeded. Astro diagnostics, build and publication inventory passed. Only the heading changed in the generated site. Live Search matched the reviewed page at 1280, 390 and 320 pixels, including filtering, empty results, Enter and Escape.
+
 ## December 12 — coordinator listing floor correction
 
 Corrected the office floor in Perks to the 12th floor in the original role description. Verified the two-digit change, desktop and mobile layout, both Apply links, the publication inventory and the live unlisted page. [Source PR 626](https://github.com/resi-org/resi-org.github.io/pull/626) merged at 2e69dc2. [Publication PR 625](https://github.com/resi-org/resi-org.github.io/pull/625) merged at 4af23e4. [Pages deployment](https://github.com/resi-org/resi-org.github.io/actions/runs/48988567211) succeeded. The listing, People, Search and sitemap matched the reviewed build.
