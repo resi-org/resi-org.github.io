@@ -1,6 +1,6 @@
-## December 12 — workshop feedback cards
+## December 14 — workshop feedback cards
 
-For the December 4 workshop archive, Rachel approved seven anonymous quotes with no role labels. Four cards on the left and three on the right share 15px gaps and aligned bottom edges. The cards use the shared surface, line and quotation styles and stack at 520px and below. This treatment is specific to the workshop.
+For the December 4 archive, Rachel approved seven anonymous quotes up front and four more on expansion. Put three longer cards on the left and four on the right, with two per column in the additional group. Balance the two groups independently with flexible heights, 15px gaps and aligned bottom edges. Preserve the shared surface, line and quotation styles, no role labels and single-column stacking at 520px and below. For this workshop, “View more feedback” and “View less feedback” follow the right-aligned Home announcement links, with the shared disclosure plus in place of the arrow.
 
 ## December 12 — coordinator listing and application
 

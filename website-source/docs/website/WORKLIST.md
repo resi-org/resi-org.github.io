@@ -1,3 +1,7 @@
+## December 14 — Expanded workshop feedback published and verified
+
+The [December 4 archive](https://resi.org/workshops/safe-by-design-superintelligence/#attendee-feedback) now has seven featured quotes and four more behind the right-aligned toggle. All previous quotes are retained. Desktop and mobile checks passed. See [release evidence](CHANGELOG.md#december-14--expandable-workshop-feedback).
+
 ## December 12 — Events update published and verified
 
 Rachel approved the [Events](https://resi.org/events/) preview and shared menu. Source [PR 622](https://github.com/resi-org/resi-org.github.io/pull/622) and production [PR 623](https://github.com/resi-org/resi-org.github.io/pull/623) merged. [Pages run 48987026481](https://github.com/resi-org/resi-org.github.io/actions/runs/48987026481) succeeded and the live checks passed. The combined upcoming section, general mailing-list button, archive updates and name-link rule are live. The separate reading-group automation draft remains unchanged.
