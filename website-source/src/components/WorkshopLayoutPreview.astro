@@ -2,6 +2,8 @@
 import { getEntry, getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
+import DisclosureControl from './DisclosureControl.astro';
+import WorkshopFeedbackCards from './WorkshopFeedbackCards.astro';
 import Arrow from '../components/Arrow.astro';
 import WorkshopPortrait from '../components/WorkshopPortrait.astro';
 import WorkshopBioLink from '../components/WorkshopBioLink.astro';
@@ -24,13 +26,23 @@ const event = entry.data;
 const isPast = eventTiming(event) === 'past';
 const feedbackColumns = [
   [
+    "From discussions, I learned a lot about the assumptions underlying many current cryptography protocols, and the potential for AI to design provably safe cryptography. From the other direction, I also learned about how tools and methods from cryptography could be used to design and verify safe AI systems.",
+    "The RESI workshop had the highest density of CS theory experts I've ever seen in diverse fields such as cryptography, complexity theory and formal verification — all laser-focused on how to leverage these tools to make advanced AI safe.",
     'In the past I’ve been bearish on the technical side of AI safety research since it all seemed super vibes-based, but I think this workshop convinced me there are promising and creative technical ideas here that could make real progress.',
-    'As a newcomer to the safety area, the workshop was very helpful to me. I enjoyed the wide range of perspectives present, especially in the concluding panel which was extremely enlightening.',
-    'The workshop brought a remarkable diversity of perspectives to AI resilience and security. The interactive game was a highlight — creative problem-solving at its best, and I’d love to see more of it.',
   ],
   [
     'I came away with new technical problems I am keen to work on, and more interest in AI safety generally.',
     'I noticed that the RESI workshop overall seemed to occupy a missing quadrant of this attitudinal space: very concerned about the present risks, but also optimistic that we will figure them out.',
+    'As a newcomer to the safety area, the workshop was very helpful to me. I enjoyed the wide range of perspectives present, especially in the concluding panel which was extremely enlightening.',
+    'The workshop brought a remarkable diversity of perspectives to AI resilience and security. The interactive game was a highlight — creative problem-solving at its best, and I’d love to see more of it.',
+  ],
+];
+const additionalFeedbackColumns = [
+  [
+    "While the research was serious and sometimes sobering, it was also a chance for people who care deeply to come together and enjoy each other.",
+    "It was very valuable to get to meet and hear from all of these experts and discover overlap of interests!",
+  ],
+  [
     "Thanks to the speakers and panelists from the RESI workshop for sharing their perspectives, which made me rethink the connection between cryptography and AI.",
     'A great forum for discussing AI safety, from the main stage to the hallway chats.',
   ],
@@ -195,13 +207,15 @@ const programEntries = workshopProgram.map((session) => {
     </>}
 
     {isPast && <Section id="attendee-feedback" label="Feedback from participants" divider>
-      <div class="attendee-feedback">
-        {feedbackColumns.map((quotes) => <div class="feedback-column">
-          {quotes.map((quote) => <figure>
-            <blockquote><p>“{quote}”</p></blockquote>
-          </figure>)}
-        </div>)}
-      </div>
+      <WorkshopFeedbackCards columns={feedbackColumns} />
+      <details class="explanatory-disclosure inline-disclosure more-feedback">
+        <summary>
+          <span class="disclosure-label-closed">View more feedback</span>
+          <span class="disclosure-label-open">View less feedback</span>
+          <DisclosureControl showHint={false} />
+        </summary>
+        <WorkshopFeedbackCards columns={additionalFeedbackColumns} />
+      </details>
     </Section>}
 
     <Section id="schedule" label="Program" divider>
@@ -514,20 +528,27 @@ const programEntries = workshopProgram.map((session) => {
   .workshop-page :global(#speakers > .section-label), .workshop-page :global(#program > .section-label), .workshop-page :global(#spotlights > .section-label), .workshop-page :global(#schedule > .section-label), .workshop-page :global(#attendee-feedback > .section-label), .workshop-page :global(#directions > .section-label) {
     font: 700 var(--workshop-section-size)/1.25 var(--serif); letter-spacing: -0.005em; text-transform: none;
   }
-  .attendee-feedback { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
-  .feedback-column { display: flex; flex-direction: column; gap: 15px; }
-  .attendee-feedback figure {
-    flex: 1 0 auto;
-    display: grid;
-    align-content: center;
-    margin: 0;
-    padding: 16.5px;
-    border: 0.75px solid var(--line);
-    border-radius: 1.5px;
-    background: var(--surface);
+  /* Match the homepage section links while retaining the 33px disclosure target. */
+  .more-feedback { margin-top: 15px; }
+  .more-feedback summary {
+    display: flex;
+    align-items: center;
+    gap: 10.5px;
+    width: fit-content;
+    margin-inline-start: auto;
+    min-height: var(--disclosure-target-size);
+    color: var(--accent);
+    font: 400 12.75px/1.65 var(--sans);
   }
-  @media (max-width: 520px) {
-    .attendee-feedback { grid-template-columns: minmax(0, 1fr); }
+  .more-feedback :global(.disclosure-control) {
+    /* Center the plus in the same space as the 13.5px section-link arrow. */
+    margin-inline: calc((13.5px - var(--disclosure-target-size)) / 2);
+  }
+  .more-feedback :global(.disclosure-control-icon) { color: inherit; }
+  .more-feedback[open] summary { margin-bottom: 15px; }
+  .more-feedback summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  @media print {
+    .more-feedback summary { display: none; }
   }
   @media (max-width: 480px) {
     .workshop-page { --talk-title-size: 17.25px; --workshop-section-size: 21px; }
