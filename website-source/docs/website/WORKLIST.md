@@ -1,3 +1,7 @@
+## December 14 — Giannis Daras published and verified
+
+[Giannis Daras](https://resi.org/people/#giannis-daras) is listed on the research team with the approved “high-quality samples” wording, his selected publications and the supplied mural portrait. Verified Search and the homepage rotation. [Release details](CHANGELOG.md#december-14--giannis-daras).
+
 ## December 14 — Workshop feedback toggle published and verified
 
 The [workshop feedback](https://resi.org/workshops/safe-by-design-superintelligence/#attendee-feedback) toggle now follows all visible cards. Mobile collapse keeps the control in view. [Live checks passed](CHANGELOG.md#december-14--workshop-feedback-toggle-placement).

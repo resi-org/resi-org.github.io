@@ -1,3 +1,11 @@
+## December 14 — Giannis Daras
+
+Added [Giannis Daras](https://resi.org/people/#giannis-daras) between Miranda Christ and Greg Gluch with his website, approved Ambient Diffusion bio ending in “generate high-quality samples while memorizing fewer training examples,” and the [DALLE-2](https://arxiv.org/abs/2206.00169) and [memorization](https://arxiv.org/abs/2502.21278) papers he selected. The shared framing uses the original mural portrait without retouching.
+
+[Source PR 642](https://github.com/resi-org/resi-org.github.io/pull/642) contains application commit `67d9c86`. [Publication PR 643](https://github.com/resi-org/resi-org.github.io/pull/643) merged as `2776b6de33dcdbe3a69a89bcbf58e614b6e2bbaf`. [Pages run 49365297651](https://github.com/resi-org/resi-org.github.io/actions/runs/49365297651) succeeded. Only the Home, People and Search HTML and his portrait changed in production. All four live files matched the reviewed build.
+
+Astro check, build, publication inventory and whitespace checks passed. Verified the live bio, both selected papers, website link, Search and portrait in Chromium and WebKit at 1280, 390 and 320 pixels. All 26 non-founder portraits cycled through the 18 slots on desktop and mobile, appeared together with reduced motion, and matched their People profiles. The three founders remain separate. Confirmed that clicking Giannis’s homepage portrait opens his profile.
+
 ## December 14 — Workshop feedback toggle placement
 
 Rachel approved moving “View less feedback” below the additional four cards, keeping a 15px gap between groups. [Source PR 640](https://github.com/resi-org/resi-org.github.io/pull/640) contains application commit `cac57b1`. [Publication PR 641](https://github.com/resi-org/resi-org.github.io/pull/641) merged as `aa24cdc6d774445d3a45028efb58a4e534a4f2db`, changing only the generated workshop HTML and stylesheet. [Pages run 49359624375](https://github.com/resi-org/resi-org.github.io/actions/runs/49359624375) succeeded.

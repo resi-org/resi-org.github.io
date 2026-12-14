@@ -27,6 +27,10 @@ const portraitFraming: Record<string, { position?: string; scale?: number; origi
     scale: 1.10,
     origin: '50% 35%',
   },
+  'giannis-daras': {
+    scale: 3.16,
+    origin: '74% 19%',
+  },
   'greg-gluch': {
     position: '50% 35%',
   },
