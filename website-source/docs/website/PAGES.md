@@ -1,6 +1,6 @@
 ## December 14 — December 4 workshop archive
 
-The archived workshop shows the date and hours together, followed by the city and attendance format. Feedback from participants precedes the compact program. Seven anonymous quotes appear immediately and “View more feedback” reveals four more. Both groups use `WorkshopFeedbackCards.astro` with the selections in `WorkshopLayoutPreview.astro`. The program retains its breakfast entry and three game notes as plain text. The former directions anchor resolves to the city in the introduction. The Code of conduct page links back to the workshop root.
+The archived workshop shows the date and hours together, followed by the city and attendance format. Feedback from participants precedes the compact program. Seven anonymous quotes appear immediately and “View more feedback” reveals four more directly below them. “View less feedback” follows the last card. Both groups use `WorkshopFeedbackCards.astro` with the selections in `WorkshopLayoutPreview.astro`. The program retains its breakfast entry and three game notes as plain text. The former directions anchor resolves to the city in the introduction. The Code of conduct page links back to the workshop root.
 
 ## December 11 — unlisted hospitality internship routes
 
