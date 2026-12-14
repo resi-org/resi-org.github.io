@@ -1,6 +1,6 @@
-## December 14: workshop feedback column order prepared
+## December 14: workshop feedback column order live
 
-Adam requested swapping the two Feedback from participants columns on the December 4 workshop page. Reordered the two source groups so the former second column appears first on desktop and first in the stacked mobile/reading order. All seven quotes retain their wording and order within their group; styles and other content are unchanged. Publication and verification are pending.
+Adam requested swapping the two Feedback from participants columns on the December 4 workshop page. Reordered the two source groups so the former second column appears first on desktop and first in the stacked mobile/reading order. All seven quotes retain their wording and order within their group; styles and other content are unchanged. Source [PR 636](https://github.com/resi-org/resi-org.github.io/pull/636) and generated-only [publication PR 637](https://github.com/resi-org/resi-org.github.io/pull/637); production merge `bbdd6b251e257aa6d7a3a59fbd2b3d2210168c0f`. [Pages run 49343420315](https://github.com/resi-org/resi-org.github.io/actions/runs/49343420315) succeeded. Astro check (89 files, zero diagnostics), build, mandatory publication inventory and whitespace checks passed. An exact generated comparison confirms that only the two existing column blocks exchanged positions. Desktop 1280px and phone 390px previews show the correct order with no overflow. The live workshop HTML matches the reviewed publication byte for byte, and the live desktop view confirms the former second group on the left. Proof: `feedback-order-2026-12-14/live-feedback-order.png` in the task workspace.
 
 ## December 13 — Blog heading and RSS subscriptions
 
