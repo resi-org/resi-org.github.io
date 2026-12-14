@@ -1,3 +1,7 @@
+## December 14: workshop feedback column order prepared
+
+Adam requested swapping the two Feedback from participants columns on the December 4 workshop page. Reordered the two source groups so the former second column appears first on desktop and first in the stacked mobile/reading order. All seven quotes retain their wording and order within their group; styles and other content are unchanged. Publication and verification are pending.
+
 ## December 13 — Blog heading and RSS subscriptions
 
 The [blog](https://resi.org/blog/) has one heading, “Research updates by RESI researchers and collaborators”, with the small RSS feed link below it. The navigation and browser title keep “Blog”. The heading and Search excerpt shipped in [source PR 628](https://github.com/resi-org/resi-org.github.io/pull/628) at `cef7897` and [publication PR 629](https://github.com/resi-org/resi-org.github.io/pull/629) at `0162c58`.
