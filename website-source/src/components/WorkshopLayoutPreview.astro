@@ -216,6 +216,25 @@ const programEntries = workshopProgram.map((session) => {
         </summary>
         <WorkshopFeedbackCards columns={additionalFeedbackColumns} />
       </details>
+      <script>
+        const feedback = document.querySelector<HTMLDetailsElement>('.more-feedback');
+        const toggle = feedback?.querySelector('summary');
+        if (feedback && toggle) {
+          toggle.addEventListener('click', () => {
+            const before = toggle.getBoundingClientRect().top;
+            // Wait for the native disclosure to move the control below the visible cards.
+            requestAnimationFrame(() => {
+              if (feedback.open) {
+                feedback.querySelector('figure')?.scrollIntoView({ block: 'nearest' });
+              } else {
+                const after = toggle.getBoundingClientRect().top;
+                const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+                if (after < inset) window.scrollBy(0, after - before);
+              }
+            });
+          });
+        }
+      </script>
     </Section>}
 
     <Section id="schedule" label="Program" divider>
@@ -545,7 +564,10 @@ const programEntries = workshopProgram.map((session) => {
     margin-inline: calc((13.5px - var(--disclosure-target-size)) / 2);
   }
   .more-feedback :global(.disclosure-control-icon) { color: inherit; }
-  .more-feedback[open] summary { margin-bottom: 15px; }
+  @media screen {
+    .more-feedback[open] { display: flex; flex-direction: column; }
+    .more-feedback[open] summary { order: 1; margin-top: 15px; }
+  }
   .more-feedback summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
   @media print {
     .more-feedback summary { display: none; }

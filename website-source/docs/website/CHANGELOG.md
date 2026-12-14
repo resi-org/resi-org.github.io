@@ -1,3 +1,9 @@
+## December 14 — Workshop feedback toggle placement
+
+Rachel approved moving “View less feedback” below the additional four cards, keeping a 15px gap between groups. [Source PR 640](https://github.com/resi-org/resi-org.github.io/pull/640) contains application commit `cac57b1`. [Publication PR 641](https://github.com/resi-org/resi-org.github.io/pull/641) merged as `aa24cdc6d774445d3a45028efb58a4e534a4f2db`, changing only the generated workshop HTML and stylesheet. [Pages run 49359624375](https://github.com/resi-org/resi-org.github.io/actions/runs/49359624375) succeeded.
+
+Astro check, build, publication inventory and whitespace checks passed. Live HTML and CSS matched the approved output. All eleven quotes, their order and the program are unchanged. Verified both toggle states in Chromium and WebKit at seven widths from 320px to 1280px, including keyboard activation, aligned bottoms, 15px gaps and single-column stacking at 520px and below. Reviewed desktop and mobile captures. Touch simulation at 390px and 320px confirmed that collapsing keeps the control in view and Program navigation works.
+
 ## December 14 — Expandable workshop feedback
 
 Rachel approved the anonymous seven-plus-four selection and right-aligned disclosure. [Source PR 638](https://github.com/resi-org/resi-org.github.io/pull/638) contains application commit `8b4cdaf`. [Publication PR 639](https://github.com/resi-org/resi-org.github.io/pull/639) merged as `d0748a9bed685c0f2a05987a6ac60cf957d1c8f7`. Only workshop HTML and the new stylesheet were deployed. [Pages run 49354828163](https://github.com/resi-org/resi-org.github.io/actions/runs/49354828163) succeeded.

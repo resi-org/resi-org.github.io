@@ -1,3 +1,7 @@
+## December 14 — Workshop feedback toggle published and verified
+
+The [workshop feedback](https://resi.org/workshops/safe-by-design-superintelligence/#attendee-feedback) toggle now follows all visible cards. Mobile collapse keeps the control in view. [Live checks passed](CHANGELOG.md#december-14--workshop-feedback-toggle-placement).
+
 ## December 14 — Expanded workshop feedback published and verified
 
 The [December 4 archive](https://resi.org/workshops/safe-by-design-superintelligence/#attendee-feedback) now has seven featured quotes and four more behind the right-aligned toggle. All previous quotes are retained. Desktop and mobile checks passed. See [release evidence](CHANGELOG.md#december-14--expandable-workshop-feedback).
