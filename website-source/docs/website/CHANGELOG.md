@@ -1,3 +1,9 @@
+## December 15 — Quantum group credit and shorter interest form
+
+The [interest page](https://resi.org/quantumgroup-interest/) now says “RESI Working Group led by Greg Gluch” with his name linked to his People bio. The form combines motivation and topics before participation, then ends with the weekday availability grid. Removed the extra scheduling prompt and reduced the frame heights. No responses had been received at the time of editing.
+
+Source [PR 650](https://github.com/resi-org/resi-org.github.io/pull/650) `8d8707d` and [PR 651](https://github.com/resi-org/resi-org.github.io/pull/651) `e2b9fad` passed Astro check, build and publication inventory. [Publication PR 652](https://github.com/resi-org/resi-org.github.io/pull/652) `ed55798` changed only the credit and frame heights. [Pages run 49602446888](https://github.com/resi-org/resi-org.github.io/actions/runs/49602446888) succeeded. Verified the live credit, People target, noindex, combined prompt, 20 grid choices and Submit control without submitting.
+
 ## December 15 — Quantum working group heading
 
 The [interest page](https://resi.org/quantumgroup-interest/) now uses “Quantum Information for AI Safety” and the small “led by Greg Gluch” credit with his name linked to [his bio](https://resi.org/people/#greg-gluch). The Google Form and listings are unchanged.
