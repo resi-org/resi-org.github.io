@@ -40,13 +40,13 @@ function removeZoomLinks(html: string): string {
 
 type SeminarRecord = { id: string; html: string; text: string };
 
-export function normalizeSeminarListing<T extends SeminarRecord>(talk: T, signupHref: string): T {
+export function normalizeSeminarListing<T extends SeminarRecord>(talk: T): T {
   let office = false;
   const html = removeZoomLinks(talk.html.replace(seminarLocation, (paragraph, location: string) => {
     if (!isResiOffice(location)) return paragraph;
     office = true;
     return `<p class="location">${resiOfficeName}<br />
-      <em class="access-note">Please join the <a href="${signupHref}" target="_blank" rel="noopener noreferrer">seminar mailing list</a> for building access.<br /><a href="mailto:rachel@resi.org">Contact us</a> with questions.</em></p>`;
+      <em class="access-note"><a href="mailto:rachel@resi.org">Contact us</a> with your full name as it appears on your government ID to register.</em></p>`;
   }));
   // Index normalized logistics from the public card instead of a second,
   // hand-entered copy of the venue or Zoom link.
