@@ -1,3 +1,7 @@
+## December 15 — Unlisted quantum working group interest form
+
+Prepared a standalone page for the Quantum Information for AI Safety working group from source `cdadd98` and production `2776b6d`. The form is open to anyone with its link. Confirmed the responder view and weekday grid without submitting a response. Astro check and build passed. Publication inventory passed with only `quantumgroup-interest/index.html` added. The page uses noindex and nofollow. No existing site page or sitemap links to it.
+
 ## December 14 — Giannis Daras
 
 Added [Giannis Daras](https://resi.org/people/#giannis-daras) between Miranda Christ and Greg Gluch with his website, approved Ambient Diffusion bio ending in “generate high-quality samples while memorizing fewer training examples,” and the [DALLE-2](https://arxiv.org/abs/2206.00169) and [memorization](https://arxiv.org/abs/2502.21278) papers he selected. The shared framing uses the original mural portrait without retouching.
