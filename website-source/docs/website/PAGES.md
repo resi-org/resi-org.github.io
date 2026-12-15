@@ -1,6 +1,6 @@
-## December 15 — Unlisted quantum working group interest form
+## December 15 — Quantum working group interest form
 
-The direct-link page at `/quantumgroup-interest/` uses `src/pages/quantumgroup-interest.astro`. Keep it out of navigation, Search, the sitemap and public listings. The embedded Google Form and its fallback link share a responder URL. The form collects interest in Greg Gluch’s group, including meeting format and availability. No schedule or remote option is confirmed.
+The direct-link page at `/quantumgroup-interest/` uses `src/pages/quantumgroup-interest.astro`. Rachel approved linking it from the expanded details of [Greg Gluch’s December 16 talk](https://resi.org/events/#greg-gluch-2026-12-16). Keep the form page unindexed and out of navigation, the sitemap and standalone Search results. The embedded Google Form and its fallback link share a responder URL. The form collects interest in Greg Gluch’s group, including meeting format and availability. No schedule or remote option is confirmed.
 
 ## December 14 — December 4 workshop archive
 
