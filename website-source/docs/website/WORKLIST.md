@@ -1,6 +1,6 @@
 ## December 15 — Greg Gluch seminar live
 
-[Greg Gluch’s talk](https://resi.org/events/#greg-gluch-2026-12-16) is published under Upcoming seminars and talks. When archiving after December 16, retain the abstract, working group interest link and biography, then move the original time and RESI office note into Event details. See the [release record](CHANGELOG.md#december-15--greg-gluch-seminar-published-and-verified).
+[Greg Gluch’s talk](https://resi.org/events/#greg-gluch-2026-12-16) is published under Upcoming seminars and talks. When archiving after December 16, retain the abstract, working group interest link and biography, then move the original time and [email registration note](CHANGELOG.md#december-15--seminar-registration-by-email) into Event details. See the [release record](CHANGELOG.md#december-15--greg-gluch-seminar-published-and-verified).
 
 ## December 14 — Giannis Daras published and verified
 

@@ -1,3 +1,9 @@
+## December 15 — Seminar registration by email
+
+The shared note below “RESI offices” now reads *[Contact us](mailto:rachel@resi.org) with your full name as it appears on your government ID to register.* The change applies to current, future and archived office seminars. The note stays in the citation column because the old full-width rule put the text in the details control at 480px. The general mailing-list button, seminar signup shortcut and reading group instructions are unchanged.
+
+[Source PR 657](https://github.com/resi-org/resi-org.github.io/pull/657) merged at `4b457a4`. [Production PR 658](https://github.com/resi-org/resi-org.github.io/pull/658) merged at `8576999`. [Pages run 49659062625](https://github.com/resi-org/resi-org.github.io/actions/runs/49659062625) succeeded. All 29 tests, Astro check, build, whitespace checks and publication inventory passed. Live Events, Search and the Events stylesheet matched the reviewed build. Chromium and WebKit confirmed the wording, italics and email destination for Greg Gluch, David Bau and Michael Winer, Search results and the details control. Checked wrapping at 21 widths from 320 to 1280px. No email was sent.
+
 ## December 15 — Greg Gluch seminar published and verified
 
 [Pacing AI Without Mutual Trust](https://resi.org/events/#greg-gluch-2026-12-16) is listed for Wednesday, December 16, 2026 at 3 p.m. Eastern. Only a start time was confirmed. The standard seminar disclosure contains Greg Gluch’s abstract, the joint work credit for Shafi Goldwasser, a [working group interest form](https://resi.org/quantumgroup-interest/) link and Greg’s short biography. The form collects interest in Quantum Information for AI Safety. Its page remains unindexed and has no standalone Search entry. The seminar uses the established office note and shared Zoom shortcut.
