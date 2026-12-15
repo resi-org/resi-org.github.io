@@ -18,7 +18,7 @@ Place “Filter by type” directly below Past events using the shared plus/dots
 
 ## Events layout and names — December 12, 2026
 
-Keep the heading beginning “Workshops, seminars and discussions”. The full-width introduction starts with seminars and research talks, followed by the AI Safety Reading Group. Use the shared buttons. The first pair is “Upcoming seminars and talks” and “Join the RESI mailing list” (`institute.announcements`). Reserve the separate seminar signup link for the building-access note. Link “online” in the intro and the bold “Seminar Zoom link” under the combined heading to the shared Zoom redirect. Omit Zoom links from individual listings. The reading-group name links to the group’s own site. Keep the group sessions and visitor interest buttons.
+Keep the heading beginning “Workshops, seminars and discussions”. The full-width introduction starts with seminars and research talks, followed by the AI Safety Reading Group. Use the shared buttons. The first pair is “Upcoming seminars and talks” and “Join the RESI mailing list” (`institute.announcements`). Link “online” in the intro and the bold “Seminar Zoom link” under the combined heading to the shared Zoom redirect. Omit Zoom links from individual listings. The reading-group name links to the group’s own site. Keep the group sessions and visitor interest buttons.
 
 Use 15px between each paragraph and its buttons and 21px before the next paragraph. Reduce button padding and arrow gaps as the column narrows before wrapping. Preserve the shared type, outlines and height.
 
@@ -210,7 +210,7 @@ Use full given names, retaining verified published/preferred middle initials and
 
 For every event or seminar at the RESI offices, including past events, display two lines: **RESI Offices, Akami Building** and **[Contact](mailto:rachel@resi.org) for access details**. “Contact” alone is linked to Rachel’s RESI email. Do not display the office street address, floor or postal code while building access arrangements are being decided. Preserve the supplied “Akami” spelling unless Rachel changes it. Keep Search text consistent. This venue-specific rule supersedes preserving the original office address when archiving; other venues retain their historical locations and the standard upcoming/past placement rules.
 
-December 7 update for seminars: the shared seminar build renders recognized RESI-office locations as “RESI offices” followed by the two muted italic access lines documented in EVENT-ROUTING. In past seminars this note belongs inside the closed Event details disclosure. The shared Zoom link stays below Upcoming Seminars, and pasted meeting links are removed from individual seminar listings. Workshop logistics remain specific to each workshop.
+As of December 15, the shared seminar template displays “RESI offices” followed by the single muted italic registration sentence in [EVENT-ROUTING](EVENT-ROUTING.md#resi-office-location-wording--november-20). Only “Contact us” links to Rachel’s RESI email. Keep the note within the standard citation column so the final line stays clear of the details control. In past seminars this note belongs inside the closed Event details disclosure. The shared Zoom link stays below Upcoming seminars and talks, and pasted meeting links are removed from individual seminar listings. Workshop logistics remain specific to each workshop.
 
 ## Past-event archive layout — approved November 12
 
