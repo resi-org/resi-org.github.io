@@ -1,20 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
+import { groups } from '../data/groups';
 
-const title = 'Quantum working group interest form';
+const group = groups.find(({ id }) => id === 'ai-safety-using-quantum-effects');
+if (!group?.lead || !group.leadHref) throw new Error('Missing quantum working group lead or bio link.');
+const title = 'Quantum Information for AI Safety';
+const formTitle = `${title} working group interest form`;
 const responderUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSc7O8hTS7YbQZgwDEekGlz8NB4MJK7OIoUuSOyM4hmUv2UAiQ/viewform';
 const embedUrl = new URL(responderUrl);
 embedUrl.searchParams.set('embedded', 'true');
 ---
 <Base
-  title={title}
+  title={formTitle}
   description="Express interest in joining RESI’s Quantum Information for AI Safety working group led by Greg Gluch and share your availability."
   noindex
 >
-  <header class="page-hero"><h1>{title}</h1></header>
+  <header class="page-hero">
+    <h1>{title}</h1>
+    <p class="wg-lead">led by <a href={group.leadHref}>{group.lead}</a></p>
+  </header>
   <div class="prose">
     <div class="interest-form">
-      <iframe src={embedUrl.href} title={title} height="3100"></iframe>
+      <iframe src={embedUrl.href} title={formTitle} height="3100"></iframe>
     </div>
     <p class="form-fallback">Form not loading? <a href={responderUrl}>Open in Google Forms</a></p>
   </div>
