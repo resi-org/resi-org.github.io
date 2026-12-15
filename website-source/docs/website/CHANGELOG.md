@@ -1,3 +1,9 @@
+## December 15 — Quantum working group heading
+
+The [interest page](https://resi.org/quantumgroup-interest/) now uses “Quantum Information for AI Safety” and the small “led by Greg Gluch” credit with his name linked to [his bio](https://resi.org/people/#greg-gluch). The Google Form and listings are unchanged.
+
+[Source PR 647](https://github.com/resi-org/resi-org.github.io/pull/647) merged at `8dde14d`. [Publication PR 648](https://github.com/resi-org/resi-org.github.io/pull/648) changed only the generated interest page at `c199c56`. [Pages run 49600972872](https://github.com/resi-org/resi-org.github.io/actions/runs/49600972872) succeeded. Astro check, build, publication inventory and whitespace passed. Verified the live link targets Greg’s profile, the form loads and noindex remains. The heading and credit matched the blog title and byline type, spacing and alignment at 1280, 390 and 320 pixels with no page overflow.
+
 ## December 15 — Unlisted quantum working group interest form
 
 Published the [unlisted interest page](https://resi.org/quantumgroup-interest/) for the Quantum Information for AI Safety working group from source `cdadd98` and production `2776b6d`. The form is open to anyone with its link. Confirmed the responder view and weekday grid without submitting a response. Astro check and build passed. Publication inventory passed with only `quantumgroup-interest/index.html` added. The page uses noindex and nofollow. No existing site page or sitemap links to it.
