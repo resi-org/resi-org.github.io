@@ -21,7 +21,7 @@ embedUrl.searchParams.set('embedded', 'true');
   </header>
   <div class="prose">
     <div class="interest-form">
-      <iframe src={embedUrl.href} title={formTitle} height="3100"></iframe>
+      <iframe src={embedUrl.href} title={formTitle} height="2800"></iframe>
     </div>
     <p class="form-fallback">Form not loading? <a href={responderUrl}>Open in Google Forms</a></p>
   </div>
@@ -42,10 +42,10 @@ embedUrl.searchParams.set('embedded', 'true');
       padding-inline: 13.5px;
       overflow-x: clip;
     }
-    iframe { height: max(3200px, calc(4700px - 225vw)); }
+    iframe { height: max(2900px, calc(4300px - 225vw)); }
   }
   @media (max-width: 360px) {
-    iframe { height: 4150px; }
+    iframe { height: 3700px; }
   }
   .form-fallback { text-align: center; }
 </style>
