@@ -1,3 +1,9 @@
+## December 15 — Greg Gluch seminar published and verified
+
+[Pacing AI Without Mutual Trust](https://resi.org/events/#greg-gluch-2026-12-16) is listed for Wednesday, December 16, 2026 at 3 p.m. Eastern. Only a start time was confirmed. The standard seminar disclosure contains Greg Gluch’s abstract, the joint work credit for Shafi Goldwasser, a [working group interest form](https://resi.org/quantumgroup-interest/) link and Greg’s short biography. The form collects interest in Quantum Information for AI Safety. Its page remains unindexed and has no standalone Search entry. The seminar uses the established office note and shared Zoom shortcut.
+
+[Source PR 654](https://github.com/resi-org/resi-org.github.io/pull/654) merged at `2fe7d3d`. [Publication PR 655](https://github.com/resi-org/resi-org.github.io/pull/655) changed only Events and Search at `0d4095a`. [Pages run 49653278613](https://github.com/resi-org/resi-org.github.io/actions/runs/49653278613) succeeded. Astro check and build, 29 tests, whitespace and publication inventory passed. Live Events, Search, People, Home and the form page matched the build. Chromium and WebKit at 1280, 390 and 320px verified keyboard expansion and collapse, the 33px control, the listing anchor, both bio links, Search and the interest form destination. The embedded form loaded in Chromium. No responses were submitted. The shared Zoom destination was unchanged and no meeting was joined.
+
 ## December 15 — Quantum group credit and shorter interest form
 
 The [interest page](https://resi.org/quantumgroup-interest/) now says “RESI Working Group led by Greg Gluch” with his name linked to his People bio. The form combines motivation and topics before participation, then ends with the weekday availability grid. Removed the extra scheduling prompt and reduced the frame heights. No responses had been received at the time of editing.
