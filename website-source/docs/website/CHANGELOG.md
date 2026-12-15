@@ -1,6 +1,8 @@
 ## December 15 — Unlisted quantum working group interest form
 
-Prepared a standalone page for the Quantum Information for AI Safety working group from source `cdadd98` and production `2776b6d`. The form is open to anyone with its link. Confirmed the responder view and weekday grid without submitting a response. Astro check and build passed. Publication inventory passed with only `quantumgroup-interest/index.html` added. The page uses noindex and nofollow. No existing site page or sitemap links to it.
+Published the [unlisted interest page](https://resi.org/quantumgroup-interest/) for the Quantum Information for AI Safety working group from source `cdadd98` and production `2776b6d`. The form is open to anyone with its link. Confirmed the responder view and weekday grid without submitting a response. Astro check and build passed. Publication inventory passed with only `quantumgroup-interest/index.html` added. The page uses noindex and nofollow. No existing site page or sitemap links to it.
+
+[Source PR 644](https://github.com/resi-org/resi-org.github.io/pull/644) merged at `25936f1`. [Publication PR 645](https://github.com/resi-org/resi-org.github.io/pull/645) merged at `f824a52`. [Pages run 49599217262](https://github.com/resi-org/resi-org.github.io/actions/runs/49599217262) succeeded. Verified the slashless link reaches the canonical page with the embedded form, complete availability grid, direct fallback and noindex directive. Compared heading type, form width and fallback alignment with the coordinator application at 1280, 390 and 320 pixels. The site had no horizontal overflow. The browser's viewport simulator doubled iframe dimensions, so mobile Google content was checked separately at the measured frame widths. The grid scrolls sideways on phones. Added a swipe hint and confirmed it in the live embed. No responses submitted or invitations sent.
 
 ## December 14 — Giannis Daras
 
