@@ -45,10 +45,20 @@
     const status = document.getElementById("status");
     const retry = document.getElementById("retry");
     let latestLookup = 0;
+    // Temporary holding message for the December 16 seminar; resume at 2:58 p.m. ET.
+    const seminarHoldUntil = Date.parse("2026-12-16T19:58:00Z");
+    let seminarHoldTimer;
 
     async function checkDestination() {
       const lookup = ++latestLookup;
       retry.hidden = true;
+      clearTimeout(seminarHoldTimer);
+      const holdRemaining = seminarHoldUntil - Date.now();
+      if (holdRemaining > 0) {
+        status.textContent = "Seminar Zoom will be live at 3!";
+        seminarHoldTimer = setTimeout(checkDestination, holdRemaining);
+        return;
+      }
       try {
         // GitHub Pages caches HTML. Keep the destination out of that HTML,
         // bypass the browser cache, and use a unique URL for the CDN lookup.
