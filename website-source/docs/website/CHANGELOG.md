@@ -1,6 +1,6 @@
 ## December 17 — Prepared an unlisted mailing list preview
 
-The review page at `/subscribe/` is titled “Get announcements from RESI”. The unsubscribe sentence sits below the button. The preview notice appears only after a valid selection and complete required fields. The button checks inputs without collecting information or creating subscriptions. Only the preview’s own footer links to its form. No other signup destination changed.
+The initial source merged in [PR 660](https://github.com/resi-org/resi-org.github.io/pull/660) at `1759892`. Before publication, the title and heading at `/subscribe/` were restored to “Join the RESI mailing list”. The unsubscribe sentence sits below the button. The preview notice appears only after a valid selection and complete required fields. The button checks inputs without collecting information or creating subscriptions. Only the preview’s own footer links to its form. No other signup destination changed.
 
 Astro check, 29 tests, the build and the publication inventory passed. The build adds only `subscribe/index.html`. All 39 prior HTML pages are unchanged from production `7c36ba0`. No existing site page, search result or sitemap entry points to this route. Checked local desktop and mobile layouts down to 320 CSS pixels, including comparisons with Search and Events, the required fields and all three choices.
 
