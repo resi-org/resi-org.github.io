@@ -1,6 +1,6 @@
 ## December 17 — Mailing list preview
 
-[Get announcements from RESI](https://resi.org/subscribe/) uses `src/pages/subscribe.astro`. Keep it unlisted with `noindex, nofollow`. It has no entry in navigation, Search or the sitemap. Only this page’s footer points to its own form. The form validates choices and fields entirely in the browser and has no submission endpoint.
+[Join the RESI mailing list](https://resi.org/subscribe/) uses `src/pages/subscribe.astro`. Keep it unlisted with `noindex, nofollow`. It has no entry in navigation, Search or the sitemap. Only this page’s footer points to its own form. The form validates choices and fields entirely in the browser and has no submission endpoint.
 
 The usual footer, People → Join us, Events and the News fallback still use the existing Google Form for announcements. The additional People link goes through `/seminar-signup/` for announcements and weekly talks.
 
