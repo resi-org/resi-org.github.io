@@ -1,0 +1,285 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+
+const topics = [
+  {
+    id: 'announcements',
+    label: 'General announcements',
+    description: 'Major RESI news and invitations to workshops and community events.',
+  },
+  {
+    id: 'talks',
+    label: 'Seminars and talks',
+    description: 'An email before each RESI seminar or talk, with details on how to attend.',
+  },
+];
+const roles = [
+  'Researcher/faculty', 'Student', 'Post-doc', 'AI industry',
+  'Funder', 'Policy/legal', 'Journalist/media', 'Other',
+];
+---
+
+<Base
+  title="Get announcements from RESI"
+  description="Choose general RESI announcements, invitations to seminars and talks, or both."
+  noindex
+>
+  <header class="page-hero">
+    <h1 id="signup-title">Get announcements from RESI</h1>
+  </header>
+
+  <!-- Unlisted design preview. The dialog method cannot post data or put it in a URL.
+       The button only exercises local validation. There is no subscriber endpoint. -->
+  <form id="signup" class="prose" method="dialog" aria-labelledby="signup-title" novalidate>
+    <fieldset aria-describedby="topics-error">
+      <legend>What would you like to receive? <span>Choose one or both.</span></legend>
+      <div class="pair topics">
+        {topics.map(({ id, label, description }) => (
+          <div class="topic">
+            <input id={id} type="checkbox" name="topics" value={id} aria-describedby={id + '-description topics-error'} />
+            <div>
+              <h2><label for={id}>{label}</label></h2>
+              <p id={id + '-description'}>{description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p id="topics-error" class="issue" hidden>Choose at least one type of email.</p>
+    </fieldset>
+
+    <div class="details">
+      <div class="search-form">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" autocapitalize="none"
+          spellcheck="false" required aria-describedby="email-error" />
+        <p class="issue" id="email-error" hidden>Enter a valid email address.</p>
+      </div>
+
+      <div class="pair">
+        <div class="search-form">
+          <label for="first-name">First name</label>
+          <input id="first-name" type="text" name="firstName" autocomplete="given-name"
+            required aria-describedby="first-name-error" />
+          <p class="issue" id="first-name-error" hidden>Enter your first name.</p>
+        </div>
+        <div class="search-form">
+          <label for="last-name">Last name</label>
+          <input id="last-name" type="text" name="lastName" autocomplete="family-name"
+            required aria-describedby="last-name-error" />
+          <p class="issue" id="last-name-error" hidden>Enter your last name.</p>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="search-form">
+          <label for="affiliation">Affiliation <span>(optional)</span></label>
+          <input id="affiliation" type="text" name="affiliation" autocomplete="organization" placeholder="Organization name" />
+        </div>
+        <div class="search-form">
+          <label for="role">Role or area <span>(optional)</span></label>
+          <div class="select-wrap">
+            <select id="role" name="role">
+              <option value="">Select a role or area</option>
+              {roles.map(role => <option value={role}>{role}</option>)}
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="button" type="button" disabled aria-describedby="unsubscribe-note preview-note">Subscribe <Arrow /></button>
+      <span id="unsubscribe-note">You can unsubscribe at any time.</span>
+    </div>
+    <p id="preview-note" class="caption" role="status"></p>
+    <noscript>Enable JavaScript to try the preview.</noscript>
+  </form>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#signup')!;
+  const options = [...form.querySelectorAll<HTMLInputElement>('[name="topics"]')];
+  const requiredFields = [...form.querySelectorAll<HTMLInputElement>('input[required]')];
+  const topicError = form.querySelector<HTMLElement>('#topics-error')!;
+  const note = form.querySelector<HTMLElement>('#preview-note')!;
+  const button = form.querySelector<HTMLButtonElement>('button')!;
+
+  function checkTopics() {
+    const selected = options.filter(option => option.checked);
+    topicError.hidden = selected.length > 0;
+    for (const option of options) {
+      option.setAttribute('aria-invalid', String(!topicError.hidden));
+    }
+    return selected;
+  }
+
+  function checkField(field: HTMLInputElement) {
+    const error = form.querySelector<HTMLElement>('#' + field.id + '-error')!;
+    const valid = field.value.trim() !== '' && field.validity.valid;
+    if (field.type === 'email') {
+      error.textContent = field.validity.valueMissing
+        ? 'Enter your email address.'
+        : 'Enter a valid email address, such as name@example.org.';
+    }
+    error.hidden = valid;
+    field.setAttribute('aria-invalid', String(!valid));
+    return valid;
+  }
+
+  function preview() {
+    const selected = checkTopics();
+    const invalid = requiredFields.filter(field => !checkField(field));
+    if (!selected.length || invalid.length) {
+      note.textContent = '';
+      (selected.length ? invalid[0] : options[0]).focus();
+      return;
+    }
+    const choice = selected.length === 2
+      ? 'both types of email'
+      : selected[0].labels![0].textContent.trim().toLowerCase() + ' only';
+    note.textContent = 'Preview only. You chose ' + choice + '. No subscription was created.';
+  }
+
+  form.addEventListener('input', event => {
+    note.textContent = '';
+    const field = event.target;
+    if (!(field instanceof HTMLInputElement)) return;
+    if (field.type === 'checkbox' && !topicError.hidden) checkTopics();
+    if (field.required && field.getAttribute('aria-invalid') === 'true') checkField(field);
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    preview();
+  });
+  form.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.isComposing && event.target instanceof HTMLInputElement) {
+      event.preventDefault();
+      preview();
+    }
+  });
+  button.addEventListener('click', preview);
+  button.disabled = false;
+</script>
+
+<style>
+  fieldset, legend {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  legend {
+    margin-bottom: 10.5px;
+    font-weight: 500;
+  }
+  legend span, .search-form span, .actions span {
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .pair, .details {
+    display: grid;
+    gap: 16.5px;
+  }
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .topic {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 10.5px;
+    padding: 16.5px;
+    border: 0.75px solid var(--line);
+    border-radius: 2.25px;
+  }
+  .topic h2 {
+    margin: 0 0 6px;
+  }
+  .topic label::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+  }
+  .topic input {
+    position: relative;
+    z-index: 1;
+    width: 16.5px;
+    height: 16.5px;
+    margin: 4.5px 0 0;
+    cursor: pointer;
+    accent-color: var(--accent);
+  }
+  .topic:hover {
+    border-color: var(--outlined-button-border);
+  }
+  .topic:has(:checked) {
+    border-color: var(--accent);
+    background: var(--outlined-button-hover-fill);
+  }
+  .details {
+    margin-top: 21px;
+  }
+  .search-form {
+    min-width: 0;
+    margin: 0;
+  }
+  /* The text inputs reuse Search. Give its companion native select the same box. */
+  .select-wrap {
+    position: relative;
+  }
+  .select-wrap::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 16.5px;
+    width: 6px;
+    height: 6px;
+    border: solid var(--accent);
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-75%) rotate(45deg);
+    pointer-events: none;
+  }
+  .search-form select {
+    appearance: none;
+    cursor: pointer;
+    display: block;
+    width: 100%;
+    line-height: inherit;
+    padding: 11.25px 36px 11.25px 13.5px;
+    border: 0.75px solid var(--line);
+    border-radius: 1.5px;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .search-form input::placeholder, select:has(option[value=""]:checked) {
+    opacity: 1;
+    color: var(--muted);
+  }
+  .issue {
+    font-weight: 500;
+    margin-top: 6px;
+  }
+  .actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  #preview-note:not(:empty) {
+    margin-top: 10.5px;
+  }
+  @media (max-width: 600px) {
+    .pair {
+      grid-template-columns: 1fr;
+    }
+    .topics {
+      gap: 10.5px;
+    }
+    .topic {
+      padding: 15px;
+    }
+    legend span {
+      display: inline-block;
+    }
+  }
+</style>
