@@ -1,6 +1,6 @@
-## December 17 — Mailing list preview for review by direct link
+## December 17 — Unlisted mailing list preview is live
 
-Only the unlisted preview at `/subscribe/` is approved. Keep the working signup links and subscriber lists unchanged. Reviewers can choose general announcements, seminars and talks, or both. Email, first name and last name are required. Affiliation and role are optional.
+The [direct link](https://resi.org/subscribe/) is live for review. Subscriptions remain disabled. Keep the working signup links and subscriber lists unchanged. Reviewers can choose general announcements, seminars and talks, or both. Email, first name and last name are required. Affiliation and role are optional.
 
 Before activation, reconcile existing preferences and opt-outs, confirm all field mappings and test the signup, confirmation, preference and unsubscribe flows. Review Privacy and all current signup destinations together. Connecting the form, sending email and switching public links require separate approval.
 
