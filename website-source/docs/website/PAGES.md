@@ -1,3 +1,9 @@
+## December 17 — Mailing list preview
+
+[Get announcements from RESI](https://resi.org/subscribe/) uses `src/pages/subscribe.astro`. Keep it unlisted with `noindex, nofollow`. It has no entry in navigation, Search or the sitemap. Only this page’s footer points to its own form. The form validates choices and fields entirely in the browser and has no submission endpoint.
+
+The usual footer, People → Join us, Events and the News fallback still use the existing Google Form for announcements. The additional People link goes through `/seminar-signup/` for announcements and weekly talks.
+
 ## December 15 — Quantum working group interest form
 
 The direct-link page at `/quantumgroup-interest/` uses `src/pages/quantumgroup-interest.astro`. Rachel approved linking it from the expanded details of [Greg Gluch’s December 16 talk](https://resi.org/events/#greg-gluch-2026-12-16). Keep the form page unindexed and out of navigation, the sitemap and standalone Search results. The embedded Google Form and its fallback link share a responder URL. The form collects interest in Greg Gluch’s group, including meeting format and availability. No schedule or remote option is confirmed.

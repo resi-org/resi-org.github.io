@@ -2,6 +2,7 @@
 import { external } from '../lib/external';
 import Arrow from './Arrow.astro';
 import { institute } from '../data/institute';
+const mailingList = Astro.url.pathname.replace(/\/$/, '') === '/subscribe' ? '#signup' : institute.announcements;
 const year = new Date().getUTCFullYear();
 ---
 
@@ -9,7 +10,7 @@ const year = new Date().getUTCFullYear();
   <div class="shell">
     <ul class="footer-list">
       <li>
-        <a href={institute.announcements} {...external(institute.announcements)}>
+        <a href={mailingList} {...external(mailingList)}>
           Mailing list
         </a>
       </li>

@@ -1,3 +1,9 @@
+## December 17 — Mailing list preview for review by direct link
+
+Only the unlisted preview at `/subscribe/` is approved. Keep the working signup links and subscriber lists unchanged. Reviewers can choose general announcements, seminars and talks, or both. Email, first name and last name are required. Affiliation and role are optional.
+
+Before activation, reconcile existing preferences and opt-outs, confirm all field mappings and test the signup, confirmation, preference and unsubscribe flows. Review Privacy and all current signup destinations together. Connecting the form, sending email and switching public links require separate approval.
+
 ## December 15 — Greg Gluch seminar live
 
 [Greg Gluch’s talk](https://resi.org/events/#greg-gluch-2026-12-16) is published under Upcoming seminars and talks. When archiving after December 16, retain the abstract, working group interest link and biography, then move the original time and [email registration note](CHANGELOG.md#december-15--seminar-registration-by-email) into Event details. See the [release record](CHANGELOG.md#december-15--greg-gluch-seminar-published-and-verified).
