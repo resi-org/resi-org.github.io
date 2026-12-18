@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import { groups } from '../data/groups';
+
+const group = groups.find(({ id }) => id === 'ethics-and-superintelligence');
+if (!group?.lead || !group.leadHref) throw new Error('Missing ASI ethics working group lead or bio link.');
+const title = group.name;
+const formTitle = `${title} working group interest form`;
+const responderUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSdmkykeId-0JM_FjhxEKl1IrOm-dxxA5QiZgn8LuBRjVtYI0Q/viewform';
+const embedUrl = new URL(responderUrl);
+embedUrl.searchParams.set('embedded', 'true');
+---
+<Base
+  title={formTitle}
+  description={`Express interest in joining RESI’s ${title} working group led by ${group.lead} and share your availability.`}
+  noindex
+>
+  <header class="page-hero">
+    <h1>{title}</h1>
+    <p class="wg-lead">RESI Working Group led by <a href={group.leadHref}>{group.lead}</a></p>
+  </header>
+  <div class="prose">
+    <div class="interest-form">
+      <iframe src={embedUrl.href} title={formTitle} height="2980"></iframe>
+    </div>
+    <p class="form-fallback">Form not loading? <a href={responderUrl}>Open in Google Forms</a></p>
+  </div>
+</Base>
+
+<style>
+  /* Match the coordinator form's card alignment and keep Google's gutter inside the viewport. */
+  .interest-form { margin-top: -12px; }
+  iframe {
+    display: block;
+    width: calc(100% / 0.9);
+    margin-inline: calc(-5% / 0.9);
+    border: 0;
+  }
+  @media (max-width: 700px) {
+    .interest-form {
+      margin-inline: -13.5px;
+      padding-inline: 13.5px;
+      overflow-x: clip;
+    }
+    iframe { height: 3030px; }
+  }
+  /* Google stacks the two scales when the embedded form is 560px wide. */
+  @media (max-width: 542px) {
+    iframe { height: calc(4350px - 175vw); }
+  }
+  @media (max-width: 360px) {
+    iframe { height: 3880px; }
+  }
+  .form-fallback { text-align: center; }
+</style>

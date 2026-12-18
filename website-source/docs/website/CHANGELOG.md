@@ -1,3 +1,11 @@
+## December 18 — ASI Ethics and Fairness interest form
+
+The [unlisted page](https://resi.org/ASIethics-interest/) links Chloé Bakalar’s name to her People entry and embeds the group’s Google Form. Anyone with the link can respond. The form stacks the familiarity scales on narrow screens, so its frame grows to accommodate the extra rows. No other site page changed.
+
+[Source PR 666](https://github.com/resi-org/resi-org.github.io/pull/666) includes the checked page at `cdf8f04`. [Publication PR 667](https://github.com/resi-org/resi-org.github.io/pull/667) added only `ASIethics-interest/index.html` at `8b85387`. [Pages deployment 50325890741](https://github.com/resi-org/resi-org.github.io/actions/runs/50325890741) succeeded. Astro check, all 29 tests, build, whitespace checks and publication inventory passed. The uploaded source and generated HTML matched the checked files.
+
+Verified the live URL, canonical, `noindex, nofollow`, bio and fallback destinations, working embed, and absence from Search and the sitemap. Compared heading, credit and form layout with the quantum page at 1280, 390 and 320 pixels. Checked outer page widths from 320 to 1280 pixels and measured the Google form separately at the 18 corresponding frame widths. No response was submitted.
+
 ## December 18 — Sam Hopkins
 
 Added [Sam Hopkins](https://resi.org/people/#sam-hopkins) to the Research team between Tal Herman and Yael Tauman Kalai. His name links to [his website](https://www.samuelbhopkins.com/). The square portrait frame embeds the original JPEG by Michael Grimmett without changing the face. People and the homepage use the same asset. The supplied links lead to [Robustness Implies Privacy in Statistical Estimation](https://arxiv.org/abs/2212.05015) (STOC 2023) and [Rescaled Influence Functions](https://arxiv.org/abs/2506.06656) ([NeurIPS 2025](https://papers.nips.cc/paper_files/paper/2025/hash/ddbbcd937d63d5c6b935c07b1a8222ec-Abstract-Conference.html)).
