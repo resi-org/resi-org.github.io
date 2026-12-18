@@ -1,3 +1,7 @@
+## December 18 — Sam Hopkins published
+
+[Sam Hopkins](https://resi.org/people/#sam-hopkins) is on the Research team with his supplied bio and two selected publications. Search and the homepage portrait grid use the shared People record. [Release details](CHANGELOG.md#december-18--sam-hopkins).
+
 ## December 17 — Unlisted mailing list preview is live
 
 The [direct link](https://resi.org/subscribe/) is live for review. Subscriptions remain disabled. Keep the working signup links and subscriber lists unchanged. Reviewers can choose general announcements, seminars and talks, or both. Email, first name and last name are required. Affiliation and role are optional.
