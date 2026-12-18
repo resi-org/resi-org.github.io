@@ -1,3 +1,11 @@
+## December 18 — Sam Hopkins
+
+Added [Sam Hopkins](https://resi.org/people/#sam-hopkins) to the Research team between Tal Herman and Yael Tauman Kalai. His name links to [his website](https://www.samuelbhopkins.com/). The square portrait frame embeds the original JPEG by Michael Grimmett without changing the face. People and the homepage use the same asset. The supplied links lead to [Robustness Implies Privacy in Statistical Estimation](https://arxiv.org/abs/2212.05015) (STOC 2023) and [Rescaled Influence Functions](https://arxiv.org/abs/2506.06656) ([NeurIPS 2025](https://papers.nips.cc/paper_files/paper/2025/hash/ddbbcd937d63d5c6b935c07b1a8222ec-Abstract-Conference.html)).
+
+[Source PR 664](https://github.com/resi-org/resi-org.github.io/pull/664) contains application commit `15eec54`. [Publication PR 665](https://github.com/resi-org/resi-org.github.io/pull/665) merged at `79b377c`. [Pages deployment 50315925840](https://github.com/resi-org/resi-org.github.io/actions/runs/50315925840) succeeded. The live Home, People, Search and portrait files matched the reviewed build. Those were the only production changes.
+
+Astro check, all 29 tests, the build, whitespace checks and publication inventory passed. Verified the supplied bio, publication titles and venues, Search and portraits in the preview and on the live site at 1280, 390 and 320 pixels in Chromium and WebKit. Portrait dimensions and typography matched the adjacent profiles. All 27 team portraits appeared in the live homepage rotation on desktop and mobile. Sam’s tile opened his profile.
+
 ## December 17 — Unlisted mailing list preview published and verified
 
 The initial source merged in [PR 660](https://github.com/resi-org/resi-org.github.io/pull/660) at `1759892`. [PR 661](https://github.com/resi-org/resi-org.github.io/pull/661) at `8bfc522` restored the title and heading at [the preview](https://resi.org/subscribe/) to “Join the RESI mailing list”. The unsubscribe sentence sits below the button. The preview notice appears only after a valid selection and complete required fields. The button checks inputs without collecting information or creating subscriptions. Only the preview’s own footer links to its form. No other signup destination changed.
