@@ -1,3 +1,7 @@
+## December 18 — ASI Ethics and Fairness interest form
+
+The [ASI Ethics and Fairness interest page](https://resi.org/ASIethics-interest/) is available by direct link. Preserve the capitalization in `src/pages/ASIethics-interest.astro`. The heading and Chloé Bakalar’s linked credit come from the `ethics-and-superintelligence` record in `src/data/groups.ts`. The embed and “Open in Google Forms” link use the same responder URL. Keep `noindex, nofollow` and leave this page out of navigation, site search, the sitemap, and other listings.
+
 ## December 17 — Mailing list preview
 
 [Join the RESI mailing list](https://resi.org/subscribe/) uses `src/pages/subscribe.astro`. Keep it unlisted with `noindex, nofollow`. It has no entry in navigation, Search or the sitemap. Only this page’s footer points to its own form. The form validates choices and fields entirely in the browser and has no submission endpoint.
