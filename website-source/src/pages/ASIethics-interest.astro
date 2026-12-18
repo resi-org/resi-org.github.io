@@ -21,7 +21,7 @@ embedUrl.searchParams.set('embedded', 'true');
   </header>
   <div class="prose">
     <div class="interest-form">
-      <iframe src={embedUrl.href} title={formTitle} height="2945"></iframe>
+      <iframe src={embedUrl.href} title={formTitle} height="2980"></iframe>
     </div>
     <p class="form-fallback">Form not loading? <a href={responderUrl}>Open in Google Forms</a></p>
   </div>
@@ -42,10 +42,14 @@ embedUrl.searchParams.set('embedded', 'true');
       padding-inline: 13.5px;
       overflow-x: clip;
     }
-    iframe { height: max(3045px, calc(4445px - 225vw)); }
+    iframe { height: 3030px; }
+  }
+  /* Google stacks the two scales when the embedded form is 560px wide. */
+  @media (max-width: 542px) {
+    iframe { height: calc(4350px - 175vw); }
   }
   @media (max-width: 360px) {
-    iframe { height: 3845px; }
+    iframe { height: 3880px; }
   }
   .form-fallback { text-align: center; }
 </style>
