@@ -1,3 +1,9 @@
+## December 20 — ASI Ethics and Fairness interest page moved
+
+Moved the [unlisted interest form](https://resi.org/ethicsgroup-interest/) to the lowercase address. [Source PR 671](https://github.com/resi-org/resi-org.github.io/pull/671) renames the Astro page at `57b3cc6`. [Publication PR 672](https://github.com/resi-org/resi-org.github.io/pull/672) moved the generated page at `28f225b`. [Pages deployment 50656833569](https://github.com/resi-org/resi-org.github.io/actions/runs/50656833569) succeeded.
+
+Astro checks, all 29 tests, the build and the publication inventory passed. The new address returned 200 and matched the reviewed build byte for byte, including the new canonical and social URLs, unchanged Google Form and `noindex, nofollow`. The old `/ASIethics-interest/` path, its version without a trailing slash and its `index.html` each returned 404 without redirecting. Neither address appeared in Search or the sitemap.
+
 ## December 20 — Greg Gluch seminar archived
 
 Moved [Pacing AI Without Mutual Trust](https://resi.org/events/#greg-gluch-2026-12-16) to the top of Past events with the Seminar tag and its original link. Kept the abstract, working group interest link and biography in the expandable section and moved the time, office location and registration note into Event details. The [reading group schedule](https://resi-ai-safety.github.io/reading-group/) matched all eight recorded sessions through December 9. The other 19 event listings were unchanged.
@@ -6,7 +12,7 @@ Moved [Pacing AI Without Mutual Trust](https://resi.org/events/#greg-gluch-2026-
 
 ## December 18 — ASI Ethics and Fairness interest form
 
-The [unlisted page](https://resi.org/ASIethics-interest/) links Chloé Bakalar’s name to her People entry and embeds the group’s Google Form. Anyone with the link can respond. The form stacks the familiarity scales on narrow screens, so its frame grows to accommodate the extra rows. No other site page changed.
+The [unlisted page](https://resi.org/ethicsgroup-interest/) links Chloé Bakalar’s name to her People entry and embeds the group’s Google Form. Anyone with the link can respond. The form stacks the familiarity scales on narrow screens, so its frame grows to accommodate the extra rows. No other site page changed.
 
 [Source PR 666](https://github.com/resi-org/resi-org.github.io/pull/666) includes the checked page at `cdf8f04`. [Publication PR 667](https://github.com/resi-org/resi-org.github.io/pull/667) added only `ASIethics-interest/index.html` at `8b85387`. [Pages deployment 50325890741](https://github.com/resi-org/resi-org.github.io/actions/runs/50325890741) succeeded. Astro check, all 29 tests, build, whitespace checks and publication inventory passed. The uploaded source and generated HTML matched the checked files.
 
