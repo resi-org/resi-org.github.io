@@ -1,3 +1,7 @@
+## December 20 — Greg Gluch seminar archived
+
+[Greg Gluch’s December 16 seminar](https://resi.org/events/#greg-gluch-2026-12-16) is first in Past events. No later talks or reading group sessions were listed at the December 20 check. [Release details](CHANGELOG.md#december-20--greg-gluch-seminar-archived).
+
 ## December 18 — Sam Hopkins published
 
 [Sam Hopkins](https://resi.org/people/#sam-hopkins) is on the Research team with his supplied bio and two selected publications. Search and the homepage portrait grid use the shared People record. [Release details](CHANGELOG.md#december-18--sam-hopkins).
@@ -7,10 +11,6 @@
 The [direct link](https://resi.org/subscribe/) is live for review. Subscriptions remain disabled. Keep the working signup links and subscriber lists unchanged. Reviewers can choose general announcements, seminars and talks, or both. Email, first name and last name are required. Affiliation and role are optional.
 
 Before activation, reconcile existing preferences and opt-outs, confirm all field mappings and test the signup, confirmation, preference and unsubscribe flows. Review Privacy and all current signup destinations together. Connecting the form, sending email and switching public links require separate approval.
-
-## December 15 — Greg Gluch seminar live
-
-[Greg Gluch’s talk](https://resi.org/events/#greg-gluch-2026-12-16) is published under Upcoming seminars and talks. When archiving after December 16, retain the abstract, working group interest link and biography, then move the original time and [email registration note](CHANGELOG.md#december-15--seminar-registration-by-email) into Event details. See the [release record](CHANGELOG.md#december-15--greg-gluch-seminar-published-and-verified).
 
 ## December 14 — Giannis Daras published and verified
 
