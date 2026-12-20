@@ -1,6 +1,6 @@
-## December 18 — ASI Ethics and Fairness interest form
+## December 20 — ASI Ethics and Fairness interest form
 
-The [ASI Ethics and Fairness interest page](https://resi.org/ASIethics-interest/) is available by direct link. Preserve the capitalization in `src/pages/ASIethics-interest.astro`. The heading and Chloé Bakalar’s linked credit come from the `ethics-and-superintelligence` record in `src/data/groups.ts`. The embed and “Open in Google Forms” link use the same responder URL. Keep `noindex, nofollow` and leave this page out of navigation, site search, the sitemap, and other listings.
+The [ASI Ethics and Fairness interest page](https://resi.org/ethicsgroup-interest/) is available by direct link. Its source is `src/pages/ethicsgroup-interest.astro`. The previous mixed-case address is retired with no redirect. The heading and Chloé Bakalar’s linked credit come from the `ethics-and-superintelligence` record in `src/data/groups.ts`. The embed and “Open in Google Forms” link use the same responder URL. Keep `noindex, nofollow` and leave this page out of navigation, site search, the sitemap, and other listings.
 
 ## December 17 — Mailing list preview
 
