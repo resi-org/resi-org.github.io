@@ -1,3 +1,9 @@
+## December 20 — Greg Gluch seminar archived
+
+Moved [Pacing AI Without Mutual Trust](https://resi.org/events/#greg-gluch-2026-12-16) to the top of Past events with the Seminar tag and its original link. Kept the abstract, working group interest link and biography in the expandable section and moved the time, office location and registration note into Event details. The [reading group schedule](https://resi-ai-safety.github.io/reading-group/) matched all eight recorded sessions through December 9. The other 19 event listings were unchanged.
+
+[Source PR 668](https://github.com/resi-org/resi-org.github.io/pull/668) merged at `cf58807`. [Publication PR 669](https://github.com/resi-org/resi-org.github.io/pull/669) updated only Events and Search at `c21a0a3`. [Pages deployment 50654256413](https://github.com/resi-org/resi-org.github.io/actions/runs/50654256413) succeeded. All 29 announcement tests, Astro checks, the build and publication inventory passed. Both live pages matched the reviewed output. Verified date order, empty upcoming sections, filters, keyboard controls, the Search result and the interest form link in Chromium and WebKit, with layout checks at 1280, 390 and 320 pixels. No form was submitted.
+
 ## December 18 — ASI Ethics and Fairness interest form
 
 The [unlisted page](https://resi.org/ASIethics-interest/) links Chloé Bakalar’s name to her People entry and embeds the group’s Google Form. Anyone with the link can respond. The form stacks the familiarity scales on narrow screens, so its frame grows to accommodate the extra rows. No other site page changed.
