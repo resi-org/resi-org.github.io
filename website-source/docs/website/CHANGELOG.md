@@ -2297,3 +2297,7 @@ Restored the original third citations for Shafi Goldwasser and Vinod Vaikuntanat
 Rachel confirmed Ziyi’s prepared profile and website. Added the approved bio, two papers, and closely cropped, sharpened portrait from the preview, with the shared framing used by People and Home. Search inherits the profile. Astro diagnostics, tests, build, publication inventory and desktop/mobile checks passed, including publication links, Ziyi’s website, portrait, Home and Search. The reviewed build uses the existing live Events snapshot.
 
 Published and verified December 11. Source PR 580 merged at cc30837. Production PR 581 merged at d9b6fc7. Pages run 48812124827 succeeded. Ordinary live People HTML matched the reviewed build. At 1280 and 390 pixels, all profile publication lists matched the source, Ziyi’s approved portrait loaded, her name linked to her supplied website and she appeared in Home and Search.
+
+## December 22, 2026 — Boston Globe coverage of the MIT meeting
+
+Added the December 21 Mike Damiano article as one Press record with the original headline, plain paraphrase and shorter Home wording. Verified both organizer roles against the article and People. Both listings link directly to the Globe. No PDF added. Local check, 29 tests, build and publication inventory passed. Reviewed 1280/390 layouts, links, canonicals and Search. Home selects Globe, RESI blog, Fortune. News keeps all seven entries.
