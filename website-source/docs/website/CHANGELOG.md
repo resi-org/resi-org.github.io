@@ -2301,3 +2301,5 @@ Published and verified December 11. Source PR 580 merged at cc30837. Production 
 ## December 22, 2026 — Boston Globe coverage of the MIT meeting
 
 Added the December 21 Mike Damiano article as one Press record with the original headline, plain paraphrase and shorter Home wording. Verified both organizer roles against the article and People. Both listings link directly to the Globe. No PDF added. Local check, 29 tests, build and publication inventory passed. Reviewed 1280/390 layouts, links, canonicals and Search. Home selects Globe, RESI blog, Fortune. News keeps all seven entries.
+
+Source PR #673 (d086084), production PR #674 (17b9cea), Pages run 51097953863 succeeded. Live Home, News and Search matched the build byte for byte. Verified live 1280 and 390 px layouts, Globe links, archive count, announcement order and Search result.
